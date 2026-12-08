@@ -1,14 +1,14 @@
 {
   "ticket_count": 3,
   "exposure": {
-    "WM": 1,
-    "PENN": 3,
-    "TAMCC": 3,
-    "AAM": 2,
-    "ETAM": 1,
-    "FGCU": 3,
     "ASU": 1,
+    "PENN": 3,
     "HC": 1,
+    "TAMCC": 3,
+    "FGCU": 3,
+    "WM": 1,
+    "ETAM": 1,
+    "AAM": 2,
     "IND": 2
   },
   "shared_all": [
