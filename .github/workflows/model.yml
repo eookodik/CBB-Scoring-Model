@@ -1,7 +1,7 @@
 name: V15 statistical processing
 on:
   push:
-    paths: ['model_v15.py', '.github/workflows/model.yml']
+    paths: ['model_v15.py', 'risk_audit.py', '.github/workflows/model.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['NCAA data collection']
@@ -24,6 +24,7 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy scikit-learn
       - run: python model_v15.py
+      - run: python risk_audit.py
       - name: Save model outputs
         run: |
           git config user.name github-actions
