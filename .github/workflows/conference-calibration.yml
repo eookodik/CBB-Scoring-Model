@@ -1,0 +1,29 @@
+name: Conference calibration
+on:
+  push:
+    paths: ['conference_calibration.py', '.github/workflows/conference-calibration.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['V15 statistical processing']
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python conference_calibration.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add model/conference_calibration*
+          git diff --cached --quiet || git commit -m "Publish conference calibration audit"
+          git pull --rebase
+          git push
