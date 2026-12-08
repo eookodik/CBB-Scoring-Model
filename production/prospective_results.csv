@@ -1,0 +1,2 @@
+game,date,issued,start,team_a,team_b,score_a,score_b,total,model_version,actual,error
+401906810,2026-12-07,2026-12-08T01:15:18.785585+00:00,2026-12-08T02:00:00+00:00,Oklahoma Sooners,Alabama State Hornets,77.58017387412806,65.73467907824586,143.31485295237394,V15-frozen-baseline,131.0,12.31485295237394
