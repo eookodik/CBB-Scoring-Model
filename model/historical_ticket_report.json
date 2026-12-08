@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-07",
+  "source": "user screenshots and previously reported final totals",
+  "complete_ticket_archive": false,
+  "unique_legs": 9,
+  "winning_legs": 7,
+  "exposure": {
+    "FGCU": 3,
+    "TAMCC": 3,
+    "WM": 1,
+    "ASU": 1,
+    "ETAM": 1,
+    "AAM": 2,
+    "HC": 1,
+    "PENN": 3,
+    "IND": 2
+  },
+  "tickets": [
+    {
+      "visible_legs": [
+        "FGCU",
+        "TAMCC",
+        "WM",
+        "ASU",
+        "ETAM",
+        "AAM",
+        "HC",
+        "PENN"
+      ],
+      "losing_legs": [
+        "FGCU",
+        "ASU"
+      ],
+      "outcome": "loss"
+    },
+    {
+      "visible_legs": [
+        "FGCU",
+        "TAMCC",
+        "AAM",
+        "PENN",
+        "IND"
+      ],
+      "losing_legs": [
+        "FGCU"
+      ],
+      "outcome": "loss"
+    },
+    {
+      "visible_legs": [
+        "FGCU",
+        "TAMCC",
+        "PENN",
+        "IND"
+      ],
+      "losing_legs": [
+        "FGCU"
+      ],
+      "outcome": "loss"
+    }
+  ],
+  "limitations": "Retrospective audit only; no historical ticket archive or verified odds series."
+}
