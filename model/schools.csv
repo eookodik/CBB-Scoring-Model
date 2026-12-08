@@ -36,6 +36,7 @@ id,name,conference
 2466,Northwestern State,southland-conference
 2296,Jackson State,southwestern-athletic-conference
 2752,Xavier,big-east-conference
+2010,Alabama A&M,southwestern-athletic-conference
 201,Oklahoma,southeastern-conference
 2837,East Texas A&M,southland-conference
 2400,Mississippi Valley State,southwestern-athletic-conference
@@ -44,6 +45,7 @@ id,name,conference
 2509,Purdue,big-ten-conference
 183,Syracuse,atlantic-coast-conference
 9,Arizona State,big-12-conference
+2011,Alabama State,southwestern-athletic-conference
 2633,Tennessee,southeastern-conference
 2747,Wofford,southern-conference
 2515,Radford,big-south-conference
@@ -70,7 +72,6 @@ id,name,conference
 305,DePaul,big-east-conference
 2698,West Georgia,united-athletic-conference
 58,South Florida,american-conference
-2010,Alabama A&M,southwestern-athletic-conference
 77,Northwestern,big-ten-conference
 2379,Maryland Eastern Shore,mid-eastern-athletic-conference
 2567,SMU,atlantic-coast-conference
@@ -243,7 +244,6 @@ id,name,conference
 279,Pacific,west-coast-conference
 300,UC Irvine,big-west-conference
 27,UC Riverside,big-west-conference
-2011,Alabama State,southwestern-athletic-conference
 278,Fresno State,pac-12-conference
 2547,Seattle U,west-coast-conference
 302,UC Davis,mountain-west-conference
