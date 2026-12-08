@@ -1,0 +1,13 @@
+{
+  "new_forecasts": 1,
+  "archived": 1,
+  "prospective_graded": 0,
+  "prospective_mae": null,
+  "validation_status": "PENDING",
+  "minimum_prospective_games": 200,
+  "limitations": [
+    "No verified historical injury archive",
+    "No complete verified market archive",
+    "No prospective benchmark comparison"
+  ]
+}
