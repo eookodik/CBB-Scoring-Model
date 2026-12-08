@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "url": "https://tipoffstatus.com/about/",
+      "type": "archive discovery"
+    },
+    {
+      "url": "https://tipoffstatus.com/teams/maryland/",
+      "type": "historical team index"
+    },
+    {
+      "url": "https://tipoffstatus.com/teams/wisconsin/",
+      "type": "historical team index"
+    },
+    {
+      "url": "https://tipoffstatus.com/teams/nebraska/",
+      "type": "historical team index"
+    },
+    {
+      "url": "https://big12sports.com/sports/2025/8/21/availability-reporting.aspx",
+      "type": "official policy"
+    },
+    {
+      "url": "https://storage.googleapis.com/secsports-prod/upload/2026/09/01/3af52a30-7ca6-4e70-9225-c0500b321ec9.pdf",
+      "type": "official policy"
+    },
+    {
+      "url": "https://s3.amazonaws.com/sidearm.sites/acc.sidearmsports.com/documents/2026/10/30/2026_27ACCMBBNotes.pdf",
+      "type": "official policy",
+      "reporting_start": "2026-12-29"
+    }
+  ],
+  "rules": [
+    "Require game identifier, player, status, source and verified publication before tipoff for historical forecast inputs",
+    "Missing report is unknown, not healthy",
+    "Postgame absence is diagnostic only"
+  ],
+  "import_status": "source discovery only; no verified player-level historical import"
+}
