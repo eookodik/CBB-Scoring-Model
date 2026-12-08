@@ -1,0 +1,39 @@
+{
+  "all": {
+    "n": 1615,
+    "baseline_mae": 14.482131316773273,
+    "candidate_mae": 14.58936398938019,
+    "brier": 0.24807643274122176
+  },
+  "mature": {
+    "n": 1448,
+    "baseline_mae": 14.45522308452406,
+    "candidate_mae": 14.581721650518357,
+    "brier": 0.24909370871314143
+  },
+  "groups": {
+    "cross": {
+      "n": 428,
+      "baseline_mae": 13.694975720015522,
+      "candidate_mae": 13.860611718641369,
+      "brier": 0.24884951567419547
+    },
+    "mid-mid": {
+      "n": 1026,
+      "baseline_mae": 14.88609244281583,
+      "candidate_mae": 14.997915144268859,
+      "brier": 0.2501798213541566
+    },
+    "power-power": {
+      "n": 161,
+      "baseline_mae": 14.000382745920188,
+      "candidate_mae": 13.923106144413987,
+      "brier": 0.23261707738604212
+    }
+  },
+  "limitations": [
+    "Margin proxy uses lagged raw scoring margins, not market spreads",
+    "No historical FanDuel lines: probability diagnostic uses baseline minus 3, not market",
+    "Candidate not promoted automatically"
+  ]
+}
