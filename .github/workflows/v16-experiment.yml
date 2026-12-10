@@ -5,6 +5,7 @@ on:
     paths:
       - model_v16_experiment.py
       - v16_probability_audit.py
+      - espn_market_backfill.py
       - .github/workflows/v16-experiment.yml
 jobs:
   validate:
@@ -17,7 +18,9 @@ jobs:
       - run: pip install pandas numpy scikit-learn
       - run: python model_v16_experiment.py
       - run: python v16_probability_audit.py
+      - run: python espn_market_backfill.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: v16-research-audit
           path: |
@@ -25,3 +28,6 @@ jobs:
             model/v16_experiment_report.json
             model/v16_probability_audit.csv
             model/v16_probability_report.json
+            model/espn_market_archive.csv
+            model/espn_market_coverage.json
+            model/espn_market_validation.csv
