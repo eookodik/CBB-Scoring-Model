@@ -13,7 +13,7 @@ def process_slate(rows,train,residuals,inputs):
     return out,tickets(out)
 
 def main():
-    p=Path("production");p.mkdir(exist_ok=True)
+    p=Path(os.getenv("V16_OUTPUT_DIR","v16_shadow_predictions"));p.mkdir(parents=True,exist_ok=True)
     today=datetime.datetime.now(ZoneInfo("America/New_York")).date()
     now=datetime.datetime.now(datetime.timezone.utc)
     con=duckdb.connect()
@@ -35,6 +35,7 @@ def main():
     assert len(errors)>=100
     url="https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates="+today.strftime("%Y%m%d")
     with urllib.request.urlopen(url,timeout=60) as f:events=json.load(f)["events"]
+    errors=(audit.actual-audit.torvik).dropna().to_numpy()
     rows=[]
     for e in events:
         c=e["competitions"][0]
