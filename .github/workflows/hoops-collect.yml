@@ -1,0 +1,31 @@
+name: HoopsAPI odds collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 16 * * *'
+  push:
+    paths:
+      - '.github/workflows/hoops-collect.yml'
+permissions:
+  contents: write
+concurrency:
+  group: hoops-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python hoops_collect.py
+        env:
+          HOOPS_API_KEY: ${{ secrets.HOOPS_API_KEY }}
+      - name: Persist archive
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add hoops_archive
+          git diff --cached --quiet || (git commit -m "Archive HoopsAPI odds" && git push)
