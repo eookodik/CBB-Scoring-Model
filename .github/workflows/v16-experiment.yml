@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - model_v16_experiment.py
+      - v16_probability_audit.py
       - .github/workflows/v16-experiment.yml
 jobs:
   validate:
@@ -15,9 +16,12 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas numpy scikit-learn
       - run: python model_v16_experiment.py
+      - run: python v16_probability_audit.py
       - uses: actions/upload-artifact@v4
         with:
           name: v16-research-audit
           path: |
             model/v16_experiment.csv
             model/v16_experiment_report.json
+            model/v16_probability_audit.csv
+            model/v16_probability_report.json
