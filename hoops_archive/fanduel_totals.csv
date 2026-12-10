@@ -1,0 +1,10 @@
+game_id,home,away,start_time,status,main_total,line,over_decimal,under_decimal,break_even,exact_minus3
+1641841002,Merrimack,Vermont,2026-12-11T00:00:00Z,upcoming,125.5,125.5,1.87,1.952,0.53475935828877,False
+1641839384,Delaware,William & Mary,2026-12-11T00:00:00Z,upcoming,155.5,155.5,1.909,1.909,0.5238344683080146,False
+1641841001,Illinois State,Long Beach State,2026-12-11T00:00:00Z,upcoming,139.5,139.5,1.943,1.877,0.514668039114771,False
+1641839383,Iowa,Iowa State,2026-12-11T00:00:00Z,upcoming,132.5,132.5,1.87,1.952,0.53475935828877,False
+1641841005,McNeese State,Southern Miss,2026-12-11T00:30:00Z,upcoming,150.5,150.5,1.909,1.909,0.5238344683080146,False
+1641837581,Portland,Lamar,2026-12-10T21:00:00Z,upcoming,162.5,162.5,1.87,1.952,0.53475935828877,False
+1641839385,Coppin State,Mount St. Mary's,2026-12-11T00:00:00Z,upcoming,134.5,134.5,1.909,1.909,0.5238344683080146,False
+1641842810,Fordham,Bryant,2026-12-11T00:00:00Z,upcoming,138.5,138.5,1.893,1.926,0.5282620179609087,False
+1641841003,Virginia Tech,MD Eastern Shore,2026-12-11T00:00:00Z,upcoming,131.5,131.5,1.87,1.952,0.53475935828877,False
