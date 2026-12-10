@@ -26,6 +26,7 @@ jobs:
         continue-on-error: true
       - run: python external_ratings_audit.py
         continue-on-error: true
+      - run: python torvik_validation.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,6 +41,8 @@ jobs:
             model/espn_market_validation.csv
             model/market_blend_audit.csv
             model/market_blend_report.json
+            model/torvik_validation.csv
+            model/torvik_validation_report.json
             model/external_daily_ratings.csv
             model/external_rating_matches.csv
             model/availability/
