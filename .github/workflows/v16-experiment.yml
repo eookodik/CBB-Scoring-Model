@@ -6,6 +6,7 @@ on:
       - model_v16_experiment.py
       - v16_probability_audit.py
       - espn_market_backfill.py
+      - external_ratings_audit.py
       - .github/workflows/v16-experiment.yml
 jobs:
   validate:
@@ -15,10 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas numpy scikit-learn
+      - run: pip install pandas numpy scikit-learn duckdb
       - run: python model_v16_experiment.py
       - run: python v16_probability_audit.py
       - run: python espn_market_backfill.py
+      - run: python external_ratings_audit.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -31,3 +33,6 @@ jobs:
             model/espn_market_archive.csv
             model/espn_market_coverage.json
             model/espn_market_validation.csv
+            model/external_daily_ratings.csv
+            model/external_rating_matches.csv
+            model/availability/
