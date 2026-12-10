@@ -1,0 +1,23 @@
+name: V16 research validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - model_v16_experiment.py
+      - .github/workflows/v16-experiment.yml
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy scikit-learn
+      - run: python model_v16_experiment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v16-research-audit
+          path: |
+            model/v16_experiment.csv
+            model/v16_experiment_report.json
