@@ -1,0 +1,36 @@
+name: V16 production
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 14,18,22 * * *'
+  push:
+    paths:
+      - production_v16.py
+      - .github/workflows/production-v16.yml
+permissions:
+  contents: write
+concurrency:
+  group: v16-production
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy scikit-learn duckdb
+      - run: python model_v16_experiment.py
+      - run: python external_ratings_audit.py
+      - run: python torvik_validation.py
+      - run: python production_v16.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v16-production
+          path: production/v16_*.csv
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add production/v16_*.csv
+          git diff --cached --quiet || (git commit -m "Archive V16 production forecasts" && git pull --rebase && git push)
