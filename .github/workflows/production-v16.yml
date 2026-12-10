@@ -1,26 +1,26 @@
-name: V16 production
+name: V16 shadow comparison
 on:
   workflow_dispatch:
+  workflow_call:
   schedule:
     - cron: '0 14,18,22 * * *'
-  push:
-    paths:
-      - production_v16.py
-      - .github/workflows/production-v16.yml
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: v16-production
+  group: v16-shadow
   cancel-in-progress: false
 jobs:
-  forecast:
+  shadow:
     runs-on: ubuntu-latest
+    env:
+      V16_OUTPUT_DIR: v16_shadow_predictions
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pandas numpy scikit-learn duckdb
+      - run: python -m pip install -r requirements.txt
+      - run: python -c "import duckdb; print(duckdb.__version__)"
       - run: python model_v16_experiment.py
       - run: python test_v16_fallback.py
       - run: python external_ratings_audit.py
@@ -31,10 +31,7 @@ jobs:
       - run: python production_v16.py
       - uses: actions/upload-artifact@v4
         with:
-          name: v16-production
-          path: production/v16_*.csv
-      - run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add production/v16_*.csv
-          git diff --cached --quiet || (git commit -m "Archive V16 production forecasts" && git pull --rebase && git push)
+          name: v16-shadow-predictions
+          path: v16_shadow_predictions/
+          if-no-files-found: error
+          retention-days: 30
