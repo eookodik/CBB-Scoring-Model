@@ -56,7 +56,7 @@ for day,daybox in box.sort_values(["date","game"]).groupby("date",sort=True):
         actual=float(a["points"]+b["points"])
         old=float(v15.loc[gid,"projection"])
         candidate=float(fit.predict([f])[0]) if fit else base
-        rows.append(dict(date=day,game=gid,actual=actual,v15=old,sos=base,v16=candidate,ensemble=(old+candidate)/2,tier=tier,training_games=len(y)))
+        rows.append(dict(date=day,game=gid,actual=actual,v15=old,sos=base,v16=candidate,ensemble=(old+candidate)/2,tier=tier,margin_proxy=f[2],training_games=len(y)))
         batch.append((a,b,f,actual))
     for a,b,f,actual in batch:
         X.append(f);y.append(actual)
@@ -74,5 +74,6 @@ df.to_csv("model/v16_experiment.csv",index=False)
 def metrics(g):
     return {k:dict(mae=float(abs(g[k]-g.actual).mean()),rmse=float(np.sqrt(((g[k]-g.actual)**2).mean())),bias=float((g[k]-g.actual).mean())) for k in ["v15","sos","v16","ensemble"]}
 report={"games":len(df),"all":metrics(df),"mature":metrics(df[df.training_games>=100]),"conference_groups":{str(k):{"games":len(g),"metrics":metrics(g)} for k,g in df.groupby("tier")},"limitations":["Conference slug mapping requires verification","No historical market or injury inputs","Margin is a pregame proxy, not verified blowout adjustment","Candidate not promoted"]}
+report["margin_groups"]={str(k):{"games":len(g),"metrics":metrics(g)} for k,g in df.groupby(pd.cut(df.margin_proxy,[-1,5,10,15,20,1000]),observed=True)}
 Path("model/v16_experiment_report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
