@@ -10,7 +10,8 @@ from pathlib import Path
 
 box=pd.read_csv("model/team_box.csv",dtype={"game":str,"team":str,"opponent":str})
 v15=pd.read_csv("model/walk_forward.csv",dtype={"game":str}).set_index("game")
-power={"acc","big-ten","big-12","sec","big-east","atlantic-coast","southeastern"}
+power={"atlantic-coast-conference","big-ten-conference","big-12-conference","southeastern-conference","big-east-conference"}
+assert power <= set(box.conference), "Missing power conference mapping"
 hist=defaultdict(list)
 prior=[]
 X=[]; y=[]; rows=[]
@@ -67,6 +68,7 @@ for day,daybox in box.sort_values(["date","game"]).groupby("date",sort=True):
     for a,b,*_ in batch:
         for t in (a,b):hist[t["team"]].append(t);prior.append(t)
 df=pd.DataFrame(rows)
+assert set(df.tier)=={0,1,2}, "Conference coverage failed"
 assert len(df)==len(v15) and df.game.is_unique,"Identical-game coverage failed"
 df.to_csv("model/v16_experiment.csv",index=False)
 def metrics(g):
