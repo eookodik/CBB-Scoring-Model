@@ -1,14 +1,17 @@
 import urllib.request,json,hashlib
 from pathlib import Path
-import duckdb
-p=Path("model"); base="https://github.com/WalrusQuant/sportsleader-data/releases/download/"
-url=base+"cbb_injuries/2027.parquet"
-with urllib.request.urlopen(url,timeout=90) as r: data=r.read()
-f=p/"injuries_2027.parquet";f.write_bytes(data)
-c=duckdb.connect()
-d=c.execute("SELECT * FROM read_parquet(?)",[str(f)]).df()
-report={"source":url,"rows":len(d),"columns":list(d.columns),"sha256":hashlib.sha256(data).hexdigest()}
-for k in ["valid_from","valid_to","date","captured_at"]:
-    if k in d and d[k].notna().any():report[k]=[str(d[k].min()),str(d[k].max())]
-(p/"injury_archive_report.json").write_text(json.dumps(report,indent=2))
+base="https://huggingface.co/datasets/mvpeav/cbb-sim-data-public"
+api="https://huggingface.co/api/datasets/mvpeav/cbb-sim-data-public/tree/main/raw/injuries/espn?recursive=true&expand=false"
+with urllib.request.urlopen(api,timeout=60) as r: entries=json.load(r)
+p=Path("model/injury_snapshots");p.mkdir(parents=True,exist_ok=True)
+report=[]
+for e in entries:
+    if e["type"]!="file":continue
+    path=e["path"]
+    with urllib.request.urlopen(base+"/resolve/main/"+urllib.parse.quote(path),timeout=60) as r:data=r.read()
+    target=p/path.removeprefix("raw/injuries/espn/")
+    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+    report.append({"path":path,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+assert report,"No injury files"
+Path("model/injury_archive_report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report))
