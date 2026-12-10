@@ -46,5 +46,5 @@ jobs:
             model/external_daily_ratings.csv
             model/external_rating_matches.csv
             model/availability/
-            model/injuries_2027.parquet
+            model/injury_snapshots/
             model/injury_archive_report.json
