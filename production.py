@@ -1,4 +1,6 @@
 import csv,json,pathlib,urllib.request,datetime,statistics,os
+import model_v15 as engine
+import numpy as np
 from zoneinfo import ZoneInfo
 P=pathlib.Path("production");P.mkdir(exist_ok=True)
 def read(p):
@@ -33,13 +35,19 @@ for e in fetch(today).get("events",[]):
     c=e["competitions"][0]; start=datetime.datetime.fromisoformat(e["date"].replace("Z","+00:00"))
     if start<=now or e["id"] in seen:continue
     cs=c["competitors"]; a,b=[team(str(t["team"]["id"])) for t in cs]
-    if not a or not b:continue
+    ids=[str(t["team"]["id"]) for t in cs]
+    if not all(i in engine.hist for i in ids):continue
+    assert all(d<str(today) for d,_,_ in engine.games), "same-day training leakage"
+    f=engine.features(*[dict(team=i,venue="neutral" if c.get("neutralSite") else t["homeAway"]) for i,t in zip(ids,cs)])
+    chosen=min(engine.alphas,key=lambda k:np.mean(engine.errors[k]) if engine.errors[k] else float("inf"))
+    total=float(engine.make_pipeline(engine.StandardScaler(),engine.Ridge(alpha=chosen)).fit(engine.X,engine.Y).predict([f])[0]) if len(engine.Y)>=100 else f[0]
     pace=(a[2]+b[2])/2; sa=pace*a[0]*b[1]/(100*league);sb=pace*b[0]*a[1]/(100*league)
-    new.append(dict(game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=sa+sb,model_version="V15-frozen-baseline"))
+    sa,sb=total*sa/(sa+sb),total*sb/(sa+sb)
+    new.append(dict(game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=sa+sb,model_version="V15-shared-ridge"))
 write(archive,old+new)
 actual={}
 for r in read("model/walk_forward.csv"):actual[r["game"]]=float(r["actual"])
 graded=[dict(**r,actual=actual[r["game"]],error=float(r["total"])-actual[r["game"]]) for r in old if r["game"] in actual]
 write(P/"prospective_results.csv",graded)
-report=dict(new_forecasts=len(new),archived=len(old)+len(new),prospective_graded=len(graded),prospective_mae=statistics.mean(abs(r["error"]) for r in graded) if graded else None,validation_status="PENDING",minimum_prospective_games=200,limitations=["No verified historical injury archive","No complete verified market archive","No prospective benchmark comparison"])
+report=dict(new_forecasts=len(new),archived=len(old)+len(new),prospective_graded=len(graded),prospective_mae=statistics.mean(abs(r["error"]) for r in graded if r["model_version"]=="V15-shared-ridge") if any(r["model_version"]=="V15-shared-ridge" for r in graded) else None,validation_status="PENDING",minimum_prospective_games=200,limitations=["No verified historical injury archive","No complete verified market archive","No prospective benchmark comparison"])
 (P/"status.json").write_text(json.dumps(report,indent=2));print(report)
