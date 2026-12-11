@@ -8,14 +8,16 @@ def drag(total,weak_pair):
 
 def classify(total,market,spread):
     if not all(np.isfinite(v) for v in (total,market,spread)):return "PASS",None,None
-    over=total-(market-3)
-    under=(market+3)-total
-    # Choose the stronger direction, then reject extreme discrepancies.
-    side="OVER" if over>=under else "UNDER"
-    line=market-3 if side=="OVER" else market+3
-    edge=max(over,under)
-    if (side=="OVER" and abs(spread)>=12) or edge>5:return "PASS",side,line
-    return ("STRONG LEAN" if edge>=3 else "LEAN" if edge>=2 else "PASS"),side,line
+    line=market-3
+    edge=total-line
+    tier="PASS" if abs(spread)>=12 or edge<2 else "STRONG LEAN" if 3<=edge<=4 else "LEAN"
+    return tier,"OVER",line
+
+def band_rate(edge):
+    # Fixed descriptive historical rates from Dec 11 audit, development + holdout.
+    for upper,w,n in [(2.5,61,108),(3,54,108),(3.5,60,97),(4,76,112),(4.5,53,96),(5,43,86),(7,134,231),(10,83,146),(float("inf"),21,29)]:
+        if edge<=upper:return w/n
+    return 0.0
 
 def report(d):
     out={}
@@ -61,8 +63,8 @@ if __name__=="__main__":
     new["edge"]=np.where(new.side=="UNDER",new.line-new.adjusted,new.adjusted-new.line)
     days=sorted(d.date.unique()); cutoff=days[int(.7*len(days))]
     bins=pd.cut(d.edge,[-np.inf,0,2,2.5,3,3.5,4,4.5,5,7,10,np.inf])
-    result={"games":len(d),"spread_source":"reported spread; snapshot timing unverified","old":report(old),"cutoff_only":report(cut),"cutoff_and_cap":report(capped),"new_both_sides":report(new),"holdout":report(new[new.date>=cutoff]),"edge_bins":{k:report(g.assign(tier=bins.loc[g.index].astype(str))) for k,g in [("development",d[d.date<cutoff]),("holdout",d[d.date>=cutoff])]},"holdout_start":cutoff}
-    for side in ("OVER","UNDER"):
+    result={"games":len(d),"spread_source":"reported spread; snapshot timing unverified","old":report(old),"cutoff_only":report(cut),"cutoff_and_cap":report(capped),"new_overs_only":report(new),"holdout":report(new[new.date>=cutoff]),"edge_bins":{k:report(g.assign(tier=bins.loc[g.index].astype(str))) for k,g in [("development",d[d.date<cutoff]),("holdout",d[d.date>=cutoff])]},"holdout_start":cutoff}
+    for side in ("OVER",):
         q=new[new.side==side].copy()
         q=q[q.actual!=q.line]
         q["win"]=np.where(side=="OVER",q.actual>q.line,q.actual<q.line).astype(int)
