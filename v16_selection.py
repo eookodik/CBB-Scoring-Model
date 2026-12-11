@@ -9,14 +9,8 @@ def synthetic_price(line,market_residuals,hold_factor=1.047619):
     return 1/min(.99,win*hold_factor)
 
 def select_parlays(rows,max_legs=8,min_legs=4):
-    eligible=[]
-    for r in rows:
-        if r.get("margin_proxy",float("inf"))>14.5:continue
-        p=r.get("prob");price=r.get("actual_decimal")
-        if p is None or price is None or not np.isfinite(p) or not np.isfinite(price):continue
-        ev=p*price-1
-        if ev>0:eligible.append(dict(r,ev=ev))
-    eligible.sort(key=lambda r:r["ev"],reverse=True)
+    eligible=[r for r in rows if r.get("decision") in ("STRONG LEAN","LEAN") and 2<=r.get("edge",-1)<=5 and np.isfinite(r.get("prob",float("nan"))) and r.get("side") in ("OVER","UNDER") and np.isfinite(r.get("spread",float("nan"))) and not (r["side"]=="OVER" and abs(r["spread"])>=12)]
+    eligible.sort(key=lambda r:r["prob"],reverse=True)
     used=set();teams=set();tickets=[]
     while eligible:
         legs=[]
@@ -26,6 +20,6 @@ def select_parlays(rows,max_legs=8,min_legs=4):
             legs.append(r);used.add(r["game"]);teams.update(ids)
             if len(legs)==max_legs:break
         if len(legs)<min_legs:break
-        tickets.append({"legs":legs,"independence_estimate":float(np.prod([r["prob"] for r in legs])),"decimal":float(np.prod([r["actual_decimal"] for r in legs]))})
+        tickets.append({"legs":legs,"independence_estimate":float(np.prod([r["prob"] for r in legs]))})
         eligible=[r for r in eligible if r["game"] not in used]
     return tickets
