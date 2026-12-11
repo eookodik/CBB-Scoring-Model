@@ -43,12 +43,17 @@ if __name__=="__main__":
     ), market AS (
       SELECT *, row_number() OVER(PARTITION BY game ORDER BY provider) rn
       FROM read_csv_auto('model/espn_market_archive.csv')
-      WHERE lower(provider) LIKE '%draftkings%' AND opening_total IS NOT NULL AND reported_spread IS NOT NULL
+      WHERE regexp_replace(lower(provider), '[^a-z0-9]', '', 'g') LIKE '%draftkings%' AND opening_total IS NOT NULL AND reported_spread IS NOT NULL
     )
     SELECT a.*,m.opening_total,m.reported_spread,coalesce(w.weak_pair,false) weak_pair
-    FROM read_csv_auto('model/torvik_validation.csv') a JOIN market m ON a.game=m.game AND m.rn=1
+    FROM read_csv_auto('model/torvik_validation.csv') a JOIN market m ON CAST(a.game AS VARCHAR)=CAST(m.game AS VARCHAR) AND m.rn=1
     LEFT JOIN weak w ON CAST(a.game AS VARCHAR)=w.game ORDER BY a.date""").df()
-    assert len(d)>=100
+    print("Historical joined games:",len(d))
+    if len(d)<100:
+        result={"games":len(d),"status":"INSUFFICIENT_SAMPLE","warning":"Fewer than 100 joined historical games; calibration withheld"}
+        (p/"v16_rules_report.json").write_text(json.dumps(result,indent=2))
+        print("WARNING:",result["warning"])
+        raise SystemExit(0)
     d["date"]=d.date.astype(str)
     d["line"]=d.opening_total-3
     d["side"]="OVER"
