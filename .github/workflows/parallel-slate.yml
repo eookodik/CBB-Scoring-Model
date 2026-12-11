@@ -43,6 +43,8 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/production-v16.yml
+    secrets:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
   publish:
     needs: [v15-primary, v16-shadow]
     if: ${{ always() }}
@@ -87,8 +89,25 @@ jobs:
                           rate=m.get("rate")
                           lines.append("| "+ " | ".join(map(str,[scenario,tier,m.get("n"),m.get("wins"),m.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
           else: lines+=["","Historical backtest unavailable in this run."]
+          picks=list(dest.rglob("v16_today.csv"))
+          summary=["## Tonight's V16 Over selections","","| Matchup | Provider | Main total | Over -3 | Spread | Edge | Rating |","|---|---|---:|---:|---:|---:|---|"]
+          count=0
+          if picks:
+              with picks[0].open() as f:
+                  for r in csv.DictReader(f):
+                      if r.get("decision") not in ("STRONG LEAN","LEAN"):continue
+                      count+=1
+                      summary.append("| "+" | ".join([r["team_b"]+" @ "+r["team_a"],r.get("market_provider","unknown"),r["main_total"],r["buydown_total"],r["spread"],f'{float(r["edge"]):.2f}',r["decision"]])+" |")
+          if not count:summary+=["","No qualifying selections published; see odds audit for market coverage."]
+          summary+=["","Alternate lines are hypothetical, not verified sportsbook offers.","","## Parlays"]
+          for f in dest.rglob("v16_parlays.json"):
+              for i,t in enumerate(json.loads(f.read_text()),1):
+                  summary+=["",f"### Ticket {i}"]
+                  for r in t["legs"]:
+                      summary.append(f'- {r["team_b"]} @ {r["team_a"]}: Over {r["buydown_total"]} (main {r["main_total"]}, {r.get("market_provider","unknown")}, {r["decision"]})')
+          lines+=[""]+summary
           (dest/"README.md").write_text("\n".join(lines)+"\n")
-          Path("results/README.md").write_text("# Latest slate run\n\n["+day+" — run "+os.environ["GITHUB_RUN_ID"]+"]("+str(dest.relative_to("results"))+"/README.md)\n")
+          Path("results/README.md").write_text("# Latest slate run\n\n["+day+" — run "+os.environ["GITHUB_RUN_ID"]+"]("+str(dest.relative_to("results"))+"/README.md)\n\n"+"\n".join(summary)+"\n")
           PY
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
