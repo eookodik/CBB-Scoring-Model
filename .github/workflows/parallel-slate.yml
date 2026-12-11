@@ -81,7 +81,7 @@ jobs:
               lines+=["","## Historical backtest","Games: "+str(report.get("games","unknown")),"","| Scenario | Tier | Games | Wins | Losses | Win rate |","|---|---|---:|---:|---:|---:|"]
               with (dest/"backtest_summary.csv").open("w",newline="") as out:
                   w=csv.writer(out);w.writerow(["scenario","tier","n","wins","losses","pushes","rate"])
-                  for scenario in ("old","cutoff_only","cutoff_and_cap","new_both_sides","holdout"):
+                  for scenario in ("old","cutoff_only","cutoff_and_cap","new_overs_only","holdout"):
                       for tier,m in report.get(scenario,{}).items():
                           w.writerow([scenario,tier]+[m.get(k) for k in ("n","wins","losses","pushes","rate")])
                           rate=m.get("rate")
