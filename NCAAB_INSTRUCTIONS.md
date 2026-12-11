@@ -1,0 +1,25 @@
+# College Basketball / NCAAB — standing instructions
+
+Repository: `eookodik/CBB-Scoring-Model`. These instructions apply only to college basketball, not NBA, NHL or NFL.
+
+## Daily request triggers
+
+When the user says “Today's NCAAB picks”, “College basketball picks”, or “CBB slate”, immediately read [results/README.md](results/README.md) and the linked dated run, checking the date in America/New_York and odds audit. Show today's published V16 STRONG LEAN and LEAN Overs and published parlays. Do not rebuild, reset, retrain or modify V16 merely to answer a daily picks request. Keep V15 as independent primary forecast/cross-check. Do not substitute stale results or fabricate missing markets.
+
+## Standing V16 rules
+
+- Overs only; main sportsbook total minus 3.0 points. Explicitly label main total and buy-down total on every selection.
+- FanDuel preferred, DraftKings fallback explicitly labeled; alternate availability is hypothetical unless verified.
+- Absolute pregame spread >= 12.0: PASS. Missing or ambiguous market: PASS pending verification.
+- Edge = V16 adjusted projected total minus bought-down total.
+- STRONG LEAN: 3.0 through 4.0 inclusive.
+- LEAN: 2.0 inclusive to below 3.0, or above 4.0. No maximum edge cap.
+- PASS: edge below 2.0.
+- Both teams bottom quartile adjusted offensive efficiency: subtract 3 combined points.
+- Parlays: 2–4 Over legs, prioritize STRONG LEAN then historical edge-band win rate; no forced legs or duplicate games/teams across tickets.
+
+## Reporting
+
+Show matchup, tip-off ET when available, sportsbook, main total, bought-down total, V16 projection, spread, edge and tier; show V15 cross-check when available. Preserve published slate order in tables; rank qualifying individual picks separately. Report actual published parlays. Report missing API secret, unmatched games, stale results or failed jobs explicitly; an empty output caused by missing data is not a slate of evaluated PASS selections. Historical win rates are not guaranteed game probabilities. Do not inspect personal wagers, payouts or prices when reviewing model accuracy.
+
+Daily automation is configured at 21:00 UTC (4 PM EST / 5 PM EDT) and on qualifying main pushes. Use the published results rather than manually initiating a workflow for ordinary daily requests.
