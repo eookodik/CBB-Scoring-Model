@@ -234,6 +234,7 @@ id,name,conference
 2750,Wright State,horizon-league
 304,Idaho State,big-sky-conference
 2636,UTSA,american-conference
+2046,Austin Peay,united-athletic-conference
 2916,Incarnate Word,southland-conference
 2541,Santa Clara,west-coast-conference
 2382,Mercer,southern-conference
@@ -312,21 +313,21 @@ id,name,conference
 2275,Hofstra,coastal-athletic-association
 2492,Pepperdine,west-coast-conference
 30,USC,big-ten-conference
+2320,Lamar,southland-conference
 204,Oregon State,pac-12-conference
 2908,South Carolina Upstate,big-south-conference
 2110,Central Arkansas,united-athletic-conference
 198,Oral Roberts,summit-league
 145,Ole Miss,southeastern-conference
 2454,North Florida,atlantic-sun-conference
-2046,Austin Peay,united-athletic-conference
 292,UT Rio Grande Valley,southland-conference
-2320,Lamar,southland-conference
 2623,Missouri State,conference-usa
 245,Texas A&M,southeastern-conference
 2277,Houston Christian,southland-conference
 2655,Tulane,american-conference
 254,Utah,big-12-conference
 56,Stetson,atlantic-sun-conference
+48,Delaware,conference-usa
 328,Utah State,pac-12-conference
 350,UNC Wilmington,coastal-athletic-association
 2448,North Carolina A&T,coastal-athletic-association
@@ -350,7 +351,6 @@ id,name,conference
 2031,Little Rock,united-athletic-conference
 159,Dartmouth,ivy-league
 2026,App State,sun-belt-conference
-48,Delaware,conference-usa
 2352,Loyola Maryland,patriot-league
 164,Rutgers,big-ten-conference
 2514,Quinnipiac,metro-conference
