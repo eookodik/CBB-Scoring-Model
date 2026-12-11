@@ -25,6 +25,9 @@ jobs:
       - run: python test_v16_fallback.py
       - run: python external_ratings_audit.py
       - run: python torvik_validation.py
+      - run: python espn_market_backfill.py
+      - run: python v16_rules.py
+      - run: mkdir -p v16_shadow_predictions && cp model/v16_rules_report.json v16_shadow_predictions/
       - run: python production_v16.py
         env:
           V16_DRY_RUN: '1'
