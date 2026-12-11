@@ -2,7 +2,7 @@ import numpy as np
 from v16_calibration import calibrate
 from v16_selection import synthetic_price,select_parlays
 from v16_injuries import injury_flags,adjust_matchup
-from v16_rules import classify
+from v16_rules import classify,band_rate
 
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
@@ -22,11 +22,11 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     market=float(odds["main_total"])
     spread=float(odds.get("spread",float("nan")))
     tier,side,line=classify(r["total"],market,spread)
-    r.update(decision=tier,side=side,line=line,spread=spread)
+    r.update(decision=tier,side=side,line=line,main_total=market,buydown_total=market-3,spread=spread)
     if side is None:return r
     edge=(r["total"]-line) if side=="OVER" else (line-r["total"])
     history=train[train.side==side] if "side" in train else train.iloc[0:0]
-    r.update(edge=edge,prob=calibrate(history,edge))
+    r.update(edge=edge,prob=calibrate(history,edge),historical_band_rate=band_rate(edge))
     return r
 
 def tickets(rows):
