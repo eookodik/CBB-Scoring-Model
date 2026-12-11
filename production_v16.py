@@ -4,6 +4,7 @@ from v16_fallback import SOS,select_scores
 import os
 from v16_integrated import evaluate,tickets
 from zoneinfo import ZoneInfo
+from v16_live_odds import fetch,match
 
 def process_slate(rows,train,residuals,inputs):
     out=[]
@@ -52,6 +53,17 @@ def main():
         rows.append(dict(weak_pair=bool(version=="V16-Torvik" and all(teams[i]["adj_oe"]<=q25 for i in ids)),team_ids=ids,pace=pace,game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=total,model_minus3=total-3,model_version=version,rating_date=str(r.date.max()),margin_proxy=abs(sa-sb),diagnostic_over_probability=float(np.mean(np.rint(total+errors)>total-3)),market_status="FANDUEL_MATCH_REQUIRED",decision="PASS_PENDING_MARKET"))
     cols=["game","date","issued","start","team_a","team_b","score_a","score_b","total","model_minus3","model_version","rating_date","margin_proxy","diagnostic_over_probability","market_status","decision"]
     inputs=json.loads(Path("production/v16_inputs.json").read_text()) if Path("production/v16_inputs.json").exists() else {}
+    for row in rows:
+        for i,label in enumerate(("a","b")):
+            t=teams.get(row["team_ids"][i],{})
+            row["aliases_"+label]=[str(t["team"])] if t.get("team") else []
+    live,usage=fetch()
+    matched,match_audit=match(rows,live)
+    for row in rows:
+        gid=str(row["game"])
+        inputs.setdefault(gid,{}).pop("odds",None)
+        if gid in matched:inputs[gid]["odds"]=matched[gid]
+    (p/"odds_audit.json").write_text(json.dumps(dict(usage=usage,matches=match_audit),indent=2))
     train=pd.concat([pd.read_csv(f"model/v16_calibrated_{side}.csv") for side in ("over","under") if Path(f"model/v16_calibrated_{side}.csv").exists()],ignore_index=True) if Path("model/v16_calibrated_over.csv").exists() else pd.DataFrame(columns=["edge","win","date","side"])
     train=train[train.date.astype(str)<str(today)]
     rows,parlays=process_slate(rows,train,errors,inputs)
@@ -62,6 +74,6 @@ def main():
     old=pd.read_csv(archive,dtype={"game":str}) if archive.exists() else pd.DataFrame(columns=cols)
     d=pd.concat([old,d]).drop_duplicates("game",keep="first")
     if not os.getenv("V16_DRY_RUN"):d.to_csv(archive,index=False)
-    print(json.dumps({"model":"V16-Torvik","new_slate":len(rows),"archived":len(d),"residuals":len(errors),"rating_date":str(r.date.max()),"market_decisions":"pending verified FanDuel match"}))
+    print(json.dumps({"model":"V16-Torvik","new_slate":len(rows),"archived":len(d),"residuals":len(errors),"rating_date":str(r.date.max()),"market_matches":len(matched),"odds_usage":usage}))
 
 if __name__=="__main__":main()
