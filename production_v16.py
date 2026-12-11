@@ -30,10 +30,14 @@ def main():
     teams=r.set_index(r.team_id.astype(str)).to_dict("index")
     box=pd.read_csv("model/team_box.csv",dtype={"team":str,"game":str,"opponent":str})
     sos=SOS(box,today)
-    audit=pd.read_csv("model/torvik_validation.csv")
-    audit=audit[pd.to_datetime(audit.date)<pd.Timestamp(today)]
+    audit=pd.DataFrame(columns=["date","actual","torvik","sos"])
+    try:
+        audit=pd.read_csv("model/torvik_validation.csv")
+        audit=audit[pd.to_datetime(audit.date)<pd.Timestamp(today)]
+    except (OSError,ValueError,KeyError) as exc:
+        print("WARNING: historical diagnostics unavailable:",type(exc).__name__)
+        audit=pd.DataFrame(columns=["date","actual","torvik","sos"])
     errors=(audit.actual-audit.torvik).dropna().to_numpy()
-    assert len(errors)>=100
     url="https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates="+today.strftime("%Y%m%d")
     with urllib.request.urlopen(url,timeout=60) as f:events=json.load(f)["events"]
     errors=(audit.actual-audit.torvik).dropna().to_numpy()
@@ -50,7 +54,7 @@ def main():
         errors=(audit.actual-audit["torvik" if version=="V16-Torvik" else "sos"]).dropna().to_numpy()
         pace=teams[ids[0]]["adj_tempo"]*teams[ids[1]]["adj_tempo"]/l.adj_tempo if version=="V16-Torvik" else sos.team(ids[0])[2]*sos.team(ids[1])[2]/sos.tempo
         total=sa+sb
-        rows.append(dict(weak_pair=bool(version=="V16-Torvik" and all(teams[i]["adj_oe"]<=q25 for i in ids)),team_ids=ids,pace=pace,game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=total,model_minus3=total-3,model_version=version,rating_date=str(r.date.max()),margin_proxy=abs(sa-sb),diagnostic_over_probability=float(np.mean(np.rint(total+errors)>total-3)),market_status="FANDUEL_MATCH_REQUIRED",decision="PASS_PENDING_MARKET"))
+        rows.append(dict(weak_pair=bool(version=="V16-Torvik" and all(teams[i]["adj_oe"]<=q25 for i in ids)),team_ids=ids,pace=pace,game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=total,model_minus3=total-3,model_version=version,rating_date=str(r.date.max()),margin_proxy=abs(sa-sb),diagnostic_over_probability=float(np.mean(np.rint(total+errors)>total-3)) if len(errors)>=100 else None,market_status="FANDUEL_MATCH_REQUIRED",decision="PASS_PENDING_MARKET"))
     cols=["game","date","issued","start","team_a","team_b","score_a","score_b","total","model_minus3","model_version","rating_date","margin_proxy","diagnostic_over_probability","market_status","decision"]
     inputs=json.loads(Path("production/v16_inputs.json").read_text()) if Path("production/v16_inputs.json").exists() else {}
     for row in rows:
@@ -64,8 +68,13 @@ def main():
         inputs.setdefault(gid,{}).pop("odds",None)
         if gid in matched:inputs[gid]["odds"]=matched[gid]
     (p/"odds_audit.json").write_text(json.dumps(dict(usage=usage,matches=match_audit),indent=2))
-    train=pd.concat([pd.read_csv(f"model/v16_calibrated_{side}.csv") for side in ("over","under") if Path(f"model/v16_calibrated_{side}.csv").exists()],ignore_index=True) if Path("model/v16_calibrated_over.csv").exists() else pd.DataFrame(columns=["edge","win","date","side"])
-    train=train[train.date.astype(str)<str(today)]
+    train=pd.DataFrame(columns=["edge","win","date","side"])
+    try:
+        train=pd.read_csv("model/v16_calibrated_over.csv")
+        train=train[train.date.astype(str)<str(today)]
+        if not {"edge","win","side"}.issubset(train.columns):raise ValueError("invalid calibration schema")
+    except (OSError,ValueError,KeyError):
+        train=pd.DataFrame(columns=["edge","win","date","side"])
     rows,parlays=process_slate(rows,train,errors,inputs)
     (p/"v16_parlays.json").write_text(json.dumps(parlays,default=str))
     d=pd.DataFrame(rows) if rows else pd.DataFrame(columns=cols)
