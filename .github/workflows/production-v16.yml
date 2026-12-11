@@ -2,8 +2,9 @@ name: V16 shadow comparison
 on:
   workflow_dispatch:
   workflow_call:
-  schedule:
-    - cron: '0 14,18,22 * * *'
+    secrets:
+      ODDS_API_KEY:
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -30,8 +31,7 @@ jobs:
       - run: mkdir -p v16_shadow_predictions && cp model/v16_rules_report.json v16_shadow_predictions/
       - run: python production_v16.py
         env:
-          V16_DRY_RUN: '1'
-      - run: python production_v16.py
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: v16-shadow-predictions
