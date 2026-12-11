@@ -23,3 +23,6 @@ When the user says “Today's NCAAB picks”, “College basketball picks”, or
 Show matchup, tip-off ET when available, sportsbook, main total, bought-down total, V16 projection, spread, edge and tier; show V15 cross-check when available. Preserve published slate order in tables; rank qualifying individual picks separately. Report actual published parlays. Report missing API secret, unmatched games, stale results or failed jobs explicitly; an empty output caused by missing data is not a slate of evaluated PASS selections. Historical win rates are not guaranteed game probabilities. Do not inspect personal wagers, payouts or prices when reviewing model accuracy.
 
 Daily automation is configured at 21:00 UTC (4 PM EST / 5 PM EDT) and on qualifying main pushes. Use the published results rather than manually initiating a workflow for ordinary daily requests.
+
+### Mandatory tip-off times
+Every individual pick, shortlist and parlay leg must include scheduled tip-off time in Eastern Time (ET). Read the published dated v16_today.csv start timestamp if the README omits it. Preserve chronological slate order and show confidence rank separately. Never invent missing times.
