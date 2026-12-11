@@ -1,0 +1,90 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 82,
+    "credits_remaining": "490",
+    "credits_used": "10",
+    "credits_last": "2",
+    "captured_at": "2026-12-11T22:10:30.324890+00:00"
+  },
+  "matches": [
+    {
+      "game": "401925928",
+      "team_a": "Northern Kentucky Norse",
+      "team_b": "South Carolina State Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918963",
+      "team_a": "NC State Wolfpack",
+      "team_b": "UNC Greensboro Spartans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401912236",
+      "team_a": "Columbia Lions",
+      "team_b": "Army Black Knights",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911710",
+      "team_a": "Western Illinois Leathernecks",
+      "team_b": "Tennessee State Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401927355",
+      "team_a": "Drake Bulldogs",
+      "team_b": "North Carolina Central Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906856",
+      "team_a": "Purdue Boilermakers",
+      "team_b": "Tennessee Volunteers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924923",
+      "team_a": "Colorado State Rams",
+      "team_b": "Wyoming Cowboys",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911402",
+      "team_a": "Memphis Tigers",
+      "team_b": "Grand Canyon Lopes",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909803",
+      "team_a": "Kansas State Wildcats",
+      "team_b": "Wichita State Shockers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925016",
+      "team_a": "Oregon State Beavers",
+      "team_b": "Lamar Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917566",
+      "team_a": "San Diego Toreros",
+      "team_b": "Prairie View A&M Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401927391",
+      "team_a": "UC Irvine Anteaters",
+      "team_b": "Northern Iowa Panthers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925883",
+      "team_a": "San Diego State Aztecs",
+      "team_b": "Montana State Bobcats",
+      "status": "MATCHED"
+    }
+  ]
+}
