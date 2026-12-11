@@ -1,0 +1,85 @@
+{
+  "usage": {
+    "status": "MISSING_SECRET"
+  },
+  "matches": [
+    {
+      "game": "401925928",
+      "team_a": "Northern Kentucky Norse",
+      "team_b": "South Carolina State Bulldogs",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401918963",
+      "team_a": "NC State Wolfpack",
+      "team_b": "UNC Greensboro Spartans",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401912236",
+      "team_a": "Columbia Lions",
+      "team_b": "Army Black Knights",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911710",
+      "team_a": "Western Illinois Leathernecks",
+      "team_b": "Tennessee State Tigers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401927355",
+      "team_a": "Drake Bulldogs",
+      "team_b": "North Carolina Central Eagles",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401906856",
+      "team_a": "Purdue Boilermakers",
+      "team_b": "Tennessee Volunteers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401924923",
+      "team_a": "Colorado State Rams",
+      "team_b": "Wyoming Cowboys",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911402",
+      "team_a": "Memphis Tigers",
+      "team_b": "Grand Canyon Lopes",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401909803",
+      "team_a": "Kansas State Wildcats",
+      "team_b": "Wichita State Shockers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401925016",
+      "team_a": "Oregon State Beavers",
+      "team_b": "Lamar Cardinals",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917566",
+      "team_a": "San Diego Toreros",
+      "team_b": "Prairie View A&M Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401927391",
+      "team_a": "UC Irvine Anteaters",
+      "team_b": "Northern Iowa Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401925883",
+      "team_a": "San Diego State Aztecs",
+      "team_b": "Montana State Bobcats",
+      "status": "UNMATCHED"
+    }
+  ]
+}
