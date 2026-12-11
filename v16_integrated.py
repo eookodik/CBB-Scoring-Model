@@ -22,7 +22,7 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     market=float(odds["main_total"])
     spread=float(odds.get("spread",float("nan")))
     tier,side,line=classify(r["total"],market,spread)
-    r.update(decision=tier,side=side,line=line,main_total=market,buydown_total=market-3,spread=spread)
+    r.update(decision=tier,side=side,line=line,main_total=market,buydown_total=market-3,spread=spread,market_status="MATCHED",market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),alternate_verified=False)
     if side is None:return r
     edge=(r["total"]-line) if side=="OVER" else (line-r["total"])
     history=train[train.side==side] if "side" in train else train.iloc[0:0]
