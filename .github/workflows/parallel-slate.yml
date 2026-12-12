@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore: ['results/**', 'production/**']
   schedule:
+    - cron: '0 15 * * *'
     - cron: '0 21 * * *'
 concurrency:
   group: parallel-slate-main
@@ -90,14 +91,32 @@ jobs:
                           lines.append("| "+ " | ".join(map(str,[scenario,tier,m.get("n"),m.get("wins"),m.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
           else: lines+=["","Historical backtest unavailable in this run."]
           picks=list(dest.rglob("v16_today.csv"))
-          summary=["## Tonight's V16 Over selections","","| Matchup | Provider | Main total | Over -3 | Spread | Edge | Rating |","|---|---|---:|---:|---:|---:|---|"]
+          now=datetime.now(ZoneInfo("America/New_York"))
+          def read_rows(path):
+              with path.open() as f:return list(csv.DictReader(f))
+          def start(r):return datetime.fromisoformat(r["start"].replace("Z","+00:00"))
+          def tip(r):return start(r).astimezone(ZoneInfo("America/New_York")).strftime("%I:%M %p").lstrip("0")
+          ledger=dest.parent/"v16_daily_ledger.csv"
+          prior=read_rows(ledger) if ledger.exists() else []
+          current=read_rows(picks[0]) if picks else []
+          merged={r["game"]:r for r in prior}
+          for r in current:
+              if r["game"] in merged and start(merged[r["game"]])<=now:continue
+              merged[r["game"]]=r
+          rows=sorted(merged.values(),key=start)
+          if rows:
+              fields=list(dict.fromkeys(k for r in rows for k in r))
+              with ledger.open("w",newline="") as f:
+                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+              shutil.copyfile(ledger,dest/"v16_daily_ledger.csv")
+          summary_cutoff=now
+
+          summary=["## Tonight's V16 Over selections","","| Tip-off ET | Matchup | Provider | Main total | Over -3 | Spread | Edge | Rating |","|---|---|---|---:|---:|---:|---:|---|"]
           count=0
-          if picks:
-              with picks[0].open() as f:
-                  for r in csv.DictReader(f):
-                      if r.get("decision") not in ("STRONG LEAN","LEAN"):continue
-                      count+=1
-                      summary.append("| "+" | ".join([r["team_b"]+" @ "+r["team_a"],r.get("market_provider","unknown"),r["main_total"],r["buydown_total"],r["spread"],f'{float(r["edge"]):.2f}',r["decision"]])+" |")
+          for r in rows:
+              if r.get("decision") not in ("STRONG LEAN","LEAN"):continue
+              count+=1
+              summary.append("| "+" | ".join([tip(r),r["team_b"]+" @ "+r["team_a"],r.get("market_provider","unknown"),r["main_total"],r["buydown_total"],r["spread"],f'{float(r["edge"]):.2f}',r["decision"]])+ " |")
           if not count:summary+=["","No qualifying selections published; see odds audit for market coverage."]
           for f in dest.rglob("odds_audit.json"):
               audit=json.loads(f.read_text())
@@ -106,12 +125,12 @@ jobs:
                   summary.append("- "+k+": "+str(audit.get("usage",{}).get(k,"unavailable")))
               for m in audit.get("matches",[]):
                   if m["status"]!="MATCHED":summary.append("- "+m["team_a"]+" / "+m["team_b"]+": "+m["status"])
-          summary+=["","Alternate lines are hypothetical, not verified sportsbook offers.","","## Parlays"]
+          summary+=["","Earlier selections are retained for tracking; started games are not new picks.","Alternate lines are hypothetical, not verified sportsbook offers.","","## Parlays (current run only)"]
           for f in dest.rglob("v16_parlays.json"):
               for i,t in enumerate(json.loads(f.read_text()),1):
                   summary+=["",f"### Ticket {i}"]
                   for r in t["legs"]:
-                      summary.append(f'- {r["team_b"]} @ {r["team_a"]}: Over {r["buydown_total"]} (main {r["main_total"]}, {r.get("market_provider","unknown")}, {r["decision"]})')
+                      summary.append(f'- {tip(r)} ET — {r["team_b"]} @ {r["team_a"]}: Over {r["buydown_total"]} (main {r["main_total"]}, {r.get("market_provider","unknown")}, {r["decision"]})')
           lines+=[""]+summary
           (dest/"README.md").write_text("\n".join(lines)+"\n")
           Path("results/README.md").write_text("# Latest slate run\n\n["+day+" — run "+os.environ["GITHUB_RUN_ID"]+"]("+str(dest.relative_to("results"))+"/README.md)\n\n"+"\n".join(summary)+"\n")
