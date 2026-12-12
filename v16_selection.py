@@ -10,18 +10,19 @@ def synthetic_price(line,market_residuals,hold_factor=1.047619):
 
 def select_parlays(rows,max_legs=4,min_legs=2):
     eligible=[r for r in rows if r.get("decision") in ("STRONG LEAN","LEAN") and r.get("edge",-1)>=2 and r.get("side")=="OVER" and np.isfinite(r.get("spread",float("nan"))) and abs(r["spread"])<12]
-    eligible.sort(key=lambda r:(r["decision"]=="STRONG LEAN",r.get("historical_band_rate",0)),reverse=True)
+    def tier(r):
+        return 2 if r["decision"]=="STRONG LEAN" and 3.5<=r["edge"]<=4 else 1 if r["decision"]=="STRONG LEAN" else 0
+    eligible.sort(key=lambda r:(tier(r),r.get("historical_band_rate") or 0),reverse=True)
     used=set();teams=set();tickets=[]
-    while eligible:
-        legs=[]
-        limit=min(max_legs,len(eligible))
-        if len(eligible)-limit==1 and limit>min_legs:limit-=1
+    for level in (2,1,0):
+        pool=[]
         for r in eligible:
             ids=set(r["team_ids"])
-            if r["game"] in used or ids&teams:continue
-            legs.append(r);used.add(r["game"]);teams.update(ids)
-            if len(legs)==limit:break
-        if len(legs)<min_legs:break
-        tickets.append({"legs":legs})
-        eligible=[r for r in eligible if r["game"] not in used]
+            if tier(r)!=level or r["game"] in used or ids&teams:continue
+            pool.append(r);used.add(r["game"]);teams.update(ids)
+        while len(pool)>=min_legs:
+            limit=min(max_legs,len(pool))
+            if len(pool)-limit==1 and limit>min_legs:limit-=1
+            tickets.append({"legs":pool[:limit]})
+            pool=pool[limit:]
     return tickets
