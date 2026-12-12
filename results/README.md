@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-12 — run 49005826082](2026-12-12/49005826082/README.md)
+[2026-12-12 — run 49005830122](2026-12-12/49005830122/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -39,8 +39,8 @@
 ## Live odds audit
 API status: OK
 - events: 91
-- credits_remaining: 470
-- credits_used: 30
+- credits_remaining: 468
+- credits_used: 32
 - credits_last: 2
 - Maine Black Bears / Boston University Terriers: UNMATCHED
 - Buffalo Bulls / Purdue Fort Wayne Mastodons: UNMATCHED
