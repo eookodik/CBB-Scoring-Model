@@ -47,9 +47,12 @@ jobs:
       - run: python torvik_validation.py
       - run: python espn_market_backfill.py
       - run: python v16_rules.py
+      - run: python v16_sos_market_backtest.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: v16-backtest-predictions
-          path: model/v16_rules_report.json
+          path: |
+            model/v16_rules_report.json
+            model/v16_sos_market_backtest.json
           if-no-files-found: warn

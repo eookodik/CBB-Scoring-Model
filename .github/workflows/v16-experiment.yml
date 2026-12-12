@@ -4,6 +4,11 @@ on:
   push:
     paths:
       - model_v16_experiment.py
+      - v16_fallback.py
+      - v16_integrated.py
+      - v16_sos_market_backtest.py
+      - test_v16_fallback.py
+      - test_v16_integrated.py
       - v16_probability_audit.py
       - espn_market_backfill.py
       - external_ratings_audit.py
@@ -27,6 +32,7 @@ jobs:
       - run: python external_ratings_audit.py
         continue-on-error: true
       - run: python torvik_validation.py
+      - run: python v16_sos_market_backtest.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,6 +49,7 @@ jobs:
             model/market_blend_report.json
             model/torvik_validation.csv
             model/torvik_validation_report.json
+            model/v16_sos_market_backtest.json
             model/external_daily_ratings.csv
             model/external_rating_matches.csv
             model/availability/

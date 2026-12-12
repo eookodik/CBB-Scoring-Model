@@ -91,6 +91,17 @@ jobs:
                           rate=m.get("rate")
                           lines.append("| "+ " | ".join(map(str,[scenario,tier,m.get("n"),m.get("wins"),m.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
           else: lines+=["","Historical backtest unavailable in this run."]
+          comparisons=list(dest.rglob("v16_sos_market_backtest.json"))
+          if comparisons:
+              report=json.loads(comparisons[0].read_text())
+              lines+=["","## SOS-regressed and market-anchored V16 backtest","Games: "+str(report.get("games","unknown")),"","| Model | SOS group | OVER picks | Wins | Losses | Win rate |","|---|---|---:|---:|---:|---:|"]
+              for model,label in (("old_v16","Old V16"),("sos_recent_market_anchored_v16","SOS + recent form + market")):
+                  for group in ("low_sos","high_sos"):
+                      metrics=report.get(model,{}).get(group,{})
+                      rate=metrics.get("win_rate")
+                      lines.append("| "+ " | ".join(map(str,[label,group.replace("_"," "),metrics.get("over_picks"),metrics.get("wins"),metrics.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
+                  lines.append("| "+label+" | parity | | | | "+str(report.get(model,{}).get("parity_status","unknown"))+" |")
+          else: lines+=["","SOS-regressed and market-anchored comparison unavailable in this run."]
           picks=list(dest.rglob("v16_today.csv"))
           now=datetime.now(ZoneInfo("America/New_York"))
           def read_rows(path):
@@ -120,9 +131,10 @@ jobs:
           active=[r for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN")]
           priority=[r for r in active if r["decision"]=="STRONG LEAN"]
           ranked=sorted(priority,key=lambda r:(label(r)!="TOP PRIORITY",-float(r.get("historical_band_rate") or 0),abs(float(r["edge"])-3.75),start(r)))
+          rank_by_game={r["game"]:i for i,r in enumerate(ranked,1)}
           summary=["## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)","","**Individual Straight Plays**","","| Rank "+header[0],"|---"+header[1]]
-          for i,r in enumerate(ranked,1):
-              summary.append("| #"+str(i)+" "+table([r])[2])
+          for r in sorted(ranked,key=start):
+              summary.append("| #"+str(rank_by_game[r["game"]])+" "+table([r])[2])
           summary+=["","## 2. TOP PRIORITY and STRONG LEAN",""]+table(priority)
           for f in dest.rglob("odds_audit.json"):
               audit=json.loads(f.read_text())

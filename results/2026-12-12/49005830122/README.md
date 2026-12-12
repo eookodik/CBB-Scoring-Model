@@ -39,17 +39,17 @@ Games: 1716
 
 | Rank | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---|---:|---:|---:|---:|---|
-| #1 | 1:30 PM | Minnesota Golden Gophers @ SMU Mustangs | 144.5 | 141.5 | 145.21 | 3.71 | TOP PRIORITY |
-| #2 | 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 144.38 | 3.88 | TOP PRIORITY |
 | #3 | 1:00 PM | Missouri State Bears @ Tarleton State Texans | 135.5 | 132.5 | 136.38 | 3.88 | TOP PRIORITY |
-| #4 | 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 151.39 | 3.89 | TOP PRIORITY |
+| #1 | 1:30 PM | Minnesota Golden Gophers @ SMU Mustangs | 144.5 | 141.5 | 145.21 | 3.71 | TOP PRIORITY |
 | #5 | 2:00 PM | La Salle Explorers @ Stony Brook Seawolves | 141.5 | 138.5 | 142.05 | 3.55 | TOP PRIORITY |
-| #6 | 11:59 PM | SE Louisiana Lions @ Hawai'i Rainbow Warriors | 136.5 | 133.5 | 137.03 | 3.53 | TOP PRIORITY |
-| #7 | 2:30 PM | Oklahoma State Cowboys @ Oklahoma Sooners | 147.5 | 144.5 | 148.00 | 3.50 | STRONG LEAN |
-| #8 | 2:30 PM | Florida Atlantic Owls @ VCU Rams | 155.5 | 152.5 | 155.88 | 3.38 | STRONG LEAN |
 | #9 | 2:00 PM | Rhode Island Rams @ Tulane Green Wave | 147.5 | 144.5 | 147.68 | 3.18 | STRONG LEAN |
-| #10 | 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 139.62 | 3.12 | STRONG LEAN |
+| #8 | 2:30 PM | Florida Atlantic Owls @ VCU Rams | 155.5 | 152.5 | 155.88 | 3.38 | STRONG LEAN |
+| #7 | 2:30 PM | Oklahoma State Cowboys @ Oklahoma Sooners | 147.5 | 144.5 | 148.00 | 3.50 | STRONG LEAN |
+| #2 | 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 144.38 | 3.88 | TOP PRIORITY |
 | #11 | 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 139.59 | 3.09 | STRONG LEAN |
+| #10 | 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 139.62 | 3.12 | STRONG LEAN |
+| #4 | 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 151.39 | 3.89 | TOP PRIORITY |
+| #6 | 11:59 PM | SE Louisiana Lions @ Hawai'i Rainbow Warriors | 136.5 | 133.5 | 137.03 | 3.53 | TOP PRIORITY |
 
 ## 2. TOP PRIORITY and STRONG LEAN
 

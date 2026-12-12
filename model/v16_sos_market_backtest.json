@@ -1,0 +1,139 @@
+{
+  "games": 1649,
+  "date_range": {
+    "from": "2026-11-02",
+    "through": "2026-12-08"
+  },
+  "rating_data_source": "Archived DuckDB-derived V16 research artifact from GitHub Actions run 48534407491",
+  "market_source": "DraftKings opening main total",
+  "market_timing_note": "ESPN-reported opening totals; historical availability timing was not independently verified.",
+  "market_join_coverage": 0.9993939393939394,
+  "sos_strength_quartile_cutoffs": {
+    "low_max": 0.46041043363455547,
+    "high_min": 0.6878360286392476
+  },
+  "filters": "No conference, spread, or game-total exclusions; OVER picks require edge >= 2.",
+  "coverage": {
+    "conferences": 32,
+    "conference_names": [
+      "america-east-conference",
+      "american-conference",
+      "atlantic-10-conference",
+      "atlantic-coast-conference",
+      "atlantic-sun-conference",
+      "big-12-conference",
+      "big-east-conference",
+      "big-sky-conference",
+      "big-south-conference",
+      "big-ten-conference",
+      "big-west-conference",
+      "coastal-athletic-association",
+      "conference-usa",
+      "horizon-league",
+      "ivy-league",
+      "metro-conference",
+      "mid-american-conference",
+      "mid-eastern-athletic-conference",
+      "missouri-valley-conference",
+      "mountain-west-conference",
+      "northeast-conference",
+      "ohio-valley-conference",
+      "pac-12-conference",
+      "patriot-league",
+      "southeastern-conference",
+      "southern-conference",
+      "southland-conference",
+      "southwestern-athletic-conference",
+      "summit-league",
+      "sun-belt-conference",
+      "united-athletic-conference",
+      "west-coast-conference"
+    ],
+    "main_total_range": [
+      125.5,
+      181.5
+    ],
+    "lowest_main_total_quartile": {
+      "main_total_at_most": 143.5,
+      "games": 446,
+      "old_v16": {
+        "games": 446,
+        "over_picks": 256,
+        "wins": 140,
+        "losses": 116,
+        "pushes": 0,
+        "win_rate": 0.546875
+      },
+      "sos_recent_market_anchored_v16": {
+        "games": 446,
+        "over_picks": 156,
+        "wins": 88,
+        "losses": 68,
+        "pushes": 0,
+        "win_rate": 0.5641025641025641
+      }
+    }
+  },
+  "old_v16": {
+    "all": {
+      "games": 1649,
+      "over_picks": 930,
+      "wins": 541,
+      "losses": 389,
+      "pushes": 0,
+      "win_rate": 0.5817204301075268
+    },
+    "low_sos": {
+      "games": 413,
+      "over_picks": 248,
+      "wins": 161,
+      "losses": 87,
+      "pushes": 0,
+      "win_rate": 0.6491935483870968
+    },
+    "high_sos": {
+      "games": 413,
+      "over_picks": 239,
+      "wins": 138,
+      "losses": 101,
+      "pushes": 0,
+      "win_rate": 0.5774058577405857
+    },
+    "absolute_win_rate_gap_pp": 7.178769064651103,
+    "parity_status": "GAP_EXCEEDS_5PP"
+  },
+  "sos_recent_market_anchored_v16": {
+    "all": {
+      "games": 1649,
+      "over_picks": 804,
+      "wins": 464,
+      "losses": 340,
+      "pushes": 0,
+      "win_rate": 0.5771144278606966
+    },
+    "low_sos": {
+      "games": 413,
+      "over_picks": 200,
+      "wins": 116,
+      "losses": 84,
+      "pushes": 0,
+      "win_rate": 0.58
+    },
+    "high_sos": {
+      "games": 413,
+      "over_picks": 185,
+      "wins": 107,
+      "losses": 78,
+      "pushes": 0,
+      "win_rate": 0.5783783783783784
+    },
+    "absolute_win_rate_gap_pp": 0.1621621621621605,
+    "parity_status": "WITHIN_5PP"
+  },
+  "method": {
+    "sos_regression": "Opponent-defense strength weight, clamped to [0,1], regresses AdjOE/AdjDE toward observed raw efficiency.",
+    "recent_form": "65% season/regressed efficiency and tempo plus 35% exponentially weighted last-ten-game actual efficiency and tempo.",
+    "market_anchor": "75% model projection plus 25% DraftKings opening main total.",
+    "qualification": "Win-rate parity is within 5 percentage points with at least 30 OVER picks in each SOS group."
+  }
+}

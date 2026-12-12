@@ -13,18 +13,27 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     if r.get("weak_pair") and sa+sb>3:
         factor=(sa+sb-3)/(sa+sb)
         sa,sb=sa*factor,sb*factor
-    r.update(score_a=sa,score_b=sb,total=sa+sb,injury_flags=flags,
+    raw_total=sa+sb
+    r.update(score_a=sa,score_b=sb,total=raw_total,raw_model_total=raw_total,injury_flags=flags,
              injury_status="FLAGS_PRESENT" if flags else "NO_CONFIRMED_FLAGS",
              margin_proxy=abs(sa-sb))
     r["model_minus3"]=r["total"]-3
     r["decision"]="PASS_PENDING_MARKET"
     if odds is None:return r
     market=float(odds["main_total"])
+    if not np.isfinite(raw_total) or raw_total<=0 or not np.isfinite(market) or market<=0:
+        raise ValueError("V16 model total and sportsbook main total must be finite and positive before market anchoring")
+    anchored_total=.75*raw_total+.25*market
+    scale=anchored_total/raw_total
+    sa,sb=sa*scale,sb*scale
+    r.update(score_a=sa,score_b=sb,total=anchored_total)
+    r["model_minus3"]=anchored_total-3
+    r["margin_proxy"]=abs(sa-sb)
     spread=float(odds.get("spread",float("nan")))
-    tier,side,line=classify(r["total"],market,spread)
+    tier,side,line=classify(anchored_total,market,spread)
     r.update(decision=tier,side=side,line=line,main_total=market,buydown_total=market-3,spread=spread,market_status="MATCHED",market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),alternate_verified=False)
     if side is None:return r
-    edge=(r["total"]-line) if side=="OVER" else (line-r["total"])
+    edge=(anchored_total-line) if side=="OVER" else (line-anchored_total)
     history=train[train.side==side] if "side" in train else train.iloc[0:0]
     r.update(edge=edge,prob=calibrate(history,edge),historical_band_rate=band_rate(edge))
     return r

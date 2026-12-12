@@ -1,28 +1,57 @@
 import unittest
 import pandas as pd
 import numpy as np
-from v16_fallback import SOS,select_scores
+from v16_fallback import SOS,project_scores,select_scores
 
 class FallbackTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.box=pd.read_csv("model/team_box.csv",dtype={"team":str,"game":str,"opponent":str})
-        cls.audit=pd.read_csv("model/v16_experiment.csv",dtype={"game":str})
-        cls.day=cls.audit.date.max()
+        cls.day=cls.box.date.max()
         cls.sos=SOS(cls.box,cls.day)
         cls.slate=cls.box[cls.box.date==cls.day]
         cls.league={"adj_oe":105,"adj_de":105,"adj_tempo":69}
-    def test_missing_slate_parity(self):
-        n=0
-        for gid,g in self.slate.groupby("game"):
-            ref=self.audit[self.audit.game==gid]
-            if len(g)!=2 or ref.empty:continue
-            a,b,version=select_scores(g.team.tolist(),{},self.league,self.sos)
-            self.assertEqual(version,"V16-SOS")
-            self.assertAlmostEqual(a+b,float(ref.sos.iloc[0]),places=8)
-            n+=1
-        self.assertGreater(n,0)
-        print("Missing-data sample slate parity:",n,"games")
+    def test_sos_shrinkage_and_recent_form(self):
+        sos=SOS(self.box.iloc[0:0],self.day)
+        sos.league=105
+        sos.tempo=69
+        def add_history(team,opponent_def):
+            sos.hist[team]=[
+                {"off":100.0,"deff":100.0,"pace":60.0,"opponent_def":opponent_def}
+                for _ in range(10)
+            ]
+        add_history("weak",120)
+        add_history("strong",90)
+        weak=sos.project_team("weak",(130,130,72))
+        strong=sos.project_team("strong",(130,130,72))
+        self.assertAlmostEqual(weak[0],100.0)
+        self.assertAlmostEqual(weak[1],100.0)
+        self.assertAlmostEqual(weak[2],67.8)
+        self.assertGreater(strong[0],weak[0])
+        self.assertGreater(strong[1],weak[1])
+        self.assertAlmostEqual(sos.sos_weight("weak"),0.0)
+        self.assertAlmostEqual(sos.sos_weight("strong"),1.0)
+        sos.hist["recent"]=[
+            {"off":120.0,"deff":110.0,"pace":60.0,"opponent_def":105.0}
+            for _ in range(9)
+        ]+[{"off":60.0,"deff":130.0,"pace":60.0,"opponent_def":105.0}]
+        recent=sos.project_team("recent",(140.0,100.0,72.0))
+        history=sos.hist["recent"]
+        weights=.8**np.arange(9,-1,-1)
+        raw_off=np.mean([r["off"] for r in history])
+        recent_off=np.dot(weights,[r["off"] for r in history])/weights.sum()
+        expected=.65*(raw_off+.5*(140.0-raw_off))+.35*recent_off
+        self.assertAlmostEqual(recent[0],expected)
+
+    def test_torvik_and_fallback_paths_share_form_adjustments(self):
+        ids=self.slate.team.unique()[:2].tolist()
+        ratings={i:dict(adj_oe=110,adj_de=100,adj_tempo=70,sos=1,wins=3,losses=0) for i in ids}
+        a,b,pace,version=project_scores(ids,ratings,self.league,self.sos)
+        self.assertEqual(version,"V16-Torvik")
+        self.assertTrue(np.isfinite(a+b+pace))
+        fallback=project_scores(ids,{},self.league,self.sos)
+        self.assertEqual(fallback[3],"V16-SOS")
+        self.assertTrue(np.isfinite(sum(fallback[:3])))
     def test_routes(self):
         ids=self.slate.team.unique()[:2].tolist()
         valid=dict(adj_oe=110,adj_de=100,adj_tempo=70,sos=1,wins=3,losses=0)

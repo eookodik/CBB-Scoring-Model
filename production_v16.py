@@ -1,6 +1,6 @@
 import pandas as pd,numpy as np,duckdb,json,datetime,urllib.request
 from pathlib import Path
-from v16_fallback import SOS,select_scores
+from v16_fallback import SOS,project_scores
 import os
 from v16_integrated import evaluate,tickets
 from zoneinfo import ZoneInfo
@@ -50,9 +50,8 @@ def main():
         cs=c["competitors"]
         ids=[str(t["team"]["id"]) for t in cs]
         if not all(i in set(box.team) for i in ids):continue
-        sa,sb,version=select_scores(ids,teams,l,sos)
+        sa,sb,pace,version=project_scores(ids,teams,l,sos)
         errors=(audit.actual-audit["torvik" if version=="V16-Torvik" else "sos"]).dropna().to_numpy()
-        pace=teams[ids[0]]["adj_tempo"]*teams[ids[1]]["adj_tempo"]/l.adj_tempo if version=="V16-Torvik" else sos.team(ids[0])[2]*sos.team(ids[1])[2]/sos.tempo
         total=sa+sb
         rows.append(dict(weak_pair=bool(version=="V16-Torvik" and all(teams[i]["adj_oe"]<=q25 for i in ids)),team_ids=ids,pace=pace,game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=total,model_minus3=total-3,model_version=version,rating_date=str(r.date.max()),margin_proxy=abs(sa-sb),diagnostic_over_probability=float(np.mean(np.rint(total+errors)>total-3)) if len(errors)>=100 else None,market_status="FANDUEL_MATCH_REQUIRED",decision="PASS_PENDING_MARKET"))
     cols=["game","date","issued","start","team_a","team_b","score_a","score_b","total","model_minus3","model_version","rating_date","margin_proxy","diagnostic_over_probability","market_status","decision"]
