@@ -22,7 +22,12 @@ When the user says “Today's NCAAB picks”, “College basketball picks”, or
 
 Show matchup, tip-off ET when available, sportsbook, main total, bought-down total, V16 projection, spread, edge and tier; show V15 cross-check when available. Preserve published slate order in tables; rank qualifying individual picks separately. Report actual published parlays. Report missing API secret, unmatched games, stale results or failed jobs explicitly; an empty output caused by missing data is not a slate of evaluated PASS selections. Historical win rates are not guaranteed game probabilities. Do not inspect personal wagers, payouts or prices when reviewing model accuracy.
 
-Daily automation is configured at 21:00 UTC (4 PM EST / 5 PM EDT) and on qualifying main pushes. Use the published results rather than manually initiating a workflow for ordinary daily requests.
+Daily automation is configured at 15:00 and 21:00 UTC (10 AM and 4 PM EST / 11 AM and 5 PM EDT) and on qualifying main pushes. Use the published results rather than manually initiating a workflow for ordinary daily requests.
 
 ### Mandatory tip-off times
 Every individual pick, shortlist and parlay leg must include scheduled tip-off time in Eastern Time (ET). Read the published dated v16_today.csv start timestamp if the README omits it. Preserve chronological slate order and show confidence rank separately. Never invent missing times.
+
+## Mandatory presentation and parlay ranking (supersedes older reporting format)
+TOP PRIORITY is a display-only subdivision of underlying STRONG LEAN for raw edge 3.5 through 4.0 inclusive; remaining STRONG LEAN is 3.0 to below 3.5. LEAN remains 2.0 to below 3.0 or above 4.0. No scoring or eligibility changes.
+Every actionable table and parlay uses exactly: Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision. Mark DraftKings fallback (DK). Section 1 priority and strong leans; section 2 ranked parlays; section 3 secondary leans. Omit PASS and started games from actionable tables; retain in dated ledger. Filter again against current ET when retrieving.
+Parlays are tier-pure, TOP PRIORITY first, then STRONG LEAN, then LEAN; rank within tier by existing historical band rate. Two to four legs, no forced singleton, strict zero team/game overlap across tickets. Display every leg's decision and chronological tip time. Preserve morning archives for grading. No guarantee of independence or wins.
