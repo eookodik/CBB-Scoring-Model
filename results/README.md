@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-12 — run 49005830122](2026-12-12/49005830122/README.md)
+[2026-12-12 — run 49024296423](2026-12-12/49024296423/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -8,43 +8,26 @@
 
 | Rank | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---|---:|---:|---:|---:|---|
-| #3 | 1:00 PM | Missouri State Bears @ Tarleton State Texans | 135.5 | 132.5 | 136.38 | 3.88 | TOP PRIORITY |
-| #1 | 1:30 PM | Minnesota Golden Gophers @ SMU Mustangs | 144.5 | 141.5 | 145.21 | 3.71 | TOP PRIORITY |
-| #5 | 2:00 PM | La Salle Explorers @ Stony Brook Seawolves | 141.5 | 138.5 | 142.05 | 3.55 | TOP PRIORITY |
-| #9 | 2:00 PM | Rhode Island Rams @ Tulane Green Wave | 147.5 | 144.5 | 147.68 | 3.18 | STRONG LEAN |
-| #8 | 2:30 PM | Florida Atlantic Owls @ VCU Rams | 155.5 | 152.5 | 155.88 | 3.38 | STRONG LEAN |
-| #7 | 2:30 PM | Oklahoma State Cowboys @ Oklahoma Sooners | 147.5 | 144.5 | 148.00 | 3.50 | STRONG LEAN |
-| #2 | 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 144.38 | 3.88 | TOP PRIORITY |
-| #11 | 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 139.59 | 3.09 | STRONG LEAN |
-| #10 | 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 139.62 | 3.12 | STRONG LEAN |
-| #4 | 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 151.39 | 3.89 | TOP PRIORITY |
-| #6 | 11:59 PM | SE Louisiana Lions @ Hawai'i Rainbow Warriors | 136.5 | 133.5 | 137.03 | 3.53 | TOP PRIORITY |
+| #4 | 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 143.75 | 3.25 | STRONG LEAN |
+| #2 | 7:00 PM | South Florida Bulls @ Dayton Flyers | 154.5 | 151.5 | 155.39 | 3.89 | TOP PRIORITY |
+| #3 | 7:00 PM | Siena Saints @ UAlbany Great Danes | 172.5 | 169.5 | 172.84 | 3.34 | STRONG LEAN |
+| #1 | 8:00 PM | Kansas Jayhawks @ UConn Huskies | 147.5 | 144.5 | 148.29 | 3.79 | TOP PRIORITY |
 
 ## 2. TOP PRIORITY and STRONG LEAN
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 1:00 PM | Missouri State Bears @ Tarleton State Texans | 135.5 | 132.5 | 136.38 | 3.88 | TOP PRIORITY |
-| 1:30 PM | Minnesota Golden Gophers @ SMU Mustangs | 144.5 | 141.5 | 145.21 | 3.71 | TOP PRIORITY |
-| 2:00 PM | La Salle Explorers @ Stony Brook Seawolves | 141.5 | 138.5 | 142.05 | 3.55 | TOP PRIORITY |
-| 2:00 PM | Rhode Island Rams @ Tulane Green Wave | 147.5 | 144.5 | 147.68 | 3.18 | STRONG LEAN |
-| 2:30 PM | Florida Atlantic Owls @ VCU Rams | 155.5 | 152.5 | 155.88 | 3.38 | STRONG LEAN |
-| 2:30 PM | Oklahoma State Cowboys @ Oklahoma Sooners | 147.5 | 144.5 | 148.00 | 3.50 | STRONG LEAN |
-| 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 139.59 | 3.09 | STRONG LEAN |
-| 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 144.38 | 3.88 | TOP PRIORITY |
-| 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 139.62 | 3.12 | STRONG LEAN |
-| 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 151.39 | 3.89 | TOP PRIORITY |
-| 11:59 PM | SE Louisiana Lions @ Hawai'i Rainbow Warriors | 136.5 | 133.5 | 137.03 | 3.53 | TOP PRIORITY |
+| 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 143.75 | 3.25 | STRONG LEAN |
+| 7:00 PM | Siena Saints @ UAlbany Great Danes | 172.5 | 169.5 | 172.84 | 3.34 | STRONG LEAN |
+| 7:00 PM | South Florida Bulls @ Dayton Flyers | 154.5 | 151.5 | 155.39 | 3.89 | TOP PRIORITY |
+| 8:00 PM | Kansas Jayhawks @ UConn Huskies | 147.5 | 144.5 | 148.29 | 3.79 | TOP PRIORITY |
 
 ## Live odds audit
 API status: OK
 - events: 91
-- credits_remaining: 468
-- credits_used: 32
+- credits_remaining: 463
+- credits_used: 37
 - credits_last: 2
-- Maine Black Bears / Boston University Terriers: UNMATCHED
-- Buffalo Bulls / Purdue Fort Wayne Mastodons: UNMATCHED
-- Boise State Broncos / Texas A&M-Corpus Christi Islanders: UNMATCHED
 - BYU Cougars / Cal State Fullerton Titans: UNMATCHED
 - Southeast Missouri State Redhawks / Kansas City Roos: UNMATCHED
 - Xavier Musketeers / Florida International Panthers: UNMATCHED
@@ -61,95 +44,69 @@ Alternate lines are hypothetical, not verified sportsbook offers.
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 1:00 PM | Missouri State Bears @ Tarleton State Texans | 135.5 | 132.5 | 136.38 | 3.88 | TOP PRIORITY |
-| 1:30 PM | Minnesota Golden Gophers @ SMU Mustangs | 144.5 | 141.5 | 145.21 | 3.71 | TOP PRIORITY |
-| 2:00 PM | La Salle Explorers @ Stony Brook Seawolves | 141.5 | 138.5 | 142.05 | 3.55 | TOP PRIORITY |
-| 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 144.38 | 3.88 | TOP PRIORITY |
+| 7:00 PM | South Florida Bulls @ Dayton Flyers | 154.5 | 151.5 | 155.39 | 3.89 | TOP PRIORITY |
+| 8:00 PM | Kansas Jayhawks @ UConn Huskies | 147.5 | 144.5 | 148.29 | 3.79 | TOP PRIORITY |
 
 ### Parlay #2
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 151.39 | 3.89 | TOP PRIORITY |
-| 11:59 PM | SE Louisiana Lions @ Hawai'i Rainbow Warriors | 136.5 | 133.5 | 137.03 | 3.53 | TOP PRIORITY |
+| 4:30 PM | Clemson Tigers @ TCU Horned Frogs | 143.5 | 140.5 | 143.75 | 3.25 | STRONG LEAN |
+| 7:00 PM | Siena Saints @ UAlbany Great Danes | 172.5 | 169.5 | 172.84 | 3.34 | STRONG LEAN |
 
 ### Parlay #3
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 2:00 PM | Rhode Island Rams @ Tulane Green Wave | 147.5 | 144.5 | 147.68 | 3.18 | STRONG LEAN |
-| 2:30 PM | Florida Atlantic Owls @ VCU Rams | 155.5 | 152.5 | 155.88 | 3.38 | STRONG LEAN |
-| 2:30 PM | Oklahoma State Cowboys @ Oklahoma Sooners | 147.5 | 144.5 | 148.00 | 3.50 | STRONG LEAN |
+| 4:30 PM | San Francisco Dons @ Fresno State Bulldogs | 144.5 | 141.5 | 148.36 | 6.86 | LEAN |
+| 5:00 PM | UNC Wilmington Seahawks @ Georgia Southern Eagles | 162.5 | 159.5 | 164.97 | 5.47 | LEAN |
+| 5:30 PM | Idaho Vandals @ South Dakota State Jackrabbits | 143.5 | 140.5 | 152.41 | 11.91 | LEAN |
+| 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 159.30 | 11.80 | LEAN |
 
 ### Parlay #4
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 139.59 | 3.09 | STRONG LEAN |
-| 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 139.62 | 3.12 | STRONG LEAN |
+| 6:00 PM | Elon Phoenix @ Richmond Spiders | 146.5 | 143.5 | 148.65 | 5.15 | LEAN |
+| 6:30 PM | Saint Mary's Gaels @ New Mexico Lobos | 153.5 | 150.5 | 159.42 | 8.92 | LEAN |
+| 7:00 PM | Missouri Tigers @ Nebraska Cornhuskers | 148.5 | 145.5 | 152.00 | 6.50 | LEAN |
+| 11:59 PM | Santa Clara Broncos @ Murray State Racers | 166.5 | 163.5 | 169.04 | 5.54 | LEAN |
 
 ### Parlay #5
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 2:00 PM | St. Bonaventure Bonnies @ Temple Owls | 141.5 | 138.5 | 144.39 | 5.89 | LEAN |
-| 2:00 PM | Northern Illinois Huskies @ Lindenwood Lions | 143.5 | 140.5 | 145.84 | 5.34 | LEAN |
-| 3:00 PM | Louisiana Ragin' Cajuns @ Oral Roberts Golden Eagles | 133.5 | 130.5 | 135.89 | 5.39 | LEAN |
-| 5:30 PM | Idaho Vandals @ South Dakota State Jackrabbits | 143.5 | 140.5 | 145.51 | 5.01 | LEAN |
+| 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 138.94 | 2.44 | LEAN |
+| 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 138.71 | 2.21 | LEAN |
+| 5:00 PM | East Tennessee State Buccaneers @ Jacksonville State Gamecocks | 134.5 | 131.5 | 135.80 | 4.30 | LEAN |
+| 6:30 PM | DePaul Blue Demons @ Saint Louis Billikens | 147.5 | 144.5 | 146.83 | 2.33 | LEAN |
 
 ### Parlay #6
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 3:00 PM | Florida State Seminoles @ Texas A&M Aggies | 172.5 | 169.5 | 176.95 | 7.45 | LEAN |
-| 5:30 PM | Miami Hurricanes @ Texas Longhorns | 152.5 | 149.5 | 156.50 | 7.00 | LEAN |
-| 6:30 PM | Saint Mary's Gaels @ New Mexico Lobos | 152.5 | 149.5 | 155.92 | 6.42 | LEAN |
-| 11:59 PM | Santa Clara Broncos @ Murray State Racers | 166.5 | 163.5 | 170.83 | 7.33 | LEAN |
-
-### Parlay #7
-
-| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
-|---|---|---:|---:|---:|---:|---|
-| 1:00 PM | Miami (OH) RedHawks @ High Point Panthers | 156.5 | 153.5 | 155.87 | 2.37 | LEAN |
-| 2:00 PM | North Florida Ospreys @ South Dakota Coyotes | 157.5 | 154.5 | 158.80 | 4.30 | LEAN |
-| 2:30 PM | Ohio State Buckeyes @ Notre Dame Fighting Irish | 149.5 | 146.5 | 150.73 | 4.23 | LEAN |
-| 7:00 PM | Siena Saints @ UAlbany Great Danes | 172.5 | 169.5 | 171.63 | 2.13 | LEAN |
-
-### Parlay #8
-
-| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
-|---|---|---:|---:|---:|---:|---|
-| 1:00 PM | Campbell Fighting Camels @ Gardner-Webb Runnin' Bulldogs | 147.5 | 144.5 | 149.11 | 4.61 | LEAN |
-| 2:00 PM | Central Michigan Chippewas @ Eastern Michigan Eagles | 143.5 | 140.5 | 143.19 | 2.69 | LEAN |
-| 6:00 PM | Elon Phoenix @ Richmond Spiders | 146.5 | 143.5 | 146.39 | 2.89 | LEAN |
-| 8:00 PM | Kansas Jayhawks @ UConn Huskies | 147.5 | 144.5 | 148.87 | 4.37 | LEAN |
-
-### Parlay #9
-
-| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
-|---|---|---:|---:|---:|---:|---|
-| 7:00 PM | Missouri Tigers @ Nebraska Cornhuskers | 148.5 | 145.5 | 148.24 | 2.74 | LEAN |
-| 10:00 PM | Gonzaga Bulldogs @ Creighton Bluejays | 160.5 | 157.5 | 160.21 | 2.71 | LEAN |
+| 4:00 PM | Stephen F. Austin Lumberjacks @ Louisiana Tech Bulldogs | 141.5 | 138.5 | 143.00 | 4.50 | LEAN |
+| 5:30 PM | Miami Hurricanes @ Texas Longhorns | 152.5 | 149.5 | 153.66 | 4.16 | LEAN |
+| 7:00 PM | UAB Blazers @ Western Kentucky Hilltoppers | 155.5 | 152.5 | 157.20 | 4.70 | LEAN |
+| 10:00 PM | Gonzaga Bulldogs @ Creighton Bluejays | 160.5 | 157.5 | 161.82 | 4.32 | LEAN |
 
 ## 4. Secondary LEANS
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 1:00 PM | Campbell Fighting Camels @ Gardner-Webb Runnin' Bulldogs | 147.5 | 144.5 | 149.11 | 4.61 | LEAN |
-| 1:00 PM | Miami (OH) RedHawks @ High Point Panthers | 156.5 | 153.5 | 155.87 | 2.37 | LEAN |
-| 2:00 PM | St. Bonaventure Bonnies @ Temple Owls | 141.5 | 138.5 | 144.39 | 5.89 | LEAN |
-| 2:00 PM | North Florida Ospreys @ South Dakota Coyotes | 157.5 | 154.5 | 158.80 | 4.30 | LEAN |
-| 2:00 PM | Northern Illinois Huskies @ Lindenwood Lions | 143.5 | 140.5 | 145.84 | 5.34 | LEAN |
-| 2:00 PM | Central Michigan Chippewas @ Eastern Michigan Eagles | 143.5 | 140.5 | 143.19 | 2.69 | LEAN |
-| 2:30 PM | Ohio State Buckeyes @ Notre Dame Fighting Irish | 149.5 | 146.5 | 150.73 | 4.23 | LEAN |
-| 3:00 PM | Louisiana Ragin' Cajuns @ Oral Roberts Golden Eagles | 133.5 | 130.5 | 135.89 | 5.39 | LEAN |
-| 3:00 PM | Florida State Seminoles @ Texas A&M Aggies | 172.5 | 169.5 | 176.95 | 7.45 | LEAN |
-| 5:30 PM | Miami Hurricanes @ Texas Longhorns | 152.5 | 149.5 | 156.50 | 7.00 | LEAN |
-| 5:30 PM | Idaho Vandals @ South Dakota State Jackrabbits | 143.5 | 140.5 | 145.51 | 5.01 | LEAN |
-| 6:00 PM | Elon Phoenix @ Richmond Spiders | 146.5 | 143.5 | 146.39 | 2.89 | LEAN |
-| 6:30 PM | Saint Mary's Gaels @ New Mexico Lobos | 152.5 | 149.5 | 155.92 | 6.42 | LEAN |
-| 7:00 PM | Missouri Tigers @ Nebraska Cornhuskers | 148.5 | 145.5 | 148.24 | 2.74 | LEAN |
-| 7:00 PM | Siena Saints @ UAlbany Great Danes | 172.5 | 169.5 | 171.63 | 2.13 | LEAN |
-| 8:00 PM | Kansas Jayhawks @ UConn Huskies | 147.5 | 144.5 | 148.87 | 4.37 | LEAN |
-| 10:00 PM | Gonzaga Bulldogs @ Creighton Bluejays | 160.5 | 157.5 | 160.21 | 2.71 | LEAN |
-| 11:59 PM | Santa Clara Broncos @ Murray State Racers | 166.5 | 163.5 | 170.83 | 7.33 | LEAN |
+| 4:00 PM | Stephen F. Austin Lumberjacks @ Louisiana Tech Bulldogs | 141.5 | 138.5 | 143.00 | 4.50 | LEAN |
+| 4:30 PM | San Francisco Dons @ Fresno State Bulldogs | 144.5 | 141.5 | 148.36 | 6.86 | LEAN |
+| 4:30 PM | Seton Hall Pirates @ Rutgers Scarlet Knights | 139.5 | 136.5 | 138.94 | 2.44 | LEAN |
+| 5:00 PM | East Tennessee State Buccaneers @ Jacksonville State Gamecocks | 134.5 | 131.5 | 135.80 | 4.30 | LEAN |
+| 5:00 PM | UNC Wilmington Seahawks @ Georgia Southern Eagles | 162.5 | 159.5 | 164.97 | 5.47 | LEAN |
+| 5:00 PM | Utah Valley Wolverines @ Pacific Tigers | 139.5 | 136.5 | 138.71 | 2.21 | LEAN |
+| 5:30 PM | Miami Hurricanes @ Texas Longhorns | 152.5 | 149.5 | 153.66 | 4.16 | LEAN |
+| 5:30 PM | Idaho Vandals @ South Dakota State Jackrabbits | 143.5 | 140.5 | 152.41 | 11.91 | LEAN |
+| 6:00 PM | Elon Phoenix @ Richmond Spiders | 146.5 | 143.5 | 148.65 | 5.15 | LEAN |
+| 6:30 PM | Saint Mary's Gaels @ New Mexico Lobos | 153.5 | 150.5 | 159.42 | 8.92 | LEAN |
+| 6:30 PM | DePaul Blue Demons @ Saint Louis Billikens | 147.5 | 144.5 | 146.83 | 2.33 | LEAN |
+| 7:00 PM | Missouri Tigers @ Nebraska Cornhuskers | 148.5 | 145.5 | 152.00 | 6.50 | LEAN |
+| 7:00 PM | Samford Bulldogs @ Presbyterian Blue Hose | 150.5 | 147.5 | 159.30 | 11.80 | LEAN |
+| 7:00 PM | UAB Blazers @ Western Kentucky Hilltoppers | 155.5 | 152.5 | 157.20 | 4.70 | LEAN |
+| 10:00 PM | Gonzaga Bulldogs @ Creighton Bluejays | 160.5 | 157.5 | 161.82 | 4.32 | LEAN |
+| 11:59 PM | Santa Clara Broncos @ Murray State Racers | 166.5 | 163.5 | 169.04 | 5.54 | LEAN |
