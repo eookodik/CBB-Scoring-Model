@@ -147,7 +147,7 @@ def main():
             "from": str(compared.date.min()),
             "through": str(compared.date.max()),
         },
-        "rating_data_source": "Archived DuckDB-derived V16 research artifact from GitHub Actions run 48534407491",
+        "rating_data_source": "DuckDB-derived Torvik daily ratings materialized by this workflow run",
         "market_source": "DraftKings opening main total",
         "market_timing_note": "ESPN-reported opening totals; historical availability timing was not independently verified.",
         "market_join_coverage": len(compared) / len(v16),
