@@ -118,7 +118,12 @@ jobs:
           def table(rs):
               return header+["| "+" | ".join([tip(r),r["team_b"]+" @ "+r["team_a"],r["main_total"]+(" (DK)" if r.get("market_provider")=="draftkings" else ""),r["buydown_total"],f'{float(r["buydown_total"])+float(r["edge"]):.2f}',f'{float(r["edge"]):.2f}',label(r)])+" |" for r in sorted(rs,key=start)]
           active=[r for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN")]
-          summary=["## 1. TOP PRIORITY and STRONG LEAN",""]+table([r for r in active if r["decision"]=="STRONG LEAN"])
+          priority=[r for r in active if r["decision"]=="STRONG LEAN"]
+          ranked=sorted(priority,key=lambda r:(label(r)!="TOP PRIORITY",-float(r.get("historical_band_rate") or 0),abs(float(r["edge"])-3.75),start(r)))
+          summary=["## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)","","**Individual Straight Plays**","","| Rank "+header[0],"|---"+header[1]]
+          for i,r in enumerate(ranked,1):
+              summary.append("| #"+str(i)+" "+table([r])[2])
+          summary+=["","## 2. TOP PRIORITY and STRONG LEAN",""]+table(priority)
           for f in dest.rglob("odds_audit.json"):
               audit=json.loads(f.read_text())
               summary+=["","## Live odds audit","API status: "+str(audit.get("usage",{}).get("status","unknown"))]
@@ -126,7 +131,7 @@ jobs:
                   summary.append("- "+k+": "+str(audit.get("usage",{}).get(k,"unavailable")))
               for m in audit.get("matches",[]):
                   if m["status"]!="MATCHED":summary.append("- "+m["team_a"]+" / "+m["team_b"]+": "+m["status"])
-          summary+=["","Started games retained in the dated daily ledger, not actionable tables.","Alternate lines are hypothetical, not verified sportsbook offers.","","## 2. Ranked zero-overlap parlays"]
+          summary+=["","Started games retained in the dated daily ledger, not actionable tables.","Alternate lines are hypothetical, not verified sportsbook offers.","","## 3. Ranked zero-overlap parlays"]
           from v16_selection import select_parlays
           eligible=[]
           for r in active:
@@ -140,7 +145,7 @@ jobs:
           tickets=select_parlays(eligible)
           for i,t in enumerate(tickets,1):
               summary+=["",f"### Parlay #{i}",""]+table([bygame[r["game"]] for r in t["legs"]])
-          summary+=["","## 3. Secondary LEANS",""]+table([r for r in active if r["decision"]=="LEAN"])
+          summary+=["","## 4. Secondary LEANS",""]+table([r for r in active if r["decision"]=="LEAN"])
           lines+=[""]+summary
           (dest/"README.md").write_text("\n".join(lines)+"\n")
           Path("results/README.md").write_text("# Latest slate run\n\n["+day+" — run "+os.environ["GITHUB_RUN_ID"]+"]("+str(dest.relative_to("results"))+"/README.md)\n\n"+"\n".join(summary)+"\n")
