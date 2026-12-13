@@ -1,0 +1,180 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 28,
+    "credits_remaining": "458",
+    "credits_used": "42",
+    "credits_last": "2",
+    "captured_at": "2026-12-13T16:03:09.748022+00:00"
+  },
+  "matches": [
+    {
+      "game": "401920432",
+      "team_a": "Virginia Cavaliers",
+      "team_b": "Western Carolina Catamounts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922214",
+      "team_a": "Florida Gulf Coast Eagles",
+      "team_b": "Alcorn State Braves",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921246",
+      "team_a": "West Florida Argonauts",
+      "team_b": "Navy Midshipmen",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920386",
+      "team_a": "Virginia Tech Hokies",
+      "team_b": "Radford Highlanders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918983",
+      "team_a": "App State Mountaineers",
+      "team_b": "East Carolina Pirates",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921136",
+      "team_a": "Texas Tech Red Raiders",
+      "team_b": "USC Trojans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401926832",
+      "team_a": "Robert Morris Colonials",
+      "team_b": "Monmouth Hawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401912218",
+      "team_a": "Maryland Eastern Shore Hawks",
+      "team_b": "American University Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906787",
+      "team_a": "Georgia Bulldogs",
+      "team_b": "Alabama A&M Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925053",
+      "team_a": "Grambling Tigers",
+      "team_b": "LSU New Orleans Privateers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921769",
+      "team_a": "West Virginia Mountaineers",
+      "team_b": "Coppin State Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917972",
+      "team_a": "Utah Utes",
+      "team_b": "Abilene Christian Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921705",
+      "team_a": "Houston Cougars",
+      "team_b": "LSU Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920873",
+      "team_a": "NJIT Highlanders",
+      "team_b": "Drexel Dragons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920801",
+      "team_a": "Auburn Tigers",
+      "team_b": "Alabama State Hornets",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920712",
+      "team_a": "Eastern Kentucky Colonels",
+      "team_b": "Lipscomb Bisons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920698",
+      "team_a": "Vermont Catamounts",
+      "team_b": "Northeastern Huskies",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917572",
+      "team_a": "Portland Pilots",
+      "team_b": "Eastern Washington Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921421",
+      "team_a": "North Texas Mean Green",
+      "team_b": "Texas State Bobcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401929360",
+      "team_a": "Arkansas Razorbacks",
+      "team_b": "UT Arlington Mavericks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401927376",
+      "team_a": "Illinois State Redbirds",
+      "team_b": "North Dakota State Bison",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921270",
+      "team_a": "Loyola Maryland Greyhounds",
+      "team_b": "Central Connecticut Blue Devils",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920352",
+      "team_a": "Sacramento State Hornets",
+      "team_b": "Pepperdine Waves",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401919789",
+      "team_a": "Fairfield Stags",
+      "team_b": "Le Moyne Dolphins",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920729",
+      "team_a": "Iowa Hawkeyes",
+      "team_b": "Western Illinois Leathernecks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909779",
+      "team_a": "Iowa State Cyclones",
+      "team_b": "North Carolina Central Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917571",
+      "team_a": "McNeese Cowboys",
+      "team_b": "Loyola Marymount Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921890",
+      "team_a": "Washington Huskies",
+      "team_b": "UCLA Bruins",
+      "status": "MATCHED"
+    }
+  ]
+}
