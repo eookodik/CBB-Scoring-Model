@@ -1,0 +1,66 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 29,
+    "credits_remaining": "440",
+    "credits_used": "60",
+    "credits_last": "2",
+    "captured_at": "2026-12-13T21:51:35.032195+00:00"
+  },
+  "matches": [
+    {
+      "game": "401929360",
+      "team_a": "Arkansas Razorbacks",
+      "team_b": "UT Arlington Mavericks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401927376",
+      "team_a": "Illinois State Redbirds",
+      "team_b": "North Dakota State Bison",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921270",
+      "team_a": "Loyola Maryland Greyhounds",
+      "team_b": "Central Connecticut Blue Devils",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920352",
+      "team_a": "Sacramento State Hornets",
+      "team_b": "Pepperdine Waves",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401919789",
+      "team_a": "Fairfield Stags",
+      "team_b": "Le Moyne Dolphins",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920729",
+      "team_a": "Iowa Hawkeyes",
+      "team_b": "Western Illinois Leathernecks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909779",
+      "team_a": "Iowa State Cyclones",
+      "team_b": "North Carolina Central Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917571",
+      "team_a": "McNeese Cowboys",
+      "team_b": "Loyola Marymount Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921890",
+      "team_a": "Washington Huskies",
+      "team_b": "UCLA Bruins",
+      "status": "MATCHED"
+    }
+  ]
+}
