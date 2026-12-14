@@ -33,12 +33,12 @@ id,name,conference
 526,Florida Gulf Coast,atlantic-sun-conference
 59,Georgia Tech,atlantic-coast-conference
 103,Boston College,atlantic-coast-conference
+2010,Alabama A&M,southwestern-athletic-conference
 344,Mississippi State,southeastern-conference
 2635,Tennessee Tech,southern-conference
 2466,Northwestern State,southland-conference
 2296,Jackson State,southwestern-athletic-conference
 2752,Xavier,big-east-conference
-2010,Alabama A&M,southwestern-athletic-conference
 269,Marquette,big-east-conference
 201,Oklahoma,southeastern-conference
 2837,East Texas A&M,southland-conference
@@ -318,6 +318,7 @@ id,name,conference
 2492,Pepperdine,west-coast-conference
 30,USC,big-ten-conference
 2320,Lamar,southland-conference
+2377,McNeese,southland-conference
 204,Oregon State,pac-12-conference
 2908,South Carolina Upstate,big-south-conference
 198,Oral Roberts,summit-league
@@ -325,20 +326,20 @@ id,name,conference
 2454,North Florida,atlantic-sun-conference
 292,UT Rio Grande Valley,southland-conference
 2623,Missouri State,conference-usa
+254,Utah,big-12-conference
 2277,Houston Christian,southland-conference
 2655,Tulane,american-conference
-254,Utah,big-12-conference
 56,Stetson,atlantic-sun-conference
 48,Delaware,conference-usa
 328,Utah State,pac-12-conference
 350,UNC Wilmington,coastal-athletic-association
 2448,North Carolina A&T,coastal-athletic-association
+2026,App State,sun-belt-conference
 2603,Saint Joseph's,atlantic-10-conference
 2244,George Mason,atlantic-10-conference
 2697,West Florida,atlantic-sun-conference
 2447,Nicholls,southland-conference
 2166,Davidson,atlantic-10-conference
-2377,McNeese,southland-conference
 5,UAB,american-conference
 2057,Belmont,missouri-valley-conference
 2815,Lindenwood,ohio-valley-conference
@@ -351,7 +352,6 @@ id,name,conference
 233,South Dakota,summit-league
 2031,Little Rock,united-athletic-conference
 159,Dartmouth,ivy-league
-2026,App State,sun-belt-conference
 2352,Loyola Maryland,patriot-league
 164,Rutgers,big-ten-conference
 2514,Quinnipiac,metro-conference

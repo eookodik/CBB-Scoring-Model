@@ -1,13 +1,13 @@
 {
   "counts": {
-    "eligible_valid": 1816,
-    "non_D1_or_unclassified": 439
+    "eligible_valid": 1844,
+    "non_D1_or_unclassified": 447
   },
   "schools": 365,
   "conferences": 32,
   "invalid": 4,
-  "games": 1816,
-  "mae": 14.610096431511716,
-  "baseline_mae": 14.450070967686022,
-  "rotation_sides": 3632
+  "games": 1844,
+  "mae": 14.603908302537745,
+  "baseline_mae": 14.462740443456054,
+  "rotation_sides": 3688
 }
