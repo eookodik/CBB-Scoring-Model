@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-13 — run 49168604867](2026-12-13/49168604867/README.md)
+[2026-12-14 — run 49336890817](2026-12-14/49336890817/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -16,10 +16,11 @@
 
 ## Live odds audit
 API status: OK
-- events: 29
-- credits_remaining: 440
-- credits_used: 60
+- events: 11
+- credits_remaining: 431
+- credits_used: 69
 - credits_last: 2
+- Stanford Cardinal / Northern Colorado Bears: UNMATCHED
 
 Started games retained in the dated daily ledger, not actionable tables.
 Alternate lines are hypothetical, not verified sportsbook offers.
@@ -30,14 +31,25 @@ Alternate lines are hypothetical, not verified sportsbook offers.
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 5:00 PM | Pepperdine Waves @ Sacramento State Hornets | 155.5 | 152.5 | 154.64 | 2.14 | LEAN |
-| 7:00 PM | Loyola Marymount Lions @ McNeese Cowboys | 145.5 | 142.5 | 145.05 | 2.55 | LEAN |
-| 8:00 PM | UCLA Bruins @ Washington Huskies | 145.5 | 142.5 | 147.52 | 5.02 | LEAN |
+| 7:30 PM | Charleston Cougars @ Belmont Bruins | 152.5 | 149.5 | 151.66 | 2.16 | LEAN |
+| 9:00 PM | Denver Pioneers @ Utah Tech Trailblazers | 145.5 | 142.5 | 144.56 | 2.06 | LEAN |
+| 9:00 PM | Santa Clara Broncos @ McNeese Cowboys | 152.5 | 149.5 | 153.87 | 4.37 | LEAN |
+| 10:00 PM | Arizona State Sun Devils @ Oregon State Beavers | 155.5 | 152.5 | 156.57 | 4.07 | LEAN |
+
+### Parlay #2
+
+| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
+|---|---|---:|---:|---:|---:|---|
+| 7:00 PM | Northwestern State Demons @ UT Martin Skyhawks | 131.5 | 128.5 | 131.49 | 2.99 | LEAN |
+| 9:00 PM | California Baptist Lancers @ UC Davis Aggies | 142.5 | 139.5 | 142.40 | 2.90 | LEAN |
 
 ## 4. Secondary LEANS
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision |
 |---|---|---:|---:|---:|---:|---|
-| 5:00 PM | Pepperdine Waves @ Sacramento State Hornets | 155.5 | 152.5 | 154.64 | 2.14 | LEAN |
-| 7:00 PM | Loyola Marymount Lions @ McNeese Cowboys | 145.5 | 142.5 | 145.05 | 2.55 | LEAN |
-| 8:00 PM | UCLA Bruins @ Washington Huskies | 145.5 | 142.5 | 147.52 | 5.02 | LEAN |
+| 7:00 PM | Northwestern State Demons @ UT Martin Skyhawks | 131.5 | 128.5 | 131.49 | 2.99 | LEAN |
+| 7:30 PM | Charleston Cougars @ Belmont Bruins | 152.5 | 149.5 | 151.66 | 2.16 | LEAN |
+| 9:00 PM | Denver Pioneers @ Utah Tech Trailblazers | 145.5 | 142.5 | 144.56 | 2.06 | LEAN |
+| 9:00 PM | Santa Clara Broncos @ McNeese Cowboys | 152.5 | 149.5 | 153.87 | 4.37 | LEAN |
+| 9:00 PM | California Baptist Lancers @ UC Davis Aggies | 142.5 | 139.5 | 142.40 | 2.90 | LEAN |
+| 10:00 PM | Arizona State Sun Devils @ Oregon State Beavers | 155.5 | 152.5 | 156.57 | 4.07 | LEAN |
