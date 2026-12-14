@@ -1,0 +1,72 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 45,
+    "credits_remaining": "426",
+    "credits_used": "74",
+    "credits_last": "2",
+    "captured_at": "2026-12-14T21:49:52.351623+00:00"
+  },
+  "matches": [
+    {
+      "game": "401926860",
+      "team_a": "Howard Bison",
+      "team_b": "Towson Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401926737",
+      "team_a": "UT Martin Skyhawks",
+      "team_b": "Northwestern State Demons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921750",
+      "team_a": "Cincinnati Bearcats",
+      "team_b": "Stetson Hatters",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920764",
+      "team_a": "Belmont Bruins",
+      "team_b": "Charleston Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924924",
+      "team_a": "Wyoming Cowboys",
+      "team_b": "Winthrop Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925945",
+      "team_a": "Utah Tech Trailblazers",
+      "team_b": "Denver Pioneers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917573",
+      "team_a": "McNeese Cowboys",
+      "team_b": "Santa Clara Broncos",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911527",
+      "team_a": "UC Davis Aggies",
+      "team_b": "California Baptist Lancers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921737",
+      "team_a": "Oregon State Beavers",
+      "team_b": "Arizona State Sun Devils",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921730",
+      "team_a": "Stanford Cardinal",
+      "team_b": "Northern Colorado Bears",
+      "status": "UNMATCHED"
+    }
+  ]
+}
