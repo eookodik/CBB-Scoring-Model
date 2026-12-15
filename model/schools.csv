@@ -265,6 +265,7 @@ id,name,conference
 2437,Omaha,summit-league
 55,Jacksonville State,conference-usa
 2449,North Dakota State,summit-league
+2856,California Baptist,big-west-conference
 166,New Mexico State,conference-usa
 232,Charleston,coastal-athletic-association
 155,North Dakota,summit-league
@@ -306,7 +307,6 @@ id,name,conference
 236,Chattanooga,southern-conference
 2239,Cal State Fullerton,big-west-conference
 28,UC San Diego,big-west-conference
-2856,California Baptist,big-west-conference
 2934,Cal State Bakersfield,big-west-conference
 62,Hawai'i,mountain-west-conference
 2287,Illinois State,missouri-valley-conference
