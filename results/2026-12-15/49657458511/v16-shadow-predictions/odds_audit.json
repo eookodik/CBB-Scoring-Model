@@ -1,0 +1,222 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 79,
+    "credits_remaining": "407",
+    "credits_used": "93",
+    "credits_last": "2",
+    "captured_at": "2026-12-15T21:57:56.179371+00:00"
+  },
+  "matches": [
+    {
+      "game": "401924885",
+      "team_a": "Monmouth Hawks",
+      "team_b": "Siena Saints",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920968",
+      "team_a": "Morehead State Eagles",
+      "team_b": "North Alabama Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401916322",
+      "team_a": "Ohio State Buckeyes",
+      "team_b": "Stony Brook Seawolves",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909570",
+      "team_a": "Duke Blue Devils",
+      "team_b": "Campbell Fighting Camels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920689",
+      "team_a": "UConn Huskies",
+      "team_b": "Delaware State Hornets",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920754",
+      "team_a": "Ole Miss Rebels",
+      "team_b": "Youngstown State Penguins",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401926110",
+      "team_a": "East Tennessee State Buccaneers",
+      "team_b": "Northern Kentucky Norse",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922512",
+      "team_a": "UIC Flames",
+      "team_b": "Indiana State Sycamores",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921195",
+      "team_a": "Charlotte 49ers",
+      "team_b": "Iona Gaels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920909",
+      "team_a": "Duquesne Dukes",
+      "team_b": "Delaware Blue Hens",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920892",
+      "team_a": "Seton Hall Pirates",
+      "team_b": "UNC Greensboro Spartans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920418",
+      "team_a": "High Point Panthers",
+      "team_b": "North Carolina Central Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920206",
+      "team_a": "VCU Rams",
+      "team_b": "Central Connecticut Blue Devils",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401912713",
+      "team_a": "NC State Wolfpack",
+      "team_b": "North Carolina Tar Heels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911192",
+      "team_a": "Dayton Flyers",
+      "team_b": "UT Rio Grande Valley Vaqueros",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909713",
+      "team_a": "Pittsburgh Panthers",
+      "team_b": "Drexel Dragons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921137",
+      "team_a": "Texas Tech Red Raiders",
+      "team_b": "Incarnate Word Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917943",
+      "team_a": "Central Arkansas Bears",
+      "team_b": "East Texas A&M Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906798",
+      "team_a": "Mississippi State Bulldogs",
+      "team_b": "Mississippi Valley State Delta Devils",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401926872",
+      "team_a": "Little Rock Trojans",
+      "team_b": "Milwaukee Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401922511",
+      "team_a": "Evansville Purple Aces",
+      "team_b": "Drake Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921039",
+      "team_a": "Tulsa Golden Hurricane",
+      "team_b": "Jackson State Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920802",
+      "team_a": "Auburn Tigers",
+      "team_b": "Middle Tennessee Blue Raiders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920375",
+      "team_a": "St. Thomas Tommies",
+      "team_b": "UC San Diego Tritons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401916300",
+      "team_a": "Maryland Terrapins",
+      "team_b": "Morgan State Bears",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911258",
+      "team_a": "Saint Louis Billikens",
+      "team_b": "Florida A&M Rattlers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909499",
+      "team_a": "Creighton Bluejays",
+      "team_b": "Mount St. Mary's Mountaineers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401928798",
+      "team_a": "Omaha Mavericks",
+      "team_b": "Sam Houston Bearkats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921744",
+      "team_a": "BYU Cougars",
+      "team_b": "Weber State Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924900",
+      "team_a": "New Mexico Lobos",
+      "team_b": "Mercer Bears",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918080",
+      "team_a": "South Carolina Gamecocks",
+      "team_b": "Clemson Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917575",
+      "team_a": "New Mexico State Aggies",
+      "team_b": "Pacific Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909767",
+      "team_a": "Colorado Buffaloes",
+      "team_b": "Cal Poly Mustangs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909734",
+      "team_a": "Wake Forest Demon Deacons",
+      "team_b": "Gardner-Webb Runnin' Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917574",
+      "team_a": "Seattle U Redhawks",
+      "team_b": "Austin Peay Governors",
+      "status": "MATCHED"
+    }
+  ]
+}
