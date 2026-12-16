@@ -1,8 +1,8 @@
 {
-  "new_forecasts": 35,
-  "archived": 259,
-  "prospective_graded": 224,
-  "prospective_mae": 14.07387624833215,
+  "new_forecasts": 44,
+  "archived": 303,
+  "prospective_graded": 259,
+  "prospective_mae": 13.86260549288265,
   "validation_status": "PENDING",
   "minimum_prospective_games": 200,
   "limitations": [
