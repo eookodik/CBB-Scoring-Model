@@ -40,9 +40,9 @@ id,name,conference
 2296,Jackson State,southwestern-athletic-conference
 2752,Xavier,big-east-conference
 269,Marquette,big-east-conference
+2400,Mississippi Valley State,southwestern-athletic-conference
 201,Oklahoma,southeastern-conference
 2837,East Texas A&M,southland-conference
-2400,Mississippi Valley State,southwestern-athletic-conference
 2453,North Alabama,united-athletic-conference
 2097,Campbell,coastal-athletic-association
 2509,Purdue,big-ten-conference
@@ -74,6 +74,7 @@ id,name,conference
 2065,Bethune-Cookman,southwestern-athletic-conference
 130,Michigan,big-ten-conference
 2250,Gonzaga,pac-12-conference
+116,Mount St. Mary's,metro-conference
 305,DePaul,big-east-conference
 2698,West Georgia,united-athletic-conference
 58,South Florida,american-conference
@@ -103,7 +104,6 @@ id,name,conference
 284,Stonehill,northeast-conference
 227,Rhode Island,atlantic-10-conference
 2217,Fairfield,metro-conference
-116,Mount St. Mary's,metro-conference
 2199,Eastern Michigan,mid-american-conference
 325,Cleveland State,horizon-league
 2640,Texas Southern,southwestern-athletic-conference
@@ -133,6 +133,7 @@ id,name,conference
 2117,Central Michigan,mid-american-conference
 2627,Tarleton State,united-athletic-conference
 277,West Virginia,big-12-conference
+2182,Drexel,coastal-athletic-association
 2441,New Haven,northeast-conference
 2115,Central Connecticut,northeast-conference
 84,Indiana,big-ten-conference
@@ -206,6 +207,7 @@ id,name,conference
 119,Towson,coastal-athletic-association
 2272,High Point,big-south-conference
 2561,Siena,metro-conference
+292,UT Rio Grande Valley,southland-conference
 314,Iona,metro-conference
 112358,Long Island University,northeast-conference
 2363,Manhattan,metro-conference
@@ -273,7 +275,6 @@ id,name,conference
 2710,Western Illinois,ohio-valley-conference
 231,Furman,southern-conference
 2535,Samford,southern-conference
-2182,Drexel,coastal-athletic-association
 2116,UCF,big-12-conference
 2900,St. Thomas,summit-league
 2368,Marist,metro-conference
@@ -298,12 +299,14 @@ id,name,conference
 2083,Bucknell,patriot-league
 258,Virginia,atlantic-coast-conference
 2016,Alcorn State,southwestern-athletic-conference
+2415,Morgan State,mid-eastern-athletic-conference
 135,Minnesota,big-ten-conference
 25,California,atlantic-coast-conference
 252,BYU,big-12-conference
 194,Ohio State,big-ten-conference
 2504,Prairie View A&M,southwestern-athletic-conference
 288,Lipscomb,atlantic-sun-conference
+2619,Stony Brook,coastal-athletic-association
 236,Chattanooga,southern-conference
 2239,Cal State Fullerton,big-west-conference
 28,UC San Diego,big-west-conference
@@ -324,7 +327,6 @@ id,name,conference
 198,Oral Roberts,summit-league
 145,Ole Miss,southeastern-conference
 2454,North Florida,atlantic-sun-conference
-292,UT Rio Grande Valley,southland-conference
 2623,Missouri State,conference-usa
 254,Utah,big-12-conference
 2277,Houston Christian,southland-conference
@@ -346,7 +348,6 @@ id,name,conference
 2674,Valparaiso,missouri-valley-conference
 2325,La Salle,atlantic-10-conference
 163,Princeton,ivy-league
-2415,Morgan State,mid-eastern-athletic-conference
 2335,Liberty,conference-usa
 2344,Longwood,big-south-conference
 233,South Dakota,summit-league
@@ -355,12 +356,11 @@ id,name,conference
 2352,Loyola Maryland,patriot-league
 164,Rutgers,big-ten-conference
 2514,Quinnipiac,metro-conference
-2619,Stony Brook,coastal-athletic-association
 264,Washington,big-ten-conference
 2429,Charlotte,american-conference
 202,Tulsa,american-conference
 242,Rice,american-conference
 47,Howard,mid-eastern-athletic-conference
 326,Texas State,pac-12-conference
-250,UT Arlington,united-athletic-conference
 2181,Drake,missouri-valley-conference
+250,UT Arlington,united-athletic-conference
