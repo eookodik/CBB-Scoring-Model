@@ -1,0 +1,96 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 38,
+    "credits_remaining": "312",
+    "credits_used": "188",
+    "credits_last": "2",
+    "captured_at": "2026-12-17T21:26:37.100121+00:00"
+  },
+  "matches": [
+    {
+      "game": "401922513",
+      "team_a": "Murray State Racers",
+      "team_b": "Illinois State Redbirds",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920927",
+      "team_a": "Nebraska Cornhuskers",
+      "team_b": "Mount St. Mary's Mountaineers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920813",
+      "team_a": "Texas A&M Aggies",
+      "team_b": "Holy Cross Crusaders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925634",
+      "team_a": "Liberty Flames",
+      "team_b": "Coppin State Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924782",
+      "team_a": "Wagner Seahawks",
+      "team_b": "Manhattan Jaspers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401919026",
+      "team_a": "UAB Blazers",
+      "team_b": "Middle Tennessee Blue Raiders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909691",
+      "team_a": "Duke Blue Devils",
+      "team_b": "Grambling Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401928809",
+      "team_a": "North Dakota Fighting Hawks",
+      "team_b": "Green Bay Phoenix",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921163",
+      "team_a": "Howard Bison",
+      "team_b": "North Carolina A&T Aggies",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924957",
+      "team_a": "Houston Christian Huskies",
+      "team_b": "Nicholls Colonels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920730",
+      "team_a": "Iowa Hawkeyes",
+      "team_b": "Bethune-Cookman Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911528",
+      "team_a": "UC Davis Aggies",
+      "team_b": "Idaho State Bengals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906812",
+      "team_a": "Oklahoma Sooners",
+      "team_b": "Jackson State Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921172",
+      "team_a": "Oregon State Beavers",
+      "team_b": "Cleveland State Vikings",
+      "status": "MATCHED"
+    }
+  ]
+}
