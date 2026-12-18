@@ -1,0 +1,30 @@
+name: V17 shadow candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 15 * * *'
+    - cron: '0 21 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: v17-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python production_v17.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v17-shadow-predictions
+          path: v17_shadow_predictions/
+          if-no-files-found: warn
+          retention-days: 30

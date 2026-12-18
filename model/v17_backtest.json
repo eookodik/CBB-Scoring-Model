@@ -1,0 +1,94 @@
+{
+  "games": 1101,
+  "from": "2026-11-12",
+  "through": "2026-12-11",
+  "holdout_start": "2026-12-03",
+  "method": "Prior-day Torvik ratings; pregame ESPN factors reconstructed from prior games; DraftKings opening total and reported spread (spread timing unverified). Same eligible sample; buy-down 3; edge >= 2.",
+  "limitations": [
+    "Historical Torvik four-factor snapshots unavailable; ESPN box-score reconstructions are proxies, not Torvik factors.",
+    "Reported spread timing is unverified; this is not a prospective live result.",
+    "No injury adjustments. Coefficients are heuristic, not calibrated."
+  ],
+  "sos_quartile_cutoffs": [
+    0.4496040603243872,
+    0.6282023332173362
+  ],
+  "models": {
+    "v16": {
+      "all": {
+        "picks": 391,
+        "wins": 238,
+        "losses": 153,
+        "pushes": 0,
+        "win_rate": 0.6086956521739131
+      },
+      "development": {
+        "picks": 252,
+        "wins": 150,
+        "losses": 102,
+        "pushes": 0,
+        "win_rate": 0.5952380952380952
+      },
+      "holdout": {
+        "picks": 139,
+        "wins": 88,
+        "losses": 51,
+        "pushes": 0,
+        "win_rate": 0.6330935251798561
+      },
+      "low_sos": {
+        "picks": 101,
+        "wins": 58,
+        "losses": 43,
+        "pushes": 0,
+        "win_rate": 0.5742574257425742
+      },
+      "high_sos": {
+        "picks": 99,
+        "wins": 63,
+        "losses": 36,
+        "pushes": 0,
+        "win_rate": 0.6363636363636364
+      },
+      "sos_gap_pp": 6.210621062106214
+    },
+    "v17": {
+      "all": {
+        "picks": 575,
+        "wins": 343,
+        "losses": 232,
+        "pushes": 0,
+        "win_rate": 0.5965217391304348
+      },
+      "development": {
+        "picks": 409,
+        "wins": 244,
+        "losses": 165,
+        "pushes": 0,
+        "win_rate": 0.5965770171149144
+      },
+      "holdout": {
+        "picks": 166,
+        "wins": 99,
+        "losses": 67,
+        "pushes": 0,
+        "win_rate": 0.5963855421686747
+      },
+      "low_sos": {
+        "picks": 155,
+        "wins": 91,
+        "losses": 64,
+        "pushes": 0,
+        "win_rate": 0.5870967741935483
+      },
+      "high_sos": {
+        "picks": 137,
+        "wins": 88,
+        "losses": 49,
+        "pushes": 0,
+        "win_rate": 0.6423357664233577
+      },
+      "sos_gap_pp": 5.5238992229809325
+    }
+  }
+}
