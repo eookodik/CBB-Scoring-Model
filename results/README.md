@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-18 — run 50391108717](2026-12-18/50391108717/README.md)
+[2026-12-18 — run 50394854911](2026-12-18/50394854911/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -20,12 +20,6 @@ API status: HTTP_ERROR
 - credits_remaining: unavailable
 - credits_used: unavailable
 - credits_last: unavailable
-- Nevada Wolf Pack / Colorado State Rams: UNMATCHED
-- Vanderbilt Commodores / Southern Indiana Screaming Eagles: UNMATCHED
-- Indiana Hoosiers / Missouri Tigers: UNMATCHED
-- Florida Gators / Grand Canyon Lopes: UNMATCHED
-- Stony Brook Seawolves / New Haven Chargers: UNMATCHED
-- Niagara Purple Eagles / Binghamton Bearcats: UNMATCHED
 - Eastern Kentucky Colonels / South Dakota State Jackrabbits: UNMATCHED
 - Valparaiso Beacons / SIU Edwardsville Cougars: UNMATCHED
 - Davidson Wildcats / Drake Bulldogs: UNMATCHED

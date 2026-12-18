@@ -1,0 +1,152 @@
+{
+  "usage": {
+    "status": "HTTP_ERROR",
+    "code": 401
+  },
+  "matches": [
+    {
+      "game": "401929388",
+      "team_a": "Eastern Kentucky Colonels",
+      "team_b": "South Dakota State Jackrabbits",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401926150",
+      "team_a": "Valparaiso Beacons",
+      "team_b": "SIU Edwardsville Cougars",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401925777",
+      "team_a": "Davidson Wildcats",
+      "team_b": "Drake Bulldogs",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401920562",
+      "team_a": "Charleston Cougars",
+      "team_b": "Northern Colorado Bears",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401919790",
+      "team_a": "Saint Peter's Peacocks",
+      "team_b": "Le Moyne Dolphins",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401919765",
+      "team_a": "Loyola Maryland Greyhounds",
+      "team_b": "Fairleigh Dickinson Knights",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401918984",
+      "team_a": "East Carolina Pirates",
+      "team_b": "Campbell Fighting Camels",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911246",
+      "team_a": "Richmond Spiders",
+      "team_b": "William & Mary Tribe",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401909714",
+      "team_a": "Pittsburgh Panthers",
+      "team_b": "Georgia State Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401919037",
+      "team_a": "Wichita State Shockers",
+      "team_b": "South Carolina State Bulldogs",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401919012",
+      "team_a": "Tulane Green Wave",
+      "team_b": "Mississippi Valley State Delta Devils",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401920419",
+      "team_a": "LSU Tigers",
+      "team_b": "High Point Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401925946",
+      "team_a": "UC Riverside Highlanders",
+      "team_b": "Utah Tech Trailblazers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401922515",
+      "team_a": "Southern Illinois Salukis",
+      "team_b": "Northern Iowa Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401922514",
+      "team_a": "Bradley Braves",
+      "team_b": "Belmont Bruins",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401909804",
+      "team_a": "Kansas State Wildcats",
+      "team_b": "Little Rock Trojans",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911342",
+      "team_a": "Air Force Falcons",
+      "team_b": "Alabama State Hornets",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401925952",
+      "team_a": "UC Santa Barbara Gauchos",
+      "team_b": "Weber State Wildcats",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401922035",
+      "team_a": "Montana Grizzlies",
+      "team_b": "Pepperdine Waves",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401909780",
+      "team_a": "Missouri State Bears",
+      "team_b": "Iowa State Cyclones",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401929626",
+      "team_a": "UC Irvine Anteaters",
+      "team_b": "New Mexico Lobos",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917577",
+      "team_a": "Saint Mary's Gaels",
+      "team_b": "Iona Gaels",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911477",
+      "team_a": "Stanford Cardinal",
+      "team_b": "San Jos\u00e9 State Spartans",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917578",
+      "team_a": "Pacific Tigers",
+      "team_b": "Southern Jaguars",
+      "status": "UNMATCHED"
+    }
+  ]
+}
