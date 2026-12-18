@@ -10,7 +10,8 @@ When the user says “Today's NCAAB picks”, “College basketball picks”, or
 
 - Overs only; main sportsbook total minus 3.0 points. Explicitly label main total and buy-down total on every selection.
 - FanDuel preferred, DraftKings fallback explicitly labeled; alternate availability is hypothetical unless verified.
-- Absolute pregame spread >= 12.0: PASS. Missing or ambiguous market: PASS pending verification.
+- Absolute pregame spread must be below 12.0, or below 26.0 if either team is nationally top 25 in Torvik AdjO. Missing or ambiguous market: PASS pending verification.
+- PASS when either team has Torvik AdjO below 102.0 and projected matchup tempo is below 67.5. Missing or incomplete current ratings or national rankings: PASS pending verification.
 - Edge = V16 adjusted projected total minus bought-down total.
 - STRONG LEAN: 3.0 through 4.0 inclusive.
 - LEAN: 2.0 inclusive to below 3.0, or above 4.0. No maximum edge cap.

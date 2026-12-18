@@ -5,6 +5,7 @@ import os
 from v16_integrated import evaluate,tickets
 from zoneinfo import ZoneInfo
 from v16_live_odds import fetch,match
+from v16_rules import offense_ranks
 
 def process_slate(rows,train,residuals,inputs,engine=None):
     out=[]
@@ -34,10 +35,17 @@ def main(engine=None):
     r=r[r.date==r.date.max()]
     if len(r)<300 or not r.team_id.is_unique or (pd.Timestamp(today)-r.date.max()).days>3:
         r=r.iloc[0:0]
+    ranks={}
+    if not r.empty:
+        try:
+            ranks=offense_ranks(r)
+        except ValueError as exc:
+            print("WARNING: Torvik ranks unavailable:",str(exc))
     if engine is not None:
         if r.empty:
             raise ValueError("Current Torvik ratings unavailable for V17")
-        ranks=engine.offense_ranks(r)
+        if not ranks:
+            raise ValueError("Complete Torvik ranks unavailable for V17")
         factors=con.execute("""SELECT f.*, t.team_id
             FROM ext.torvik_four_factors f JOIN ext.team_seasons t
               ON f.season=t.season AND f.team=t.torvik_team
@@ -80,6 +88,8 @@ def main(engine=None):
         errors=(audit.actual-audit["torvik" if model_version=="V16-Torvik" else "sos"]).dropna().to_numpy()
         total=sa+sb
         row=dict(weak_pair=bool(model_version=="V16-Torvik" and all(teams[i]["adj_oe"]<=q25 for i in ids)),team_ids=ids,pace=pace,game=e["id"],date=str(today),issued=now.isoformat(),start=start.isoformat(),team_a=cs[0]["team"]["displayName"],team_b=cs[1]["team"]["displayName"],score_a=sa,score_b=sb,total=total,model_minus3=total-3,model_version=model_version,rating_date=str(r.date.max()),margin_proxy=abs(sa-sb),diagnostic_over_probability=float(np.mean(np.rint(total+errors)>total-3)) if len(errors)>=100 else None,market_status="FANDUEL_MATCH_REQUIRED",decision="PASS_PENDING_MARKET")
+        row.update(adj_offenses=[teams.get(i,{}).get("adj_oe") for i in ids],
+                   offense_ranks=[ranks.get(i) for i in ids])
         if engine is not None:
             row.update(model_version="V17-UNAVAILABLE", factor_date=str(factor_date.date()))
             if any(i not in teams or i not in ranks or i not in factors or len(sos.hist[i])<3 for i in ids) or model_version!="V16-Torvik":

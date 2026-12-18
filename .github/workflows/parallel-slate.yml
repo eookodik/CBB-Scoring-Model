@@ -128,7 +128,7 @@ jobs:
               return "TOP PRIORITY" if r["decision"]=="STRONG LEAN" and 3.5<=float(r["edge"])<=4 else r["decision"]
           def table(rs):
               return header+["| "+" | ".join([tip(r),r["team_b"]+" @ "+r["team_a"],r["main_total"]+(" (DK)" if r.get("market_provider")=="draftkings" else ""),r["buydown_total"],f'{float(r["buydown_total"])+float(r["edge"]):.2f}',f'{float(r["edge"]):.2f}',label(r)])+" |" for r in sorted(rs,key=start)]
-          active=[r for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN")]
+          active=[r for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN") and r.get("guardrails_applied")=="True"]
           priority=[r for r in active if r["decision"]=="STRONG LEAN"]
           ranked=sorted(priority,key=lambda r:(label(r)!="TOP PRIORITY",-float(r.get("historical_band_rate") or 0),abs(float(r["edge"])-3.75),start(r)))
           rank_by_game={r["game"]:i for i,r in enumerate(ranked,1)}
@@ -144,11 +144,13 @@ jobs:
               for m in audit.get("matches",[]):
                   if m["status"]!="MATCHED":summary.append("- "+m["team_a"]+" / "+m["team_b"]+": "+m["status"])
           summary+=["","Started games retained in the dated daily ledger, not actionable tables.","Alternate lines are hypothetical, not verified sportsbook offers.","","## 3. Ranked zero-overlap parlays"]
+          omitted=sum(1 for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN") and r.get("guardrails_applied")!="True")
+          if omitted:summary.insert(-2,f"{omitted} earlier picks withheld: current guardrail evaluation unavailable.")
           from v16_selection import select_parlays
           eligible=[]
           for r in active:
               x=dict(r)
-              for k in ("edge","spread","historical_band_rate"):
+              for k in ("edge","spread","historical_band_rate","spread_cutoff"):
                   x[k]=float(r.get(k) or 0)
               import ast
               x["team_ids"]=ast.literal_eval(r["team_ids"])

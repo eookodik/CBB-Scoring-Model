@@ -1,9 +1,8 @@
 """V17 candidate: Torvik ratings and four-factor matchup adjustments."""
 import numpy as np
-import pandas as pd
 
 from v16_fallback import project_scores
-from v16_rules import band_rate
+from v16_rules import band_rate, eligible, offense_ranks
 from v16_injuries import injury_flags, adjust_matchup
 from v16_selection import select_parlays
 
@@ -17,16 +16,6 @@ FACTORS = {
 
 def valid_rate(value, upper):
     return value is not None and np.isfinite(value) and 0 <= value < upper
-
-
-def offense_ranks(ratings):
-    """Rank the full, contemporaneous Division I population; ties share a rank."""
-    valid = ratings.dropna(subset=["team_id", "adj_oe"]).copy()
-    valid = valid[np.isfinite(valid.adj_oe) & (valid.adj_oe > 0)]
-    if len(valid) < 350 or len(valid) != len(ratings) or valid.team_id.astype(str).duplicated().any():
-        raise ValueError("Incomplete or duplicate Torvik population; cannot determine national ranks")
-    valid["rank"] = valid.adj_oe.rank(ascending=False, method="min")
-    return dict(zip(valid.team_id.astype(str), valid["rank"].astype(int)))
 
 
 def scoring_potential(factors):
@@ -67,19 +56,6 @@ def matchup_projection(ids, teams, league, sos, factors):
         scores[i] = base[i] * np.clip(ratio, .85, 1.15)
     scores[3] = "V17-Torvik"
     return tuple(scores)
-
-
-def eligible(adj_offenses, ranks, tempo, spread):
-    """Return a rejection reason or None; unknown guardrail inputs fail closed."""
-    if (len(adj_offenses) != 2 or len(ranks) != 2 or
-            not all(x is not None and np.isfinite(x) and x > 0 for x in [*adj_offenses, *ranks, tempo])):
-        return "PASS_MISSING_RATINGS"
-    if any(x < 102.0 for x in adj_offenses) and tempo < 67.5:
-        return "PASS_SLOW_LOW_EFFICIENCY"
-    if spread is None or not np.isfinite(spread):
-        return "PASS_PENDING_MARKET"
-    cutoff = 26.0 if min(ranks) <= 25 else 12.0
-    return "PASS_SPREAD" if abs(spread) >= cutoff else None
 
 
 def evaluate(row, train, injuries, minutes, tipoff, odds):

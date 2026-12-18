@@ -6,11 +6,33 @@ from pathlib import Path
 def drag(total,weak_pair):
     return total-3.0 if weak_pair else total
 
-def classify(total,market,spread):
+def offense_ranks(ratings):
+    """Rank a complete, contemporaneous Division I population."""
+    valid=ratings.dropna(subset=["team_id","adj_oe"]).copy()
+    valid=valid[np.isfinite(valid.adj_oe)&(valid.adj_oe>0)]
+    if len(valid)<350 or len(valid)!=len(ratings) or valid.team_id.astype(str).duplicated().any():
+        raise ValueError("Incomplete or duplicate Torvik population; cannot determine national ranks")
+    valid["rank"]=valid.adj_oe.rank(ascending=False,method="min")
+    return dict(zip(valid.team_id.astype(str),valid["rank"].astype(int)))
+
+def eligible(adj_offenses,ranks,tempo,spread):
+    """Return a rejection reason or None; unknown guardrail inputs fail closed."""
+    if (len(adj_offenses)!=2 or not all(x is not None and np.isfinite(x) and x>0 for x in [*adj_offenses,tempo])):
+        return "PASS_MISSING_RATINGS"
+    if any(x<102.0 for x in adj_offenses) and tempo<67.5:
+        return "PASS_SLOW_LOW_EFFICIENCY"
+    if len(ranks)!=2 or not all(x is not None and np.isfinite(x) and x>0 for x in ranks):
+        return "PASS_MISSING_RATINGS"
+    if spread is None or not np.isfinite(spread):
+        return "PASS_PENDING_MARKET"
+    cutoff=26.0 if min(ranks)<=25 else 12.0
+    return "PASS_SPREAD" if abs(spread)>=cutoff else None
+
+def classify(total,market,spread,spread_cutoff=12):
     if not all(np.isfinite(v) for v in (total,market,spread)):return "PASS",None,None
     line=market-3
     edge=total-line
-    tier="PASS" if abs(spread)>=12 or edge<2 else "STRONG LEAN" if 3<=edge<=4 else "LEAN"
+    tier="PASS" if abs(spread)>=spread_cutoff or edge<2 else "STRONG LEAN" if 3<=edge<=4 else "LEAN"
     return tier,"OVER",line
 
 def band_rate(edge):
