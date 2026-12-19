@@ -22,7 +22,7 @@ def over(line, price):
 
 
 class AlternateOddsTests(unittest.TestCase):
-    def test_book_priority_price_and_half_point_boundaries(self):
+    def test_fanduel_only_price_and_half_point_boundaries(self):
         event = {"bookmakers": [book("draftkings", [over(137, -110)]),
                                book("fanduel", [over(136.5, -185), over(137.5, -110),
                                                 over(137, -186), over(136.49, -100),
@@ -30,7 +30,8 @@ class AlternateOddsTests(unittest.TestCase):
         offer = alternate_offer(event, 140)
         self.assertEqual((offer["provider"], offer["line"], offer["price"]), ("fanduel", 137.5, -110))
         event["bookmakers"][1] = book("fanduel", [over(137, -186)])
-        self.assertEqual(alternate_offer(event, 140)["provider"], "draftkings")
+        self.assertIsNone(alternate_offer(event, 140))
+        self.assertIsNone(alternate_offer({"bookmakers": [book("betrivers", [over(137, -110)])]}, 140))
         self.assertIsNone(alternate_offer({"bookmakers": [book("fanduel", [over(137.51, -110)])]}, 140))
         self.assertEqual(alternate_offer({"bookmakers": [book("fanduel", [over(136.5, -185)])]}, 140)["price"], -185)
 
@@ -74,6 +75,20 @@ class AlternateOddsTests(unittest.TestCase):
         for odds in matched.values():
             self.assertFalse(odds["alternate_verified"])
             self.assertNotIn("alternate_line", odds)
+
+    def test_betrivers_only_alternate_is_reported_unavailable(self):
+        class Response(io.BytesIO):
+            headers = {}
+
+        matched = {"1": {"event_id": "event1", "main_total": 140}}
+        payload = {"id": "event1", "bookmakers": [book("betrivers", [over(137, -150)])]}
+        with patch.dict(os.environ, {"ODDS_API_KEY": "test-key"}), \
+             patch("v16_live_odds.urllib.request.urlopen",
+                   return_value=Response(json.dumps(payload).encode())):
+            audit = fetch_alternates(matched)
+        self.assertEqual(audit[0]["status"], "NO_ALT_LINE")
+        self.assertFalse(matched["1"]["alternate_verified"])
+        self.assertNotIn("alternate_provider", matched["1"])
 
     def test_publisher_withholds_unverified_rows(self):
         workflow = (Path(__file__).parent / ".github/workflows/parallel-slate.yml").read_text()
