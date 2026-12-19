@@ -56,10 +56,10 @@ def main():
     ratings = pd.read_csv(MODEL_DIR / "external_daily_ratings.csv")
     markets = pd.read_csv(MODEL_DIR / "espn_market_archive.csv", dtype={"game": str})
 
+    provider = markets.provider.str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
     markets = markets[
-        markets.provider.str.contains("DraftKings", case=False, na=False)
+        provider.str.contains("draftkings", na=False) & markets.opening_total.notna()
     ].drop_duplicates("game")
-    markets = markets.dropna(subset=["opening_total"])
     games = v16.merge(
         markets[["game", "opening_total"]].rename(columns={"opening_total": "main_total"}),
         on="game",
