@@ -110,6 +110,31 @@ jobs:
           ledger=dest.parent/"v16_daily_ledger.csv"
           prior=read_rows(ledger) if ledger.exists() else []
           current=read_rows(picks[0]) if picks else []
+          from v16_live_odds import verified_alternate
+          def withhold(r):
+              r.update(decision="PASS",decision_reason="NO_ALT_LINE",
+                       alt_offered="no",alternate_verified="False")
+              for key in ("price","alternate_line","alternate_price","alternate_provider","alternate_updated"):
+                  if key in r:r[key]=""
+          def verified_row(r):
+              odds=dict(r,alternate_verified=r.get("alternate_verified")=="True")
+              if r.get("alt_offered")!="yes" or not verified_alternate(odds):return False
+              try:
+                  return (float(r["line"])==float(r["alternate_line"])==float(r["buydown_total"])
+                          and float(r["price"])==float(r["alternate_price"]))
+              except (KeyError,TypeError,ValueError):
+                  return False
+          for r in current:
+              if os.environ["V16_STATUS"]!="success" or not verified_row(r):
+                  withhold(r)
+          if picks and current:
+              with picks[0].open("w",newline="") as f:
+                  fields=list(dict.fromkeys(k for r in current for k in r))
+                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(current)
+          current_games={r["game"] for r in current}
+          for r in prior:
+              if start(r)>now and r["game"] not in current_games:
+                  withhold(r)
           merged={r["game"]:r for r in prior}
           for r in current:
               if r["game"] in merged and start(merged[r["game"]])<=now:continue

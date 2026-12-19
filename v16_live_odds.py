@@ -32,12 +32,16 @@ def fetch():
 def alternate_offer(event, main_total):
     """Choose an available over within half a point of the requested buy-down."""
     target=float(main_total)-3
-    books=sorted(event.get("bookmakers",[]),key=lambda book:(book.get("key")!="fanduel",book.get("key","")))
+    books=[book for book in (event.get("bookmakers") or [])
+           if isinstance(book,dict) and isinstance(book.get("key"),str) and book["key"]]
+    books.sort(key=lambda book:(book["key"]!="fanduel",book["key"]))
     for book in books:
         offers=[]
-        for market in book.get("markets",[]):
+        for market in (book.get("markets") or []):
+            if not isinstance(market,dict):continue
             if market.get("key")!="alternate_totals":continue
-            for outcome in market.get("outcomes",[]):
+            for outcome in (market.get("outcomes") or []):
+                if not isinstance(outcome,dict):continue
                 if outcome.get("name")!="Over":continue
                 try:
                     point=float(outcome["point"]);price=float(outcome["price"])
@@ -67,17 +71,22 @@ def fetch_alternates(matched):
     audit=[]
     for game,odds in matched.items():
         odds["alternate_verified"]=False
+        for field in ("alternate_line","alternate_price","alternate_provider","alternate_updated"):
+            odds.pop(field,None)
         if not key:
             audit.append(dict(game=game,status="MISSING_SECRET"))
             continue
-        event_id=odds["event_id"]
+        event_id=odds.get("event_id")
+        if not isinstance(event_id,str) or not event_id.strip():
+            audit.append(dict(game=game,status="INVALID_EVENT_ID"))
+            continue
         params=urllib.parse.urlencode(dict(apiKey=key,regions="us",markets="alternate_totals",oddsFormat="american"))
         url=f"https://api.the-odds-api.com/v4/sports/basketball_ncaab/events/{urllib.parse.quote(str(event_id),safe='')}/odds?{params}"
         try:
             with urllib.request.urlopen(url,timeout=40) as response:
                 payload=json.load(response)
                 credits=response.headers.get("x-requests-remaining")
-            if not isinstance(payload,dict) or str(payload.get("id"))!=str(event_id):
+            if not isinstance(payload,dict) or payload.get("id")!=event_id:
                 raise ValueError("event response does not match request")
             offer=alternate_offer(payload,odds["main_total"])
             if offer:
@@ -85,7 +94,7 @@ def fetch_alternates(matched):
                             alternate_price=offer["price"],alternate_provider=offer["provider"],
                             alternate_updated=offer["updated"])
             audit.append(dict(game=game,status="OFFERED" if offer else "NO_ALT_LINE",
-                              credits_remaining=credits))
+                              event_id=event_id,offer=offer,credits_remaining=credits))
         except urllib.error.HTTPError as error:
             audit.append(dict(game=game,status="HTTP_ERROR",code=error.code))
         except (OSError,ValueError,TypeError,KeyError) as error:

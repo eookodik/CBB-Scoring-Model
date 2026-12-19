@@ -12,6 +12,7 @@ import pandas as pd
 
 import production_v16
 from v16_integrated import evaluate, tickets
+from v16_live_odds import fetch_alternates
 
 
 def verified(main, **kwargs):
@@ -141,6 +142,22 @@ class MarketAnchorTests(unittest.TestCase):
         self.assertAlmostEqual(pick["edge"], 10)
         odds["alternate_price"] = -186
         self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS")
+
+    def test_empty_or_missing_event_alternate_market_is_pass(self):
+        class Response(io.BytesIO):
+            headers = {}
+
+        for markets in ([{"key": "alternate_totals", "outcomes": []}], []):
+            with self.subTest(markets=markets):
+                matched = {"1": {"event_id": "event1", "main_total": 130, "spread": 1}}
+                payload = {"id": "event1", "bookmakers": [{"key": "fanduel", "markets": markets}]}
+                with patch.dict(os.environ, {"ODDS_API_KEY": "test-key"}), \
+                     patch("v16_live_odds.urllib.request.urlopen",
+                           return_value=Response(json.dumps(payload).encode())):
+                    fetch_alternates(matched)
+                pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, matched["1"])
+                self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
+                                 ("PASS", "NO_ALT_LINE", "no"))
 
 
 if __name__ == "__main__":
