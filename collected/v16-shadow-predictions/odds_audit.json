@@ -1,133 +1,13 @@
 {
   "usage": {
     "status": "OK",
-    "events": 83,
-    "credits_remaining": "19248",
-    "credits_used": "752",
+    "events": 98,
+    "credits_remaining": "19108",
+    "credits_used": "892",
     "credits_last": "2",
-    "captured_at": "2026-12-19T17:08:26.157921+00:00"
+    "captured_at": "2026-12-19T19:27:23.414739+00:00"
   },
   "matches": [
-    {
-      "game": "401922516",
-      "team_a": "Indiana State Sycamores",
-      "team_b": "Murray State Racers",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401921189",
-      "team_a": "Pennsylvania Quakers",
-      "team_b": "Monmouth Hawks",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920068",
-      "team_a": "Northeastern Huskies",
-      "team_b": "Rhode Island Rams",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401916301",
-      "team_a": "Maryland Terrapins",
-      "team_b": "South Carolina Gamecocks",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911825",
-      "team_a": "The Citadel Bulldogs",
-      "team_b": "Tennessee Tech Golden Eagles",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911059",
-      "team_a": "Massachusetts Minutemen",
-      "team_b": "Stonehill Skyhawks",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911058",
-      "team_a": "Miami (OH) RedHawks",
-      "team_b": "Ball State Cardinals",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401918954",
-      "team_a": "Louisville Cardinals",
-      "team_b": "Eastern Michigan Eagles",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401925861",
-      "team_a": "Temple Owls",
-      "team_b": "Wright State Raiders",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401925843",
-      "team_a": "Hampton Pirates",
-      "team_b": "Maryland Eastern Shore Hawks",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401922215",
-      "team_a": "Florida Gulf Coast Eagles",
-      "team_b": "Tarleton State Texans",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401922058",
-      "team_a": "UNC Wilmington Seahawks",
-      "team_b": "Radford Highlanders",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401921247",
-      "team_a": "Navy Midshipmen",
-      "team_b": "Presbyterian Blue Hose",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920200",
-      "team_a": "Saint Joseph's Hawks",
-      "team_b": "Coppin State Eagles",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401918999",
-      "team_a": "South Florida Bulls",
-      "team_b": "Kennesaw State Owls",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401917973",
-      "team_a": "Stetson Hatters",
-      "team_b": "Abilene Christian Wildcats",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401917909",
-      "team_a": "West Georgia Wolves",
-      "team_b": "West Florida Argonauts",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911828",
-      "team_a": "Chattanooga Mocs",
-      "team_b": "Mercer Bears",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911057",
-      "team_a": "Ohio Bobcats",
-      "team_b": "Buffalo Bulls",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911056",
-      "team_a": "Akron Zips",
-      "team_b": "Bowling Green Falcons",
-      "status": "MATCHED"
-    },
     {
       "game": "401929203",
       "team_a": "Texas State Bobcats",
@@ -479,374 +359,652 @@
   ],
   "alternates": [
     {
-      "game": "401922516",
-      "status": "OFFERED",
-      "credits_remaining": "19247"
-    },
-    {
-      "game": "401921189",
-      "status": "OFFERED",
-      "credits_remaining": "19246"
-    },
-    {
-      "game": "401920068",
-      "status": "OFFERED",
-      "credits_remaining": "19245"
-    },
-    {
-      "game": "401916301",
-      "status": "OFFERED",
-      "credits_remaining": "19244"
-    },
-    {
-      "game": "401911825",
-      "status": "OFFERED",
-      "credits_remaining": "19243"
-    },
-    {
-      "game": "401911059",
-      "status": "OFFERED",
-      "credits_remaining": "19242"
-    },
-    {
-      "game": "401911058",
-      "status": "OFFERED",
-      "credits_remaining": "19241"
-    },
-    {
-      "game": "401918954",
-      "status": "OFFERED",
-      "credits_remaining": "19240"
-    },
-    {
-      "game": "401925861",
-      "status": "OFFERED",
-      "credits_remaining": "19239"
-    },
-    {
-      "game": "401925843",
-      "status": "OFFERED",
-      "credits_remaining": "19238"
-    },
-    {
-      "game": "401922215",
-      "status": "OFFERED",
-      "credits_remaining": "19237"
-    },
-    {
-      "game": "401922058",
-      "status": "OFFERED",
-      "credits_remaining": "19236"
-    },
-    {
-      "game": "401921247",
-      "status": "OFFERED",
-      "credits_remaining": "19235"
-    },
-    {
-      "game": "401920200",
-      "status": "OFFERED",
-      "credits_remaining": "19234"
-    },
-    {
-      "game": "401918999",
-      "status": "OFFERED",
-      "credits_remaining": "19233"
-    },
-    {
-      "game": "401917973",
-      "status": "OFFERED",
-      "credits_remaining": "19232"
-    },
-    {
-      "game": "401917909",
-      "status": "OFFERED",
-      "credits_remaining": "19231"
-    },
-    {
-      "game": "401911828",
-      "status": "OFFERED",
-      "credits_remaining": "19230"
-    },
-    {
-      "game": "401911057",
-      "status": "OFFERED",
-      "credits_remaining": "19229"
-    },
-    {
-      "game": "401911056",
-      "status": "OFFERED",
-      "credits_remaining": "19228"
-    },
-    {
       "game": "401929203",
       "status": "OFFERED",
-      "credits_remaining": "19227"
+      "event_id": "fc5c5990657c670289d92787c3cab266",
+      "offer": {
+        "line": 142.5,
+        "price": -180.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:54Z"
+      },
+      "credits_remaining": "19107"
     },
     {
       "game": "401917174",
       "status": "OFFERED",
-      "credits_remaining": "19226"
+      "event_id": "9031124e8f7b176349661ceee40d5369",
+      "offer": {
+        "line": 149.5,
+        "price": -157.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19106"
     },
     {
       "game": "401912714",
       "status": "OFFERED",
-      "credits_remaining": "19225"
+      "event_id": "f585fc6bd512bd82b621b686993fa147",
+      "offer": {
+        "line": 148.5,
+        "price": -167.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19105"
     },
     {
       "game": "401922052",
       "status": "OFFERED",
-      "credits_remaining": "19224"
+      "event_id": "7906916d49e1e404e026eacb66d5a47b",
+      "offer": {
+        "line": 159.5,
+        "price": -155.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:04Z"
+      },
+      "credits_remaining": "19104"
     },
     {
       "game": "401921102",
       "status": "OFFERED",
-      "credits_remaining": "19223"
+      "event_id": "50fb68f3a78cac045797557d345096d0",
+      "offer": {
+        "line": 145.5,
+        "price": -152.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:17Z"
+      },
+      "credits_remaining": "19103"
     },
     {
       "game": "401921015",
       "status": "OFFERED",
-      "credits_remaining": "19222"
+      "event_id": "ae3a1ef7ea1db0ab456a6cae0fcebfd4",
+      "offer": {
+        "line": 145.5,
+        "price": -175.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:29Z"
+      },
+      "credits_remaining": "19102"
     },
     {
       "game": "401920919",
       "status": "OFFERED",
-      "credits_remaining": "19221"
+      "event_id": "717ab747558f313b5621f2fadd580fbf",
+      "offer": {
+        "line": 131.5,
+        "price": -180.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:57Z"
+      },
+      "credits_remaining": "19101"
     },
     {
       "game": "401920207",
       "status": "OFFERED",
-      "credits_remaining": "19220"
+      "event_id": "b0157323c5cc7e503cd255198c9f5666",
+      "offer": {
+        "line": 146.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:29Z"
+      },
+      "credits_remaining": "19100"
     },
     {
       "game": "401917957",
       "status": "OFFERED",
-      "credits_remaining": "19219"
+      "event_id": "d2720ee0cce6d627d840924f4792e18c",
+      "offer": {
+        "line": 137.5,
+        "price": -177.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19099"
     },
     {
       "game": "401911954",
       "status": "OFFERED",
-      "credits_remaining": "19218"
+      "event_id": "fc6a93725531dd929e59c83d3fd91aaf",
+      "offer": {
+        "line": 147.5,
+        "price": -148.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19098"
     },
     {
       "game": "401911953",
       "status": "OFFERED",
-      "credits_remaining": "19217"
+      "event_id": "56d0e4ce7716f0a022abdd2de114ede6",
+      "offer": {
+        "line": 172.5,
+        "price": -165.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19097"
     },
     {
       "game": "401902286",
       "status": "OFFERED",
-      "credits_remaining": "19216"
+      "event_id": "843bba4d81e0e19a4a3e56f77f4cf079",
+      "offer": {
+        "line": 159.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:27:22Z"
+      },
+      "credits_remaining": "19096"
     },
     {
       "game": "401920768",
       "status": "OFFERED",
-      "credits_remaining": "19215"
+      "event_id": "327e350c532723b7fde73905e3807d40",
+      "offer": {
+        "line": 143.5,
+        "price": -159.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:48Z"
+      },
+      "credits_remaining": "19095"
     },
     {
       "game": "401920081",
       "status": "OFFERED",
-      "credits_remaining": "19214"
+      "event_id": "19c0e93965b86b10a0ff1256101e74df",
+      "offer": {
+        "line": 126.5,
+        "price": -165.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:15Z"
+      },
+      "credits_remaining": "19094"
     },
     {
       "game": "401918975",
       "status": "OFFERED",
-      "credits_remaining": "19213"
+      "event_id": "c954ad27a8bb429a4ccca0cb7e5b04af",
+      "offer": {
+        "line": 153.5,
+        "price": -148.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:49Z"
+      },
+      "credits_remaining": "19093"
     },
     {
       "game": "401909735",
       "status": "OFFERED",
-      "credits_remaining": "19212"
+      "event_id": "0ecb7494347bfde4a90065aad1b7c62d",
+      "offer": {
+        "line": 138.5,
+        "price": -160.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:27:24Z"
+      },
+      "credits_remaining": "19092"
     },
     {
       "game": "401923320",
       "status": "OFFERED",
-      "credits_remaining": "19211"
+      "event_id": "647016b9bbd87944f4270697055628ba",
+      "offer": {
+        "line": 137.5,
+        "price": -143.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:48Z"
+      },
+      "credits_remaining": "19091"
     },
     {
       "game": "401922237",
       "status": "OFFERED",
-      "credits_remaining": "19210"
+      "event_id": "f62cb71e7b2c61ccd30ce3a28a265a14",
+      "offer": {
+        "line": 162.5,
+        "price": -157.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19090"
     },
     {
       "game": "401920803",
       "status": "OFFERED",
-      "credits_remaining": "19209"
+      "event_id": "e493bd2fcd9ade9667c4fab2780fbfb2",
+      "offer": {
+        "line": 141.5,
+        "price": -146.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:30Z"
+      },
+      "credits_remaining": "19089"
     },
     {
       "game": "401911955",
       "status": "OFFERED",
-      "credits_remaining": "19208"
+      "event_id": "bf6255f199fa120d0a662ec013119b1e",
+      "offer": {
+        "line": 129.5,
+        "price": -165.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:54Z"
+      },
+      "credits_remaining": "19088"
     },
     {
       "game": "401911951",
       "status": "OFFERED",
-      "credits_remaining": "19207"
+      "event_id": "90c1c8519d14cb911ed3817790b1684b",
+      "offer": {
+        "line": 128.5,
+        "price": -141.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:13Z"
+      },
+      "credits_remaining": "19087"
     },
     {
       "game": "401911827",
       "status": "OFFERED",
-      "credits_remaining": "19206"
+      "event_id": "9d259b81f21b4b6bf47fb866131e483c",
+      "offer": {
+        "line": 147.5,
+        "price": -162.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19086"
     },
     {
       "game": "401911826",
       "status": "OFFERED",
-      "credits_remaining": "19205"
+      "event_id": "70160f517b93fd87bf3fc82e881eb4ec",
+      "offer": {
+        "line": 139.5,
+        "price": -155.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19085"
     },
     {
       "game": "401924862",
       "status": "OFFERED",
-      "credits_remaining": "19204"
+      "event_id": "87ee6ca7fc68861d76d95e09816cf884",
+      "offer": {
+        "line": 143.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:27:17Z"
+      },
+      "credits_remaining": "19084"
     },
     {
       "game": "401920883",
       "status": "OFFERED",
-      "credits_remaining": "19203"
+      "event_id": "cb737886d449e1e61012e40c9a7b4511",
+      "offer": {
+        "line": 147.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:32Z"
+      },
+      "credits_remaining": "19083"
     },
     {
       "game": "401925035",
       "status": "OFFERED",
-      "credits_remaining": "19202"
+      "event_id": "f58fe0e155dbbd78df69b0323d8970dd",
+      "offer": {
+        "line": 132.5,
+        "price": -152.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19082"
     },
     {
       "game": "401924958",
       "status": "OFFERED",
-      "credits_remaining": "19201"
+      "event_id": "f5036f719ac92e9ae301c79285b9b91a",
+      "offer": {
+        "line": 146.5,
+        "price": -185.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:33Z"
+      },
+      "credits_remaining": "19081"
     },
     {
       "game": "401920969",
       "status": "OFFERED",
-      "credits_remaining": "19200"
+      "event_id": "079537760353718728d67909c210c80d",
+      "offer": {
+        "line": 140.5,
+        "price": -167.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19080"
     },
     {
       "game": "401920407",
       "status": "OFFERED",
-      "credits_remaining": "19199"
+      "event_id": "71c6207d24a104123d2c2b73b71a60d0",
+      "offer": {
+        "line": 150.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:52Z"
+      },
+      "credits_remaining": "19079"
     },
     {
       "game": "401920353",
       "status": "OFFERED",
-      "credits_remaining": "19198"
+      "event_id": "c8e8d800aea1e775e3869c73cef1bce3",
+      "offer": {
+        "line": 151.5,
+        "price": -152.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19078"
     },
     {
       "game": "401911952",
       "status": "OFFERED",
-      "credits_remaining": "19197"
+      "event_id": "de32a12f841b4933e01f3c28c440934b",
+      "offer": {
+        "line": 133.5,
+        "price": -177.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:17Z"
+      },
+      "credits_remaining": "19077"
     },
     {
       "game": "401921675",
       "status": "OFFERED",
-      "credits_remaining": "19196"
+      "event_id": "0b71f7ec8e8fa620cf7a96de634537c1",
+      "offer": {
+        "line": 146.5,
+        "price": -185.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:35Z"
+      },
+      "credits_remaining": "19076"
     },
     {
       "game": "401924995",
       "status": "OFFERED",
-      "credits_remaining": "19195"
+      "event_id": "4a791e66685a264e4f6d23190858114a",
+      "offer": {
+        "line": 136.5,
+        "price": -143.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19075"
     },
     {
       "game": "401919053",
       "status": "OFFERED",
-      "credits_remaining": "19194"
+      "event_id": "3b1142432221da7674aba333f650d6c2",
+      "offer": {
+        "line": 145.5,
+        "price": -162.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:48Z"
+      },
+      "credits_remaining": "19074"
     },
     {
       "game": "401911829",
       "status": "OFFERED",
-      "credits_remaining": "19193"
+      "event_id": "ccf762b42d80904b6f199b6f003ab18a",
+      "offer": {
+        "line": 152.5,
+        "price": -155.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19073"
     },
     {
       "game": "401925092",
       "status": "OFFERED",
-      "credits_remaining": "19192"
+      "event_id": "89bedd1f0b144ce4a3483724d09104b9",
+      "offer": {
+        "line": 140.5,
+        "price": -157.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:50Z"
+      },
+      "credits_remaining": "19072"
     },
     {
       "game": "401911956",
       "status": "OFFERED",
-      "credits_remaining": "19191"
+      "event_id": "7013b1ffd3679c694c3ac4fbe7645afa",
+      "offer": {
+        "line": 128.5,
+        "price": -162.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19071"
     },
     {
       "game": "401909768",
       "status": "OFFERED",
-      "credits_remaining": "19190"
+      "event_id": "d0b9e15f683536172895c5f7ef61273a",
+      "offer": {
+        "line": 136.5,
+        "price": -160.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:31Z"
+      },
+      "credits_remaining": "19070"
     },
     {
       "game": "401922228",
       "status": "OFFERED",
-      "credits_remaining": "19189"
+      "event_id": "656c4241acef7d2de10232aeda978e1f",
+      "offer": {
+        "line": 163.5,
+        "price": -137.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19069"
     },
     {
       "game": "401920822",
       "status": "OFFERED",
-      "credits_remaining": "19188"
+      "event_id": "02b6bd295e907c8645d51e13afd060b1",
+      "offer": {
+        "line": 139.5,
+        "price": -125.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19068"
     },
     {
       "game": "401911193",
       "status": "OFFERED",
-      "credits_remaining": "19187"
+      "event_id": "ad9e7de64b9213e3108c88985fab0bfa",
+      "offer": {
+        "line": 136.5,
+        "price": -155.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:15Z"
+      },
+      "credits_remaining": "19067"
     },
     {
       "game": "401909747",
       "status": "OFFERED",
-      "credits_remaining": "19186"
+      "event_id": "520b321e0d1f70743a32cf8ea2206714",
+      "offer": {
+        "line": 156.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:52Z"
+      },
+      "credits_remaining": "19066"
     },
     {
       "game": "401920573",
       "status": "OFFERED",
-      "credits_remaining": "19185"
+      "event_id": "606809700711c93d523da429d3d35126",
+      "offer": {
+        "line": 146.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:27:18Z"
+      },
+      "credits_remaining": "19065"
     },
     {
       "game": "401918964",
       "status": "OFFERED",
-      "credits_remaining": "19184"
+      "event_id": "59c91a721ead513c9949ca3a2eacfa7c",
+      "offer": {
+        "line": 141.5,
+        "price": -150.0,
+        "provider": "betmgm",
+        "updated": "2026-12-19T19:27:30Z"
+      },
+      "credits_remaining": "19064"
     },
     {
       "game": "401921761",
       "status": "OFFERED",
-      "credits_remaining": "19183"
+      "event_id": "f2b1785fd856b66d8bff2c9364f218e8",
+      "offer": {
+        "line": 145.5,
+        "price": -175.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19063"
     },
     {
       "game": "401917579",
       "status": "OFFERED",
-      "credits_remaining": "19182"
+      "event_id": "2f07b7208d77f22614baef264f513077",
+      "offer": {
+        "line": 138.5,
+        "price": -162.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:27:14Z"
+      },
+      "credits_remaining": "19062"
     },
     {
       "game": "401920572",
       "status": "OFFERED",
-      "credits_remaining": "19181"
+      "event_id": "e6ed928130252638407b7dde781839b5",
+      "offer": {
+        "line": 145.5,
+        "price": -157.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19061"
     },
     {
       "game": "401917945",
       "status": "OFFERED",
-      "credits_remaining": "19180"
+      "event_id": "9b9141165bbce18afa92e74ec2892f33",
+      "offer": {
+        "line": 148.5,
+        "price": -143.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19060"
     },
     {
       "game": "401917580",
       "status": "OFFERED",
-      "credits_remaining": "19179"
+      "event_id": "a88feb1fb8e4fc39980da10d59015011",
+      "offer": {
+        "line": 147.5,
+        "price": -150.0,
+        "provider": "betrivers",
+        "updated": "2026-12-19T19:26:47Z"
+      },
+      "credits_remaining": "19059"
     },
     {
       "game": "401920466",
       "status": "OFFERED",
-      "credits_remaining": "19178"
+      "event_id": "8d2b8a4f6fafa458986e1322c0e36b36",
+      "offer": {
+        "line": 143.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:56Z"
+      },
+      "credits_remaining": "19058"
     },
     {
       "game": "401925870",
       "status": "OFFERED",
-      "credits_remaining": "19177"
+      "event_id": "39fe4c8836cc7668408387bf7569f3e0",
+      "offer": {
+        "line": 150.5,
+        "price": -170.0,
+        "provider": "bovada",
+        "updated": "2026-12-19T19:26:54Z"
+      },
+      "credits_remaining": "19057"
     },
     {
       "game": "401918081",
       "status": "OFFERED",
-      "credits_remaining": "19176"
+      "event_id": "b942d607b9ca489a11174df88b40d56a",
+      "offer": {
+        "line": 136.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:27:20Z"
+      },
+      "credits_remaining": "19056"
     },
     {
       "game": "401921677",
       "status": "OFFERED",
-      "credits_remaining": "19175"
+      "event_id": "7dc75447d34388632fb0c1557ee919d0",
+      "offer": {
+        "line": 154.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:27:24Z"
+      },
+      "credits_remaining": "19055"
     },
     {
       "game": "401909756",
       "status": "OFFERED",
-      "credits_remaining": "19174"
+      "event_id": "1361e6368dd031f64992a6d73986af66",
+      "offer": {
+        "line": 145.5,
+        "price": -148.0,
+        "provider": "fanduel",
+        "updated": "2026-12-19T19:26:57Z"
+      },
+      "credits_remaining": "19054"
     }
   ]
 }
