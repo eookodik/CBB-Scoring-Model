@@ -1,0 +1,907 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 83,
+    "credits_remaining": "19546",
+    "credits_used": "454",
+    "credits_last": "2",
+    "captured_at": "2026-12-19T16:44:05.624527+00:00"
+  },
+  "matches": [
+    {
+      "game": "401909793",
+      "team_a": "Ohio State Buckeyes",
+      "team_b": "Kansas Jayhawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920571",
+      "team_a": "Georgetown Hoyas",
+      "team_b": "Seton Hall Pirates",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401919741",
+      "team_a": "South Dakota Coyotes",
+      "team_b": "Chicago State Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911268",
+      "team_a": "St. Bonaventure Bonnies",
+      "team_b": "Mercyhurst Lakers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909540",
+      "team_a": "Syracuse Orange",
+      "team_b": "Providence Friars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922516",
+      "team_a": "Indiana State Sycamores",
+      "team_b": "Murray State Racers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921189",
+      "team_a": "Pennsylvania Quakers",
+      "team_b": "Monmouth Hawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920068",
+      "team_a": "Northeastern Huskies",
+      "team_b": "Rhode Island Rams",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401916301",
+      "team_a": "Maryland Terrapins",
+      "team_b": "South Carolina Gamecocks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911825",
+      "team_a": "The Citadel Bulldogs",
+      "team_b": "Tennessee Tech Golden Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911059",
+      "team_a": "Massachusetts Minutemen",
+      "team_b": "Stonehill Skyhawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911058",
+      "team_a": "Miami (OH) RedHawks",
+      "team_b": "Ball State Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918954",
+      "team_a": "Louisville Cardinals",
+      "team_b": "Eastern Michigan Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925861",
+      "team_a": "Temple Owls",
+      "team_b": "Wright State Raiders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925843",
+      "team_a": "Hampton Pirates",
+      "team_b": "Maryland Eastern Shore Hawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922215",
+      "team_a": "Florida Gulf Coast Eagles",
+      "team_b": "Tarleton State Texans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922058",
+      "team_a": "UNC Wilmington Seahawks",
+      "team_b": "Radford Highlanders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921247",
+      "team_a": "Navy Midshipmen",
+      "team_b": "Presbyterian Blue Hose",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920200",
+      "team_a": "Saint Joseph's Hawks",
+      "team_b": "Coppin State Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918999",
+      "team_a": "South Florida Bulls",
+      "team_b": "Kennesaw State Owls",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917973",
+      "team_a": "Stetson Hatters",
+      "team_b": "Abilene Christian Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917909",
+      "team_a": "West Georgia Wolves",
+      "team_b": "West Florida Argonauts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911828",
+      "team_a": "Chattanooga Mocs",
+      "team_b": "Mercer Bears",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911057",
+      "team_a": "Ohio Bobcats",
+      "team_b": "Buffalo Bulls",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911056",
+      "team_a": "Akron Zips",
+      "team_b": "Bowling Green Falcons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401929203",
+      "team_a": "Texas State Bobcats",
+      "team_b": "Texas Southern Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917174",
+      "team_a": "Penn State Nittany Lions",
+      "team_b": "Lafayette Leopards",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401912714",
+      "team_a": "Kentucky Wildcats",
+      "team_b": "North Carolina Tar Heels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922052",
+      "team_a": "Longwood Lancers",
+      "team_b": "Morgan State Bears",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921102",
+      "team_a": "Denver Pioneers",
+      "team_b": "Rice Owls",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921015",
+      "team_a": "Kansas City Roos",
+      "team_b": "Lindenwood Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920919",
+      "team_a": "Northern Illinois Huskies",
+      "team_b": "Eastern Illinois Panthers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920207",
+      "team_a": "Mississippi State Bulldogs",
+      "team_b": "VCU Rams",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917957",
+      "team_a": "Austin Peay Governors",
+      "team_b": "Bellarmine Knights",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911954",
+      "team_a": "Southern Miss Golden Eagles",
+      "team_b": "James Madison Dukes",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911953",
+      "team_a": "Arkansas State Red Wolves",
+      "team_b": "Georgia Southern Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401902286",
+      "team_a": "Georgia Tech Yellow Jackets",
+      "team_b": "Butler Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920768",
+      "team_a": "Tennessee State Tigers",
+      "team_b": "Alabama A&M Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920081",
+      "team_a": "George Mason Patriots",
+      "team_b": "Towson Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918975",
+      "team_a": "UNLV Rebels",
+      "team_b": "SMU Mustangs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909735",
+      "team_a": "Wake Forest Demon Deacons",
+      "team_b": "West Virginia Mountaineers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401923320",
+      "team_a": "Drexel Dragons",
+      "team_b": "UAlbany Great Danes",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922237",
+      "team_a": "North Alabama Lions",
+      "team_b": "Queens University Royals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920803",
+      "team_a": "Auburn Tigers",
+      "team_b": "Wisconsin Badgers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911955",
+      "team_a": "Louisiana Ragin' Cajuns",
+      "team_b": "Marshall Thundering Herd",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911951",
+      "team_a": "Louisiana Tech Bulldogs",
+      "team_b": "App State Mountaineers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911827",
+      "team_a": "Furman Paladins",
+      "team_b": "Western Carolina Catamounts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911826",
+      "team_a": "East Tennessee State Buccaneers",
+      "team_b": "UNC Greensboro Spartans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924862",
+      "team_a": "UCLA Bruins",
+      "team_b": "Quinnipiac Bobcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920883",
+      "team_a": "USC Trojans",
+      "team_b": "Jacksonville Dolphins",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925035",
+      "team_a": "Northwestern State Demons",
+      "team_b": "McNeese Cowboys",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925017",
+      "team_a": "Texas A&M-Corpus Christi Islanders",
+      "team_b": "Lamar Cardinals",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401924958",
+      "team_a": "Houston Christian Huskies",
+      "team_b": "LSU New Orleans Privateers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920969",
+      "team_a": "UNC Asheville Bulldogs",
+      "team_b": "Morehead State Eagles",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920407",
+      "team_a": "UCF Knights",
+      "team_b": "Virginia Tech Hokies",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920353",
+      "team_a": "Fresno State Bulldogs",
+      "team_b": "Sacramento State Hornets",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911952",
+      "team_a": "Troy Trojans",
+      "team_b": "Coastal Carolina Chanticleers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921675",
+      "team_a": "Michigan State Spartans",
+      "team_b": "Gonzaga Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924995",
+      "team_a": "Incarnate Word Cardinals",
+      "team_b": "Nicholls Colonels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920714",
+      "team_a": "Lipscomb Bisons",
+      "team_b": "Southeast Missouri State Redhawks",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401919053",
+      "team_a": "TCU Horned Frogs",
+      "team_b": "Holy Cross Crusaders",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911829",
+      "team_a": "Samford Bulldogs",
+      "team_b": "Wofford Terriers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925092",
+      "team_a": "UT Rio Grande Valley Vaqueros",
+      "team_b": "Stephen F. Austin Lumberjacks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911956",
+      "team_a": "South Alabama Jaguars",
+      "team_b": "Old Dominion Monarchs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909768",
+      "team_a": "Purdue Boilermakers",
+      "team_b": "Colorado Buffaloes",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922228",
+      "team_a": "UT Arlington Mavericks",
+      "team_b": "North Florida Ospreys",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920822",
+      "team_a": "East Texas A&M Lions",
+      "team_b": "SE Louisiana Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911215",
+      "team_a": "George Washington Revolutionaries",
+      "team_b": "San Francisco Dons",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401911193",
+      "team_a": "Liberty Flames",
+      "team_b": "Dayton Flyers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909747",
+      "team_a": "Arizona Wildcats",
+      "team_b": "Arkansas Razorbacks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920573",
+      "team_a": "Marquette Golden Eagles",
+      "team_b": "Xavier Musketeers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918964",
+      "team_a": "Ole Miss Rebels",
+      "team_b": "NC State Wolfpack",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921761",
+      "team_a": "Utah Utes",
+      "team_b": "Sam Houston Bearkats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917579",
+      "team_a": "Seattle U Redhawks",
+      "team_b": "Washington State Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920572",
+      "team_a": "Creighton Bluejays",
+      "team_b": "Villanova Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917945",
+      "team_a": "Oral Roberts Golden Eagles",
+      "team_b": "Central Arkansas Bears",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917580",
+      "team_a": "Portland Pilots",
+      "team_b": "Wyoming Cowboys",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920466",
+      "team_a": "St. John's Red Storm",
+      "team_b": "DePaul Blue Demons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925870",
+      "team_a": "Tulsa Golden Hurricane",
+      "team_b": "Utah State Aggies",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401918081",
+      "team_a": "Cincinnati Bearcats",
+      "team_b": "Clemson Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917581",
+      "team_a": "Loyola Marymount Lions",
+      "team_b": "Cal State Bakersfield Roadrunners",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401921677",
+      "team_a": "San Diego State Aztecs",
+      "team_b": "BYU Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909756",
+      "team_a": "Washington Huskies",
+      "team_b": "Baylor Bears",
+      "status": "MATCHED"
+    }
+  ],
+  "alternates": [
+    {
+      "game": "401909793",
+      "status": "OFFERED",
+      "credits_remaining": "19545"
+    },
+    {
+      "game": "401920571",
+      "status": "OFFERED",
+      "credits_remaining": "19544"
+    },
+    {
+      "game": "401919741",
+      "status": "OFFERED",
+      "credits_remaining": "19543"
+    },
+    {
+      "game": "401911268",
+      "status": "OFFERED",
+      "credits_remaining": "19542"
+    },
+    {
+      "game": "401909540",
+      "status": "OFFERED",
+      "credits_remaining": "19541"
+    },
+    {
+      "game": "401922516",
+      "status": "OFFERED",
+      "credits_remaining": "19540"
+    },
+    {
+      "game": "401921189",
+      "status": "OFFERED",
+      "credits_remaining": "19539"
+    },
+    {
+      "game": "401920068",
+      "status": "OFFERED",
+      "credits_remaining": "19538"
+    },
+    {
+      "game": "401916301",
+      "status": "OFFERED",
+      "credits_remaining": "19537"
+    },
+    {
+      "game": "401911825",
+      "status": "OFFERED",
+      "credits_remaining": "19536"
+    },
+    {
+      "game": "401911059",
+      "status": "OFFERED",
+      "credits_remaining": "19535"
+    },
+    {
+      "game": "401911058",
+      "status": "OFFERED",
+      "credits_remaining": "19534"
+    },
+    {
+      "game": "401918954",
+      "status": "OFFERED",
+      "credits_remaining": "19533"
+    },
+    {
+      "game": "401925861",
+      "status": "OFFERED",
+      "credits_remaining": "19532"
+    },
+    {
+      "game": "401925843",
+      "status": "OFFERED",
+      "credits_remaining": "19531"
+    },
+    {
+      "game": "401922215",
+      "status": "OFFERED",
+      "credits_remaining": "19530"
+    },
+    {
+      "game": "401922058",
+      "status": "OFFERED",
+      "credits_remaining": "19529"
+    },
+    {
+      "game": "401921247",
+      "status": "OFFERED",
+      "credits_remaining": "19528"
+    },
+    {
+      "game": "401920200",
+      "status": "OFFERED",
+      "credits_remaining": "19527"
+    },
+    {
+      "game": "401918999",
+      "status": "OFFERED",
+      "credits_remaining": "19526"
+    },
+    {
+      "game": "401917973",
+      "status": "OFFERED",
+      "credits_remaining": "19525"
+    },
+    {
+      "game": "401917909",
+      "status": "OFFERED",
+      "credits_remaining": "19524"
+    },
+    {
+      "game": "401911828",
+      "status": "OFFERED",
+      "credits_remaining": "19523"
+    },
+    {
+      "game": "401911057",
+      "status": "OFFERED",
+      "credits_remaining": "19522"
+    },
+    {
+      "game": "401911056",
+      "status": "OFFERED",
+      "credits_remaining": "19521"
+    },
+    {
+      "game": "401929203",
+      "status": "OFFERED",
+      "credits_remaining": "19520"
+    },
+    {
+      "game": "401917174",
+      "status": "OFFERED",
+      "credits_remaining": "19519"
+    },
+    {
+      "game": "401912714",
+      "status": "OFFERED",
+      "credits_remaining": "19518"
+    },
+    {
+      "game": "401922052",
+      "status": "OFFERED",
+      "credits_remaining": "19517"
+    },
+    {
+      "game": "401921102",
+      "status": "OFFERED",
+      "credits_remaining": "19516"
+    },
+    {
+      "game": "401921015",
+      "status": "OFFERED",
+      "credits_remaining": "19515"
+    },
+    {
+      "game": "401920919",
+      "status": "OFFERED",
+      "credits_remaining": "19514"
+    },
+    {
+      "game": "401920207",
+      "status": "OFFERED",
+      "credits_remaining": "19513"
+    },
+    {
+      "game": "401917957",
+      "status": "OFFERED",
+      "credits_remaining": "19512"
+    },
+    {
+      "game": "401911954",
+      "status": "OFFERED",
+      "credits_remaining": "19511"
+    },
+    {
+      "game": "401911953",
+      "status": "OFFERED",
+      "credits_remaining": "19510"
+    },
+    {
+      "game": "401902286",
+      "status": "OFFERED",
+      "credits_remaining": "19509"
+    },
+    {
+      "game": "401920768",
+      "status": "OFFERED",
+      "credits_remaining": "19508"
+    },
+    {
+      "game": "401920081",
+      "status": "OFFERED",
+      "credits_remaining": "19507"
+    },
+    {
+      "game": "401918975",
+      "status": "OFFERED",
+      "credits_remaining": "19506"
+    },
+    {
+      "game": "401909735",
+      "status": "OFFERED",
+      "credits_remaining": "19505"
+    },
+    {
+      "game": "401923320",
+      "status": "OFFERED",
+      "credits_remaining": "19504"
+    },
+    {
+      "game": "401922237",
+      "status": "OFFERED",
+      "credits_remaining": "19503"
+    },
+    {
+      "game": "401920803",
+      "status": "OFFERED",
+      "credits_remaining": "19502"
+    },
+    {
+      "game": "401911955",
+      "status": "OFFERED",
+      "credits_remaining": "19501"
+    },
+    {
+      "game": "401911951",
+      "status": "OFFERED",
+      "credits_remaining": "19500"
+    },
+    {
+      "game": "401911827",
+      "status": "OFFERED",
+      "credits_remaining": "19499"
+    },
+    {
+      "game": "401911826",
+      "status": "OFFERED",
+      "credits_remaining": "19498"
+    },
+    {
+      "game": "401924862",
+      "status": "OFFERED",
+      "credits_remaining": "19497"
+    },
+    {
+      "game": "401920883",
+      "status": "OFFERED",
+      "credits_remaining": "19496"
+    },
+    {
+      "game": "401925035",
+      "status": "OFFERED",
+      "credits_remaining": "19495"
+    },
+    {
+      "game": "401924958",
+      "status": "OFFERED",
+      "credits_remaining": "19494"
+    },
+    {
+      "game": "401920969",
+      "status": "OFFERED",
+      "credits_remaining": "19493"
+    },
+    {
+      "game": "401920407",
+      "status": "OFFERED",
+      "credits_remaining": "19492"
+    },
+    {
+      "game": "401920353",
+      "status": "OFFERED",
+      "credits_remaining": "19491"
+    },
+    {
+      "game": "401911952",
+      "status": "OFFERED",
+      "credits_remaining": "19490"
+    },
+    {
+      "game": "401921675",
+      "status": "OFFERED",
+      "credits_remaining": "19489"
+    },
+    {
+      "game": "401924995",
+      "status": "OFFERED",
+      "credits_remaining": "19488"
+    },
+    {
+      "game": "401919053",
+      "status": "OFFERED",
+      "credits_remaining": "19487"
+    },
+    {
+      "game": "401911829",
+      "status": "OFFERED",
+      "credits_remaining": "19486"
+    },
+    {
+      "game": "401925092",
+      "status": "OFFERED",
+      "credits_remaining": "19485"
+    },
+    {
+      "game": "401911956",
+      "status": "OFFERED",
+      "credits_remaining": "19484"
+    },
+    {
+      "game": "401909768",
+      "status": "OFFERED",
+      "credits_remaining": "19483"
+    },
+    {
+      "game": "401922228",
+      "status": "OFFERED",
+      "credits_remaining": "19482"
+    },
+    {
+      "game": "401920822",
+      "status": "OFFERED",
+      "credits_remaining": "19481"
+    },
+    {
+      "game": "401911193",
+      "status": "OFFERED",
+      "credits_remaining": "19480"
+    },
+    {
+      "game": "401909747",
+      "status": "OFFERED",
+      "credits_remaining": "19479"
+    },
+    {
+      "game": "401920573",
+      "status": "OFFERED",
+      "credits_remaining": "19478"
+    },
+    {
+      "game": "401918964",
+      "status": "OFFERED",
+      "credits_remaining": "19477"
+    },
+    {
+      "game": "401921761",
+      "status": "OFFERED",
+      "credits_remaining": "19476"
+    },
+    {
+      "game": "401917579",
+      "status": "OFFERED",
+      "credits_remaining": "19475"
+    },
+    {
+      "game": "401920572",
+      "status": "OFFERED",
+      "credits_remaining": "19474"
+    },
+    {
+      "game": "401917945",
+      "status": "OFFERED",
+      "credits_remaining": "19473"
+    },
+    {
+      "game": "401917580",
+      "status": "OFFERED",
+      "credits_remaining": "19472"
+    },
+    {
+      "game": "401920466",
+      "status": "OFFERED",
+      "credits_remaining": "19471"
+    },
+    {
+      "game": "401925870",
+      "status": "OFFERED",
+      "credits_remaining": "19470"
+    },
+    {
+      "game": "401918081",
+      "status": "OFFERED",
+      "credits_remaining": "19469"
+    },
+    {
+      "game": "401921677",
+      "status": "OFFERED",
+      "credits_remaining": "19468"
+    },
+    {
+      "game": "401909756",
+      "status": "OFFERED",
+      "credits_remaining": "19467"
+    }
+  ]
+}
