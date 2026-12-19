@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-19 — run 50512683822](2026-12-19/50512683822/README.md)
+[2026-12-19 — run 50513611075](2026-12-19/50513611075/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -8,15 +8,17 @@
 
 | Rank | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---|---:|---:|---:|---:|---|---|---:|---|
-| #3 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
+| #2 | 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | 161.5 | 158.5 | 162.40 | 3.90 | yes | bovada | -150 | TOP PRIORITY |
+| #4 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | #1 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
-| #2 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
-| #4 | 7:00 PM | Sam Houston Bearkats @ Utah Utes | 148.5 | 145.5 | 148.59 | 3.09 | yes | betrivers | -175 | STRONG LEAN |
+| #3 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
+| #5 | 7:00 PM | Sam Houston Bearkats @ Utah Utes | 148.5 | 145.5 | 148.59 | 3.09 | yes | betrivers | -175 | STRONG LEAN |
 
 ## 2. TOP PRIORITY and STRONG LEAN
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
+| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | 161.5 | 158.5 | 162.40 | 3.90 | yes | bovada | -150 | TOP PRIORITY |
 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
@@ -25,8 +27,8 @@
 ## Live odds audit
 API status: OK
 - events: 83
-- credits_remaining: 19546
-- credits_used: 454
+- credits_remaining: 19405
+- credits_used: 595
 - credits_last: 2
 - Texas A&M-Corpus Christi Islanders / Lamar Cardinals: UNMATCHED
 - Lipscomb Bisons / Southeast Missouri State Redhawks: UNMATCHED
@@ -40,7 +42,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | Alt Offered | Decision | Reason |
 |---|---|---|---|---|
-| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | yes | LEAN |  |
+| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | yes | STRONG LEAN |  |
 | 12:00 PM | Seton Hall Pirates @ Georgetown Hoyas | yes | LEAN |  |
 | 12:00 PM | Chicago State Cougars @ South Dakota Coyotes | yes | PASS_SLOW_LOW_EFFICIENCY |  |
 | 12:00 PM | Mercyhurst Lakers @ St. Bonaventure Bonnies | yes | PASS_SLOW_LOW_EFFICIENCY |  |
@@ -130,6 +132,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
+| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | 161.5 | 158.5 | 162.40 | 3.90 | yes | bovada | -150 | TOP PRIORITY |
 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
@@ -174,18 +177,17 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 12:00 PM | Providence Friars @ Syracuse Orange | 142.5 | 139.5 | 141.68 | 2.18 | yes | betmgm | -140 | LEAN |
 | 1:00 PM | Rhode Island Rams @ Northeastern Huskies | 148.5 | 145.5 | 147.61 | 2.11 | yes | fanduel | -154 | LEAN |
 | 5:00 PM | Gonzaga Bulldogs @ Michigan State Spartans | 149.5 | 146.5 | 148.66 | 2.16 | yes | fanduel | -160 | LEAN |
+| 7:30 PM | Washington State Cougars @ Seattle U Redhawks | 141.5 | 138.5 | 140.53 | 2.03 | yes | betrivers | -162 | LEAN |
 | 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | 153.5 | 150.5 | 157.80 | 7.30 | yes | fanduel | -158 | LEAN |
 
 ### Parlay #7
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | 160.5 | 157.5 | 162.15 | 4.65 | yes | bovada | -165 | LEAN |
+| 12:00 PM | Providence Friars @ Syracuse Orange | 141.5 | 138.5 | 141.43 | 2.93 | yes | fanduel | -156 | LEAN |
 | 1:00 PM | Monmouth Hawks @ Pennsylvania Quakers | 151.5 | 148.5 | 151.28 | 2.78 | yes | betrivers | -159 | LEAN |
-| 7:30 PM | Washington State Cougars @ Seattle U Redhawks | 141.5 | 138.5 | 140.53 | 2.03 | yes | betrivers | -162 | LEAN |
 | 10:00 PM | BYU Cougars @ San Diego State Aztecs | 157.5 | 154.5 | 158.88 | 4.38 | yes | fanduel | -156 | LEAN |
 
 ### Parlay #8
@@ -199,9 +201,8 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 12:00 PM | Kansas Jayhawks @ Ohio State Buckeyes | 160.5 | 157.5 | 162.15 | 4.65 | yes | bovada | -165 | LEAN |
 | 12:00 PM | Seton Hall Pirates @ Georgetown Hoyas | 143.5 | 140.5 | 145.79 | 5.29 | yes | fanduel | -158 | LEAN |
-| 12:00 PM | Providence Friars @ Syracuse Orange | 142.5 | 139.5 | 141.68 | 2.18 | yes | betmgm | -140 | LEAN |
+| 12:00 PM | Providence Friars @ Syracuse Orange | 141.5 | 138.5 | 141.43 | 2.93 | yes | fanduel | -156 | LEAN |
 | 1:00 PM | Monmouth Hawks @ Pennsylvania Quakers | 151.5 | 148.5 | 151.28 | 2.78 | yes | betrivers | -159 | LEAN |
 | 1:00 PM | Rhode Island Rams @ Northeastern Huskies | 148.5 | 145.5 | 147.61 | 2.11 | yes | fanduel | -154 | LEAN |
 | 2:00 PM | Wright State Raiders @ Temple Owls | 151.5 | 148.5 | 155.72 | 7.22 | yes | betrivers | -155 | LEAN |
