@@ -137,6 +137,7 @@ id,name,conference
 2627,Tarleton State,united-athletic-conference
 277,West Virginia,big-12-conference
 2182,Drexel,coastal-athletic-association
+2247,Georgia State,sun-belt-conference
 2441,New Haven,northeast-conference
 2115,Central Connecticut,northeast-conference
 84,Indiana,big-ten-conference
@@ -170,6 +171,7 @@ id,name,conference
 2572,Southern Miss,sun-belt-conference
 2582,Southern,southwestern-athletic-conference
 315,Niagara,metro-conference
+2623,Missouri State,conference-usa
 2305,Kansas,big-12-conference
 2230,Fordham,atlantic-10-conference
 2393,Middle Tennessee,conference-usa
@@ -182,9 +184,9 @@ id,name,conference
 149,Montana,big-sky-conference
 85,IU Indianapolis,horizon-league
 2724,Wichita State,american-conference
+2031,Little Rock,united-athletic-conference
 309,Louisiana,sun-belt-conference
 2006,Akron,mid-american-conference
-2247,Georgia State,sun-belt-conference
 189,Bowling Green,mid-american-conference
 276,Marshall,sun-belt-conference
 2433,UL Monroe,sun-belt-conference
@@ -222,6 +224,7 @@ id,name,conference
 2643,The Citadel,southern-conference
 2005,Air Force,mountain-west-conference
 23,San José State,mountain-west-conference
+2226,Florida Atlantic,american-conference
 257,Richmond,atlantic-10-conference
 218,Temple,american-conference
 79,Southern Illinois,missouri-valley-conference
@@ -233,7 +236,6 @@ id,name,conference
 2253,Grand Canyon,mountain-west-conference
 2546,Southeast Missouri State,ohio-valley-conference
 172,Cornell,ivy-league
-2226,Florida Atlantic,american-conference
 2612,Saint Peter's,metro-conference
 2066,Binghamton,america-east-conference
 2184,Duquesne,atlantic-10-conference
@@ -328,7 +330,6 @@ id,name,conference
 204,Oregon State,pac-12-conference
 198,Oral Roberts,summit-league
 145,Ole Miss,southeastern-conference
-2623,Missouri State,conference-usa
 2277,Houston Christian,southland-conference
 2655,Tulane,american-conference
 56,Stetson,atlantic-sun-conference
@@ -346,14 +347,13 @@ id,name,conference
 2057,Belmont,missouri-valley-conference
 2815,Lindenwood,ohio-valley-conference
 2674,Valparaiso,missouri-valley-conference
+2352,Loyola Maryland,patriot-league
 2325,La Salle,atlantic-10-conference
 163,Princeton,ivy-league
 2335,Liberty,conference-usa
 2344,Longwood,big-south-conference
 233,South Dakota,summit-league
-2031,Little Rock,united-athletic-conference
 159,Dartmouth,ivy-league
-2352,Loyola Maryland,patriot-league
 164,Rutgers,big-ten-conference
 2514,Quinnipiac,metro-conference
 264,Washington,big-ten-conference

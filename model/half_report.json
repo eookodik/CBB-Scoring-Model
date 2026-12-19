@@ -1,10 +1,10 @@
 {
-  "eligible": 1948,
-  "usable": 1948,
+  "eligible": 1980,
+  "usable": 1980,
   "missing": 0,
-  "overtime_games": 106,
-  "first_half_mae": 8.63365363185048,
-  "fixed_half_mae": 8.679011046774177,
-  "regulation_mae": 14.0133808648836,
-  "final_mae": 14.430219253079242
+  "overtime_games": 110,
+  "first_half_mae": 8.684763481393274,
+  "fixed_half_mae": 8.727298729464826,
+  "regulation_mae": 14.085705459937238,
+  "final_mae": 14.522973243901058
 }
