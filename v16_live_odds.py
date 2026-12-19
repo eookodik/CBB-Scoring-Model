@@ -1,4 +1,4 @@
-import os,json,re,urllib.request,urllib.parse,urllib.error
+import os,json,re,math,urllib.request,urllib.parse,urllib.error
 from datetime import datetime,timezone
 from difflib import SequenceMatcher
 
@@ -28,6 +28,69 @@ def fetch():
             return data,{"status":"OK","events":len(data),"credits_remaining":f.headers.get("x-requests-remaining"),"credits_used":f.headers.get("x-requests-used"),"credits_last":f.headers.get("x-requests-last"),"captured_at":datetime.now(timezone.utc).isoformat()}
     except urllib.error.HTTPError as e:return [],{"status":"HTTP_ERROR","code":e.code}
     except Exception as e:return [],{"status":"FETCH_ERROR","type":type(e).__name__}
+
+def alternate_offer(event, main_total):
+    """Choose an available over within half a point of the requested buy-down."""
+    target=float(main_total)-3
+    books=sorted(event.get("bookmakers",[]),key=lambda book:(book.get("key")!="fanduel",book.get("key","")))
+    for book in books:
+        offers=[]
+        for market in book.get("markets",[]):
+            if market.get("key")!="alternate_totals":continue
+            for outcome in market.get("outcomes",[]):
+                if outcome.get("name")!="Over":continue
+                try:
+                    point=float(outcome["point"]);price=float(outcome["price"])
+                except (KeyError,ValueError,TypeError):
+                    continue
+                if (math.isfinite(point) and math.isfinite(price) and
+                    abs(point-target)<=.5 and (price>=100 or -185<=price<=-100)):
+                    offers.append((abs(point-target),-price,point,price,market.get("last_update")))
+        if offers:
+            _,_,point,price,updated=min(offers)
+            return dict(line=point,price=price,provider=book["key"],updated=updated)
+    return None
+
+def verified_alternate(odds):
+    try:
+        line=float(odds["alternate_line"]);price=float(odds["alternate_price"])
+        main=float(odds["main_total"])
+        return (odds.get("alternate_verified") is True and bool(odds.get("alternate_provider"))
+                and math.isfinite(main) and math.isfinite(line) and math.isfinite(price)
+                and abs(line-(main-3))<=.5 and (price>=100 or -185<=price<=-100))
+    except (KeyError,ValueError,TypeError):
+        return False
+
+def fetch_alternates(matched):
+    """Check each matched event once; failures leave every affected game unverified."""
+    key=os.getenv("ODDS_API_KEY")
+    audit=[]
+    for game,odds in matched.items():
+        odds["alternate_verified"]=False
+        if not key:
+            audit.append(dict(game=game,status="MISSING_SECRET"))
+            continue
+        event_id=odds["event_id"]
+        params=urllib.parse.urlencode(dict(apiKey=key,regions="us",markets="alternate_totals",oddsFormat="american"))
+        url=f"https://api.the-odds-api.com/v4/sports/basketball_ncaab/events/{urllib.parse.quote(str(event_id),safe='')}/odds?{params}"
+        try:
+            with urllib.request.urlopen(url,timeout=40) as response:
+                payload=json.load(response)
+                credits=response.headers.get("x-requests-remaining")
+            if not isinstance(payload,dict) or str(payload.get("id"))!=str(event_id):
+                raise ValueError("event response does not match request")
+            offer=alternate_offer(payload,odds["main_total"])
+            if offer:
+                odds.update(alternate_verified=True,alternate_line=offer["line"],
+                            alternate_price=offer["price"],alternate_provider=offer["provider"],
+                            alternate_updated=offer["updated"])
+            audit.append(dict(game=game,status="OFFERED" if offer else "NO_ALT_LINE",
+                              credits_remaining=credits))
+        except urllib.error.HTTPError as error:
+            audit.append(dict(game=game,status="HTTP_ERROR",code=error.code))
+        except (OSError,ValueError,TypeError,KeyError) as error:
+            audit.append(dict(game=game,status="FETCH_ERROR",type=type(error).__name__))
+    return audit
 def market(event):
     for provider in ("fanduel","draftkings"):
         for book in event.get("bookmakers",[]):

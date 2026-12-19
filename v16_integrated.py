@@ -3,6 +3,7 @@ from v16_calibration import calibrate
 from v16_selection import synthetic_price,select_parlays
 from v16_injuries import injury_flags,adjust_matchup
 from v16_rules import classify,band_rate,eligible
+from v16_live_odds import verified_alternate
 
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
@@ -23,7 +24,8 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     ranks=r.get("offense_ranks",[])
     reason=eligible(offenses,ranks,r["pace"],spread)
     r["guardrails_applied"]=True
-    r["decision"]=reason or "PASS_PENDING_MARKET"
+    r.update(decision="PASS",decision_reason="NO_ALT_LINE",guardrail_reason=reason or "",
+             alternate_verified=False,alt_offered="no")
     if odds is None:return r
     market=float(odds["main_total"])
     if not np.isfinite(raw_total) or raw_total<=0 or not np.isfinite(market) or market<=0:
@@ -35,10 +37,21 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r["model_minus3"]=anchored_total-3
     r["margin_proxy"]=abs(sa-sb)
     cutoff=26.0 if len(ranks)==2 and all(x is not None and np.isfinite(x) and x>0 for x in ranks) and min(ranks)<=25 else 12.0
-    tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff)
+    offered=verified_alternate(odds)
+    actual_line=float(odds["alternate_line"]) if offered else market-3
+    tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff,line=actual_line)
     if reason:tier=reason
+    if not offered:tier="PASS"
     r["spread_cutoff"]=cutoff
-    r.update(decision=tier,side=side,line=line,main_total=market,buydown_total=market-3,spread=spread,market_status="MATCHED",market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),alternate_verified=False)
+    r.update(decision=tier,decision_reason="" if offered else "NO_ALT_LINE",side=side,line=line,
+             main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",
+             market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),
+             alternate_verified=offered,alt_offered="yes" if offered else "no",
+             price=odds.get("alternate_price") if offered else None,
+             alternate_line=actual_line if offered else None,
+             alternate_price=odds.get("alternate_price") if offered else None,
+             alternate_provider=odds.get("alternate_provider") if offered else None,
+             alternate_updated=odds.get("alternate_updated") if offered else None)
     if side is None:return r
     edge=(anchored_total-line) if side=="OVER" else (line-anchored_total)
     history=train[train.side==side] if "side" in train else train.iloc[0:0]
