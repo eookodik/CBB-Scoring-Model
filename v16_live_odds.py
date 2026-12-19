@@ -33,8 +33,7 @@ def alternate_offer(event, main_total):
     """Choose an available over within half a point of the requested buy-down."""
     target=float(main_total)-3
     books=[book for book in (event.get("bookmakers") or [])
-           if isinstance(book,dict) and isinstance(book.get("key"),str) and book["key"]]
-    books.sort(key=lambda book:(book["key"]!="fanduel",book["key"]))
+           if isinstance(book,dict) and book.get("key")=="fanduel"]
     for book in books:
         offers=[]
         for market in (book.get("markets") or []):
@@ -59,7 +58,7 @@ def verified_alternate(odds):
     try:
         line=float(odds["alternate_line"]);price=float(odds["alternate_price"])
         main=float(odds["main_total"])
-        return (odds.get("alternate_verified") is True and bool(odds.get("alternate_provider"))
+        return (odds.get("alternate_verified") is True and odds.get("alternate_provider")=="fanduel"
                 and math.isfinite(main) and math.isfinite(line) and math.isfinite(price)
                 and abs(line-(main-3))<=.5 and (price>=100 or -185<=price<=-100))
     except (KeyError,ValueError,TypeError):

@@ -136,7 +136,11 @@ class MarketAnchorTests(unittest.TestCase):
         self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
                          ("PASS", "NO_ALT_LINE", "no"))
         odds.update(alternate_verified=True, alternate_line=127.5, alternate_price=-185,
-                    alternate_provider="draftkings")
+                    alternate_provider="betrivers")
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
+        self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
+                         ("PASS", "NO_ALT_LINE", "no"))
+        odds["alternate_provider"] = "fanduel"
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
         self.assertEqual((pick["line"], pick["price"], pick["alt_offered"]), (127.5, -185, "yes"))
         self.assertAlmostEqual(pick["edge"], 10)
@@ -147,15 +151,23 @@ class MarketAnchorTests(unittest.TestCase):
         class Response(io.BytesIO):
             headers = {}
 
-        for markets in ([{"key": "alternate_totals", "outcomes": []}], []):
-            with self.subTest(markets=markets):
+        bookmakers = (
+            [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": []}]}],
+            [],
+            [{"key": "betrivers", "markets": [{"key": "alternate_totals",
+                                                "outcomes": [{"name": "Over", "point": 127,
+                                                              "price": -150}]}]}],
+        )
+        for books in bookmakers:
+            with self.subTest(bookmakers=books):
                 matched = {"1": {"event_id": "event1", "main_total": 130, "spread": 1}}
-                payload = {"id": "event1", "bookmakers": [{"key": "fanduel", "markets": markets}]}
+                payload = {"id": "event1", "bookmakers": books}
                 with patch.dict(os.environ, {"ODDS_API_KEY": "test-key"}), \
                      patch("v16_live_odds.urllib.request.urlopen",
                            return_value=Response(json.dumps(payload).encode())):
-                    fetch_alternates(matched)
+                    audit = fetch_alternates(matched)
                 pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, matched["1"])
+                self.assertEqual(audit[0]["status"], "NO_ALT_LINE")
                 self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
                                  ("PASS", "NO_ALT_LINE", "no"))
 
