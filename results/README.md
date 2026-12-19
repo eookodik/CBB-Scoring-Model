@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-19 — run 50531312674](2026-12-19/50531312674/README.md)
+[2026-12-19 — run 50540846570](2026-12-19/50540846570/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -16,9 +16,9 @@
 
 ## Live odds audit
 API status: OK
-- events: 95
-- credits_remaining: 19052
-- credits_used: 948
+- events: 80
+- credits_remaining: 18871
+- credits_used: 1129
 - credits_last: 2
 - Texas A&M-Corpus Christi Islanders / Lamar Cardinals: UNMATCHED
 - Lipscomb Bisons / Southeast Missouri State Redhawks: UNMATCHED
@@ -32,26 +32,6 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | Alt Offered | Decision | Reason |
 |---|---|---|---|---|
-| 3:00 PM | Morgan State Bears @ Longwood Lancers | no | PASS | NO_ALT_LINE |
-| 3:00 PM | Rice Owls @ Denver Pioneers | no | PASS | NO_ALT_LINE |
-| 3:00 PM | Lindenwood Lions @ Kansas City Roos | no | PASS | NO_ALT_LINE |
-| 3:00 PM | Eastern Illinois Panthers @ Northern Illinois Huskies | no | PASS | NO_ALT_LINE |
-| 3:00 PM | VCU Rams @ Mississippi State Bulldogs | yes | PASS |  |
-| 3:00 PM | Bellarmine Knights @ Austin Peay Governors | no | PASS | NO_ALT_LINE |
-| 3:00 PM | James Madison Dukes @ Southern Miss Golden Eagles | no | PASS | NO_ALT_LINE |
-| 3:00 PM | Georgia Southern Eagles @ Arkansas State Red Wolves | no | PASS | NO_ALT_LINE |
-| 3:00 PM | Georgia Tech Yellow Jackets @ Butler Bulldogs | no | PASS | NO_ALT_LINE |
-| 3:30 PM | Alabama A&M Bulldogs @ Tennessee State Tigers | no | PASS | NO_ALT_LINE |
-| 3:30 PM | Towson Tigers @ George Mason Patriots | no | PASS | NO_ALT_LINE |
-| 3:30 PM | SMU Mustangs @ UNLV Rebels | yes | LEAN |  |
-| 3:45 PM | West Virginia Mountaineers @ Wake Forest Demon Deacons | yes | LEAN |  |
-| 4:00 PM | UAlbany Great Danes @ Drexel Dragons | no | PASS | NO_ALT_LINE |
-| 4:00 PM | Queens University Royals @ North Alabama Lions | no | PASS | NO_ALT_LINE |
-| 4:00 PM | Wisconsin Badgers @ Auburn Tigers | yes | PASS |  |
-| 4:00 PM | Marshall Thundering Herd @ Louisiana Ragin' Cajuns | no | PASS | NO_ALT_LINE |
-| 4:00 PM | App State Mountaineers @ Louisiana Tech Bulldogs | no | PASS | NO_ALT_LINE |
-| 4:00 PM | Western Carolina Catamounts @ Furman Paladins | no | PASS | NO_ALT_LINE |
-| 4:00 PM | UNC Greensboro Spartans @ East Tennessee State Buccaneers | no | PASS | NO_ALT_LINE |
 | 4:30 PM | Quinnipiac Bobcats @ UCLA Bruins | yes | PASS_SLOW_LOW_EFFICIENCY |  |
 | 4:30 PM | Jacksonville Dolphins @ USC Trojans | yes | PASS_SPREAD |  |
 | 4:30 PM | McNeese Cowboys @ Northwestern State Demons | no | PASS | NO_ALT_LINE |
@@ -94,16 +74,14 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 3:30 PM | SMU Mustangs @ UNLV Rebels | 156.5 | 153.5 | 159.90 | 6.40 | yes | fanduel | -154 | LEAN |
-| 3:45 PM | West Virginia Mountaineers @ Wake Forest Demon Deacons | 141.5 | 138.5 | 144.55 | 6.05 | yes | fanduel | -158 | LEAN |
-| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 153.5 | 150.5 | 156.27 | 5.77 | yes | fanduel | -156 | LEAN |
+| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 152.5 | 149.5 | 156.02 | 6.52 | yes | fanduel | -152 | LEAN |
+| 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | 158.5 | 155.5 | 163.41 | 7.91 | yes | fanduel | -152 | LEAN |
 | 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | 154.5 | 151.5 | 158.05 | 6.55 | yes | fanduel | -160 | LEAN |
 
 ### Parlay #2
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | 158.5 | 155.5 | 163.41 | 7.91 | yes | fanduel | -152 | LEAN |
 | 10:00 PM | BYU Cougars @ San Diego State Aztecs | 157.5 | 154.5 | 158.88 | 4.38 | yes | fanduel | -156 | LEAN |
 | 10:00 PM | Baylor Bears @ Washington Huskies | 148.5 | 145.5 | 150.33 | 4.83 | yes | fanduel | -148 | LEAN |
 
@@ -111,9 +89,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 3:30 PM | SMU Mustangs @ UNLV Rebels | 156.5 | 153.5 | 159.90 | 6.40 | yes | fanduel | -154 | LEAN |
-| 3:45 PM | West Virginia Mountaineers @ Wake Forest Demon Deacons | 141.5 | 138.5 | 144.55 | 6.05 | yes | fanduel | -158 | LEAN |
-| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 153.5 | 150.5 | 156.27 | 5.77 | yes | fanduel | -156 | LEAN |
+| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 152.5 | 149.5 | 156.02 | 6.52 | yes | fanduel | -152 | LEAN |
 | 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | 158.5 | 155.5 | 163.41 | 7.91 | yes | fanduel | -152 | LEAN |
 | 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | 154.5 | 151.5 | 158.05 | 6.55 | yes | fanduel | -160 | LEAN |
 | 10:00 PM | BYU Cougars @ San Diego State Aztecs | 157.5 | 154.5 | 158.88 | 4.38 | yes | fanduel | -156 | LEAN |
