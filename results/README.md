@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-19 — run 50514334870](2026-12-19/50514334870/README.md)
+[2026-12-19 — run 50515193764](2026-12-19/50515193764/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -10,7 +10,7 @@
 |---|---|---|---:|---:|---:|---:|---|---|---:|---|
 | #3 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | #1 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
-| #2 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
+| #2 | 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -180 | TOP PRIORITY |
 | #4 | 7:00 PM | Sam Houston Bearkats @ Utah Utes | 148.5 | 145.5 | 148.59 | 3.09 | yes | betrivers | -175 | STRONG LEAN |
 
 ## 2. TOP PRIORITY and STRONG LEAN
@@ -19,14 +19,14 @@
 |---|---|---:|---:|---:|---:|---|---|---:|---|
 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
-| 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
+| 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -180 | TOP PRIORITY |
 | 7:00 PM | Sam Houston Bearkats @ Utah Utes | 148.5 | 145.5 | 148.59 | 3.09 | yes | betrivers | -175 | STRONG LEAN |
 
 ## Live odds audit
 API status: OK
 - events: 83
-- credits_remaining: 19324
-- credits_used: 676
+- credits_remaining: 19248
+- credits_used: 752
 - credits_last: 2
 - Texas A&M-Corpus Christi Islanders / Lamar Cardinals: UNMATCHED
 - Lipscomb Bisons / Southeast Missouri State Redhawks: UNMATCHED
@@ -127,7 +127,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 |---|---|---:|---:|---:|---:|---|---|---:|---|
 | 2:00 PM | Buffalo Bulls @ Ohio Bobcats | 153.5 | 150.5 | 154.43 | 3.93 | yes | betrivers | -175 | TOP PRIORITY |
 | 4:00 PM | Western Carolina Catamounts @ Furman Paladins | 150.5 | 147.5 | 151.23 | 3.73 | yes | betrivers | -162 | TOP PRIORITY |
-| 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -157 | TOP PRIORITY |
+| 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | 153.5 | 150.5 | 154.09 | 3.59 | yes | betrivers | -180 | TOP PRIORITY |
 
 ### Parlay #2
 
