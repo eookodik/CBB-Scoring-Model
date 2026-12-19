@@ -113,7 +113,7 @@ def main(engine=None):
     matched,match_audit=match(rows,live)
     alternate_audit=fetch_alternates(matched)
     for entry in alternate_audit:
-        if entry["status"] in {"HTTP_ERROR","FETCH_ERROR","MISSING_SECRET"}:
+        if entry["status"] in {"HTTP_ERROR","FETCH_ERROR","MISSING_SECRET","INVALID_EVENT_ID"}:
             print("WARNING: alternate odds unavailable:",entry)
     for row in rows:
         gid=str(row["game"])

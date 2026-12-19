@@ -46,6 +46,7 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r.update(decision=tier,decision_reason="" if offered else "NO_ALT_LINE",side=side,line=line,
              main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",
              market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),
+             market_event_id=odds.get("event_id"),
              alternate_verified=offered,alt_offered="yes" if offered else "no",
              price=odds.get("alternate_price") if offered else None,
              alternate_line=actual_line if offered else None,
