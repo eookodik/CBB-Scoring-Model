@@ -14,6 +14,11 @@ import production_v16
 from v16_integrated import evaluate, tickets
 
 
+def verified(main, **kwargs):
+    return dict(main_total=main, alternate_verified=True, alternate_line=main-3,
+                alternate_price=-150, alternate_provider="fanduel", **kwargs)
+
+
 class MarketAnchorTests(unittest.TestCase):
     def setUp(self):
         self.row = {
@@ -36,7 +41,7 @@ class MarketAnchorTests(unittest.TestCase):
             [],
             {},
             self.tipoff,
-            {"main_total": 130.0, "spread": 0.0, "provider": "fanduel"},
+            verified(130.0, spread=0.0, provider="fanduel"),
         )
         self.assertAlmostEqual(result["raw_model_total"], 140.0)
         self.assertAlmostEqual(result["total"], 137.5)
@@ -45,12 +50,12 @@ class MarketAnchorTests(unittest.TestCase):
 
     def test_unmatched_game_is_not_market_anchored(self):
         result = evaluate(self.row, self.train, [], [], {}, self.tipoff, None)
-        self.assertEqual(result["decision"], "PASS_PENDING_MARKET")
+        self.assertEqual((result["decision"], result["decision_reason"]), ("PASS", "NO_ALT_LINE"))
         self.assertAlmostEqual(result["raw_model_total"], 140.0)
         self.assertAlmostEqual(result["total"], 140.0)
 
     def test_slow_trap_boundaries_and_missing_ratings_fail_closed(self):
-        odds = {"main_total": 130.0, "spread": 1.0}
+        odds = verified(130.0, spread=1.0)
         self.row.update(adj_offenses=[101.99, 110.0], pace=67.49)
         trapped = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
         self.assertEqual(trapped["decision"], "PASS_SLOW_LOW_EFFICIENCY")
@@ -63,16 +68,17 @@ class MarketAnchorTests(unittest.TestCase):
         self.row["offense_ranks"] = [None, 1]
         self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS_MISSING_RATINGS")
         self.row["adj_offenses"] = [None, 110.0]
-        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, None)["decision"], "PASS_MISSING_RATINGS")
+        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, None)["guardrail_reason"], "PASS_MISSING_RATINGS")
 
     def test_elite_spread_override_and_parlays(self):
         self.row["offense_ranks"] = [25, 100]
-        odds = {"main_total": 130.0, "spread": -25.5}
+        odds = verified(130.0, spread=-25.5)
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
         self.assertEqual((pick["decision"], pick["spread_cutoff"]), ("LEAN", 26.0))
         pick["game"] = "1"
         other = dict(pick, game="2", team_ids=["3", "4"])
         self.assertEqual(len(tickets([pick, other])), 1)
+        self.assertEqual(tickets([pick, dict(other, alternate_verified=False)]), [])
         odds["spread"] = 26.0
         self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS_SPREAD")
         self.row["offense_ranks"] = [26, 100]
@@ -108,19 +114,33 @@ class MarketAnchorTests(unittest.TestCase):
                 return ratings.copy()
 
         with tempfile.TemporaryDirectory() as output:
-            odds = {"test-game": {"main_total": 80.0, "spread": 15.0, "provider": "fanduel"}}
+            odds = {"test-game": verified(80.0, spread=15.0, provider="fanduel")}
             patches = [patch("production_v16.duckdb.connect", return_value=Query()),
                        patch("production_v16.urllib.request.urlopen", return_value=io.BytesIO(json.dumps(event).encode())),
                        patch("production_v16.fetch", return_value=([], {})),
                        patch("production_v16.match", return_value=(odds, [])),
+                       patch("production_v16.fetch_alternates", return_value=[]),
                        patch.dict(os.environ, {"V16_OUTPUT_DIR": output})]
-            with patches[0], patches[1], patches[2], patches[3], patches[4]:
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
                 production_v16.main()
             row = pd.read_csv(Path(output)/"v16_today.csv").iloc[0]
             self.assertEqual(row.model_version, "V16-Torvik")
             self.assertEqual(row.decision, "LEAN")
             self.assertEqual(row.spread_cutoff, 26.0)
             self.assertTrue(row.guardrails_applied)
+
+    def test_unavailable_alt_fails_closed_and_verified_line_changes_edge(self):
+        odds = {"main_total": 130, "spread": 1}
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
+        self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
+                         ("PASS", "NO_ALT_LINE", "no"))
+        odds.update(alternate_verified=True, alternate_line=127.5, alternate_price=-185,
+                    alternate_provider="draftkings")
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
+        self.assertEqual((pick["line"], pick["price"], pick["alt_offered"]), (127.5, -185, "yes"))
+        self.assertAlmostEqual(pick["edge"], 10)
+        odds["alternate_price"] = -186
+        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS")
 
 
 if __name__ == "__main__":

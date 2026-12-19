@@ -5,6 +5,7 @@ from v16_fallback import project_scores
 from v16_rules import band_rate, eligible, offense_ranks
 from v16_injuries import injury_flags, adjust_matchup
 from v16_selection import select_parlays
+from v16_live_odds import verified_alternate
 
 FACTORS = {
     "efg": ("efg_pct", "opp_efg_pct", "efg", "opp_efg"),
@@ -69,12 +70,13 @@ def evaluate(row, train, injuries, minutes, tipoff, odds):
     raw = sa + sb
     r.update(score_a=sa, score_b=sb, total=raw, raw_model_total=raw, model_minus3=raw - 3,
              injury_flags=flags, injury_status="FLAGS_PRESENT" if flags else "NO_CONFIRMED_FLAGS",
-             margin_proxy=abs(sa - sb), decision="PASS_PENDING_MARKET")
+             margin_proxy=abs(sa - sb), decision="PASS", decision_reason="NO_ALT_LINE",
+             alternate_verified=False, alt_offered="no")
     # Check the trap even without odds so it remains visible in the ledger.
     reason = eligible(r["adj_offenses"], r["offense_ranks"], r["pace"],
                       float(odds["spread"]) if odds and odds.get("spread") is not None else None)
+    r["guardrail_reason"] = reason or ""
     if odds is None:
-        r["decision"] = reason or "PASS_PENDING_MARKET"
         return r
     market = float(odds["main_total"])
     spread = float(odds["spread"]) if odds.get("spread") is not None else float("nan")
@@ -82,15 +84,24 @@ def evaluate(row, train, injuries, minutes, tipoff, odds):
         raise ValueError("V17 model and market totals must be finite and positive")
     anchored = .75 * raw + .25 * market
     sa, sb = sa * anchored / raw, sb * anchored / raw
-    line = market - 3
+    offered = verified_alternate(odds)
+    line = float(odds["alternate_line"]) if offered else market - 3
     edge = anchored - line
     decision = reason or ("PASS" if edge < 2 else "STRONG LEAN" if 3 <= edge <= 4 else "LEAN")
+    if not offered:
+        decision = "PASS"
     r.update(score_a=sa, score_b=sb, total=anchored, model_minus3=anchored-3,
              margin_proxy=abs(sa-sb), decision=decision, side="OVER", line=line,
              main_total=market, buydown_total=line, spread=spread, edge=edge,
              spread_cutoff=26.0 if min(r["offense_ranks"]) <= 25 else 12.0,
              market_status="MATCHED", market_provider=odds.get("provider", "unknown"),
-             market_updated=odds.get("market_updated"), alternate_verified=False)
+             market_updated=odds.get("market_updated"), alternate_verified=offered,
+             alt_offered="yes" if offered else "no", decision_reason="" if offered else "NO_ALT_LINE",
+             price=odds.get("alternate_price") if offered else None,
+             alternate_line=line if offered else None,
+             alternate_price=odds.get("alternate_price") if offered else None,
+             alternate_provider=odds.get("alternate_provider") if offered else None,
+             alternate_updated=odds.get("alternate_updated") if offered else None)
     # V16's empirical edge bands remain a ranking heuristic, not V17 calibration.
     r.update(prob=None, historical_band_rate=band_rate(edge))
     return r

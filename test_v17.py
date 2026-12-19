@@ -94,7 +94,9 @@ class V17Tests(unittest.TestCase):
 
     def test_market_and_parlays_respect_override(self):
         train = pd.DataFrame(columns=["side", "edge", "win"])
-        odds = {"main_total": 130, "spread": 15, "provider": "fanduel"}
+        odds = {"main_total": 130, "spread": 15, "provider": "fanduel",
+                "alternate_verified": True, "alternate_line": 127,
+                "alternate_price": -150, "alternate_provider": "fanduel"}
         base = dict(team_ids=["1", "2"], score_a=70., score_b=70., pace=70.,
                     adj_offenses=[120., 110.], offense_ranks=[1, 150], weak_pair=False)
         result = evaluate(base, train, [], {}, datetime(2026, 12, 17), odds)
@@ -147,7 +149,7 @@ class V17Tests(unittest.TestCase):
                 production_v16.main(engine=v17_model)
             rows = pd.read_csv(Path(output)/"v17_today.csv")
             self.assertEqual(rows.iloc[0].model_version, "V17-Torvik")
-            self.assertEqual(rows.iloc[0].decision, "PASS_PENDING_MARKET")
+            self.assertEqual((rows.iloc[0].decision, rows.iloc[0].decision_reason), ("PASS", "NO_ALT_LINE"))
             self.assertTrue((Path(output)/"v17_parlays.json").exists())
 
 

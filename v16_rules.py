@@ -28,9 +28,9 @@ def eligible(adj_offenses,ranks,tempo,spread):
     cutoff=26.0 if min(ranks)<=25 else 12.0
     return "PASS_SPREAD" if abs(spread)>=cutoff else None
 
-def classify(total,market,spread,spread_cutoff=12):
+def classify(total,market,spread,spread_cutoff=12,line=None):
     if not all(np.isfinite(v) for v in (total,market,spread)):return "PASS",None,None
-    line=market-3
+    line=market-3 if line is None else line
     edge=total-line
     tier="PASS" if abs(spread)>=spread_cutoff or edge<2 else "STRONG LEAN" if 3<=edge<=4 else "LEAN"
     return tier,"OVER",line
