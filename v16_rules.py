@@ -3,6 +3,17 @@ import pandas as pd
 import json
 from pathlib import Path
 
+MAJOR_CONFERENCES={"ACC","B10","B12","SEC","BE","MWC","A10","WCC","AMER"}
+
+def conference_status(conferences):
+    """Require a known major conference to permit real-money selections."""
+    values=[v.strip().upper() if isinstance(v,str) else "" for v in conferences]
+    if any(v in MAJOR_CONFERENCES for v in values):
+        return "MAJOR"
+    if len(values)==2 and all(values):
+        return "MID_MAJOR"
+    return "UNKNOWN"
+
 def drag(total,weak_pair):
     return total-3.0 if weak_pair else total
 

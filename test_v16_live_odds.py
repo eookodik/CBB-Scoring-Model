@@ -101,12 +101,14 @@ class AlternateOddsTests(unittest.TestCase):
                         team_ids="['1', '2']", main_total="140", buydown_total="137", line="137",
                         edge="3.5", spread="4", historical_band_rate=".6", spread_cutoff="12",
                         decision=decision, guardrails_applied="True", alt_offered=alt,
+                        paper_track_only="False",
                         alternate_verified=verified, alternate_provider="fanduel", price="-150",
                         alternate_line="137", alternate_price="-150",
                         decision_reason="NO_ALT_LINE" if alt=="no" else "")
         rows = [row("yes", "STRONG LEAN", "yes", "True"),
                 row("no", "PASS", "no", "False"),
                 row("old", "LEAN", "", ""),
+                dict(row("paper", "LEAN", "yes", "True"), paper_track_only="True"),
                 dict(row("bad", "STRONG LEAN", "yes", "True"), alternate_price="-200")]
         stale = row("stale", "STRONG LEAN", "yes", "True")
         cwd = os.getcwd()
@@ -144,6 +146,8 @@ class AlternateOddsTests(unittest.TestCase):
         self.assertNotIn("Awayold @ Homeold", active)
         self.assertNotIn("Awaybad @ Homebad", active)
         self.assertNotIn("Awaystale @ Homestale", active)
+        self.assertNotIn("Awaypaper @ Homepaper", active)
+        self.assertIn("Awaypaper @ Homepaper", text.split("## Paper-track only", 1)[1])
         self.assertIn("| Awayno @ Homeno | no | PASS | NO_ALT_LINE |", text)
         self.assertIn("| Awayold @ Homeold | no | PASS | NO_ALT_LINE |", text)
         self.assertIn("| Awaystale @ Homestale | no | PASS | NO_ALT_LINE |", text)

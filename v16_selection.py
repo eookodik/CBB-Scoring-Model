@@ -10,7 +10,7 @@ def synthetic_price(line,market_residuals,hold_factor=1.047619):
     return 1/min(.99,win*hold_factor)
 
 def select_parlays(rows,max_legs=4,min_legs=2):
-    eligible=[r for r in rows if r.get("decision") in ("STRONG LEAN","LEAN") and verified_alternate(r) and r.get("edge",-1)>=2 and r.get("side")=="OVER" and np.isfinite(r.get("spread",float("nan"))) and abs(r["spread"])<r.get("spread_cutoff",12)]
+    eligible=[r for r in rows if str(r.get("paper_track_only",False)).lower()!="true" and r.get("decision") in ("STRONG LEAN","LEAN") and verified_alternate(r) and r.get("edge",-1)>=2 and r.get("side")=="OVER" and np.isfinite(r.get("spread",float("nan"))) and abs(r["spread"])<r.get("spread_cutoff",12)]
     def tier(r):
         return 2 if r["decision"]=="STRONG LEAN" and 3.5<=r["edge"]<=4 else 1 if r["decision"]=="STRONG LEAN" else 0
     eligible.sort(key=lambda r:(tier(r),r.get("historical_band_rate") or 0),reverse=True)

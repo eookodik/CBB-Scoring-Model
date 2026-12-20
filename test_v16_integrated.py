@@ -13,6 +13,7 @@ import pandas as pd
 import production_v16
 from v16_integrated import evaluate, tickets
 from v16_live_odds import fetch_alternates
+from v16_rules import conference_status
 
 
 def verified(main, **kwargs):
@@ -30,6 +31,7 @@ class MarketAnchorTests(unittest.TestCase):
             "weak_pair": False,
             "adj_offenses": [110.0, 110.0],
             "offense_ranks": [80, 90],
+            "conferences": ["ACC", "MAC"],
         }
         self.train = pd.DataFrame(columns=["edge", "win", "side"])
         self.tipoff = datetime(2026, 12, 12)
@@ -54,6 +56,29 @@ class MarketAnchorTests(unittest.TestCase):
         self.assertEqual((result["decision"], result["decision_reason"]), ("PASS", "NO_ALT_LINE"))
         self.assertAlmostEqual(result["raw_model_total"], 140.0)
         self.assertAlmostEqual(result["total"], 140.0)
+
+    def test_conference_filter_and_paper_tracking(self):
+        for conf in ("ACC", "B10", "B12", "SEC", "BE", "MWC", "A10", "WCC", "Amer"):
+            with self.subTest(conf=conf):
+                self.assertEqual(conference_status(["MAC", conf]), "MAJOR")
+        for conferences, status in ((["MAC", "BSky"], "MID_MAJOR"),
+                                    (["MAC", None], "UNKNOWN"),
+                                    ([None, "BE"], "MAJOR")):
+            with self.subTest(conferences=conferences):
+                self.row["conferences"] = conferences
+                pick = evaluate(self.row, self.train, [], [], {}, self.tipoff,
+                                verified(140.0, spread=1.0))
+                self.assertEqual(pick["conference_status"], status)
+                self.assertEqual(pick["decision"], "STRONG LEAN" if status == "MAJOR" else "LEAN")
+                self.assertEqual(pick["paper_track_only"], status != "MAJOR")
+                self.assertAlmostEqual(pick["edge"], 3.0)
+                pick["game"] = "1"
+                other = dict(pick, game="2", team_ids=["3", "4"])
+                self.assertEqual(bool(tickets([pick, other])), status == "MAJOR")
+        self.row["conferences"] = ["MAC", "BSky"]
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff,
+                        verified(144.0, spread=1.0))
+        self.assertEqual(pick["decision"], "PASS")
 
     def test_slow_trap_boundaries_and_missing_ratings_fail_closed(self):
         odds = verified(130.0, spread=1.0)
@@ -98,7 +123,8 @@ class MarketAnchorTests(unittest.TestCase):
         ratings = pd.DataFrame([
             dict(team_id=team, date=str(today-timedelta(days=1)),
                  adj_oe=140.0 if team == ids[0] else 110.0, adj_de=105.0,
-                 adj_tempo=70.0, sos=1.0, wins=8, losses=2, team=f"team-{team}")
+                 adj_tempo=70.0, sos=1.0, wins=8, losses=2, team=f"team-{team}",
+                 conf="ACC" if team == ids[0] else "MAC")
             for team in population
         ])
         event = {"events": [{"id": "test-game",
@@ -129,6 +155,9 @@ class MarketAnchorTests(unittest.TestCase):
             self.assertEqual(row.decision, "LEAN")
             self.assertEqual(row.spread_cutoff, 26.0)
             self.assertTrue(row.guardrails_applied)
+            self.assertEqual(row.conference_status, "MAJOR")
+            self.assertEqual(row.form_source, "ESPN_BOX_SCORE")
+            self.assertAlmostEqual(row.baseline_model_total + row.form_adjustment, row.raw_model_total)
 
     def test_unavailable_alt_fails_closed_and_verified_line_changes_edge(self):
         odds = {"main_total": 130, "spread": 1}

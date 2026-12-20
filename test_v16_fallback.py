@@ -1,7 +1,7 @@
 import unittest
 import pandas as pd
 import numpy as np
-from v16_fallback import SOS,project_scores,select_scores
+from v16_fallback import SOS,project_scores,select_scores,blend_recent_form
 
 class FallbackTests(unittest.TestCase):
     @classmethod
@@ -69,5 +69,39 @@ class FallbackTests(unittest.TestCase):
         other=SOS(prior,self.day)
         ids=self.slate.team.unique()[:2].tolist()
         self.assertEqual(other.predict(*ids),self.sos.predict(*ids))
+
+    def test_additive_recent_form_and_caps(self):
+        sos=SOS(self.box.iloc[0:0],self.day)
+        sos.hist["a"]=[{"off":100.0,"pace":70.0} for _ in range(10)]+[
+            {"off":110.0,"pace":70.0} for _ in range(10)]
+        sos.hist["b"]=[{"off":100.0,"pace":70.0} for _ in range(20)]
+        a,b,delta,status=blend_recent_form(["a","b"],(70.0,70.0),sos)
+        self.assertAlmostEqual(delta,.25*70*(110/105-1))
+        self.assertAlmostEqual(a+b,140+delta)
+        self.assertAlmostEqual(a,b)
+        self.assertEqual(status,"APPLIED")
+        for value, expected in ((300.0,3.0),(1.0,-3.0)):
+            for game in sos.hist["a"][-10:]:
+                game["off"]=value
+                game["pace"]=100.0 if value>100 else 40.0
+            a,b,delta,status=blend_recent_form(["a","b"],(70.0,70.0),sos)
+            self.assertEqual(delta,expected)
+            self.assertAlmostEqual(a+b,140+expected)
+            self.assertEqual(status,"APPLIED")
+        self.assertEqual(blend_recent_form(["a","b"],(70.0,70.0),sos),
+                         blend_recent_form(["b","a"],(70.0,70.0),sos))
+
+    def test_recent_form_missing_invalid_and_neutral(self):
+        sos=SOS(self.box.iloc[0:0],self.day)
+        sos.hist["a"]=[{"off":100.0,"pace":70.0} for _ in range(10)]
+        sos.hist["b"]=[{"off":100.0,"pace":70.0} for _ in range(10)]
+        self.assertEqual(blend_recent_form(["a","b"],(80.0,70.0),sos),
+                         (80.0,70.0,0.0,"APPLIED"))
+        sos.hist["b"].pop()
+        self.assertEqual(blend_recent_form(["a","b"],(80.0,70.0),sos),
+                         (80.0,70.0,0.0,"INSUFFICIENT_HISTORY"))
+        sos.hist["b"].append({"off":np.nan,"pace":70.0})
+        self.assertEqual(blend_recent_form(["a","b"],(80.0,70.0),sos),
+                         (80.0,70.0,0.0,"INVALID_HISTORY"))
 
 if __name__=="__main__":unittest.main(verbosity=2)

@@ -90,3 +90,28 @@ def project_scores(ids,teams,league,sos):
 def select_scores(ids,teams,league,sos):
     a,b,_,version=project_scores(ids,teams,league,sos)
     return a,b,version
+
+def blend_recent_form(ids, scores, sos):
+    """Add 25% of the last-ten versus season box-score form, capped at three points."""
+    ratios=[]
+    for tid in ids:
+        history=sos.hist.get(tid,[])
+        if len(history)<10:
+            return *scores,0.0,"INSUFFICIENT_HISTORY"
+        team_ratios=[]
+        for key in ("off","pace"):
+            season=[r.get(key) for r in history]
+            recent=season[-10:]
+            if (not all(isinstance(v,(int,float,np.number)) and np.isfinite(v) and v>0 for v in recent)
+                    or not all(isinstance(v,(int,float,np.number)) and np.isfinite(v) and v>0 for v in season)):
+                return *scores,0.0,"INVALID_HISTORY"
+            team_ratios.append(float(np.mean(recent)/np.mean(season)))
+        ratios.append(team_ratios)
+    total=sum(scores)
+    if not np.isfinite(total) or total<=0 or not all(np.isfinite(s) and s>0 for s in scores):
+        raise ValueError("V16 baseline scores must be finite and positive for recent-form blending")
+    pace_ratio=ratios[0][1]*ratios[1][1]
+    form_total=pace_ratio*sum(score*ratios[i][0] for i,score in enumerate(scores))
+    adjustment=float(np.clip(.25*(form_total-total),-3.0,3.0))
+    scale=(total+adjustment)/total
+    return scores[0]*scale,scores[1]*scale,adjustment,"APPLIED"

@@ -221,6 +221,7 @@ def make_picks(latest, events):
         picks.append(dict(date=day, game_id=game, matchup=matchup(row), tier=decision,
                           edge=row["edge"], buydown_total=row["buydown_total"], issued=issued.isoformat(),
                           start=row["start"], era=era(issued), source=path,
+                          paper_track_only=str(row.get("paper_track_only", "")).lower()=="true",
                           final_total="" if total is None else str(total),
                           result=result(total, Decimal(row["buydown_total"]))))
     return picks
@@ -303,9 +304,11 @@ def metrics(results):
 def render_section(title, picks, tickets, events):
     out = [f"### {title}", "", "| Selection | W-L-P | Win / hit rate | Pending |",
            "|---|---:|---:|---:|"]
-    groups = [("All picks", picks)]
-    groups += [(t, [p for p in picks if p["tier"] == t]) for t in TIERS]
-    groups += [("4.01–5.00 Watchlist*", [p for p in picks if Decimal("4.01") <= Decimal(p["edge"]) <= Decimal("5")])]
+    actionable = [p for p in picks if not p.get("paper_track_only", False)]
+    groups = [("All picks", actionable)]
+    groups += [(t, [p for p in actionable if p["tier"] == t]) for t in TIERS]
+    groups += [("4.01–5.00 Watchlist*", [p for p in actionable if Decimal("4.01") <= Decimal(p["edge"]) <= Decimal("5")])]
+    groups += [("Paper-track only", [p for p in picks if p.get("paper_track_only", False)])]
     for name, group in groups:
         record, rate, pending = metrics(p["result"] for p in group)
         out.append(f"| {name} | {record} | {rate} | {pending} |")
@@ -348,7 +351,7 @@ def report(picks, tickets, events, today, offline):
               "",
               "Win rate excludes pushes and pending games. Parlays are unique published tickets (same date, legs and buy-down lines deduplicated across refreshes); different ticket combinations remain separate. A losing leg loses the ticket, pushes reduce it, and all-push tickets are void. Unresolved tickets without a loss are pending.",
               "",
-              "Straight picks use the latest model issue published before tip per date and matchup, including later PASS decisions; only final actionable Overs are graded. Markdown-only runs use publication time and displayed edges, and cannot reveal omitted PASS decisions. Published tickets retain their own lines and publication-time era, not the final straight-pick lines.",
+              "Straight picks use the latest model issue published before tip per date and matchup, including later PASS decisions. Paper-track Overs are graded separately from actionable picks. Markdown-only runs use publication time and displayed edges, and cannot reveal omitted PASS decisions. Published tickets retain their own lines and publication-time era, not the final straight-pick lines.",
               "",
               "V16 Live Era begins with the SOS/recent-form and market-anchored deployment at 2026-12-12 20:45:46 UTC (commit `1407b39`); earlier archived runs remain in All-Time. Results are model recommendations, not verified wagers; alternate lines were not verified.",
               ""]
@@ -373,7 +376,7 @@ def main():
     tickets = parse_tickets(readmes, latest)
     summary = report(picks, tickets, events, today, args.offline)
     fields = ["date", "game_id", "matchup", "tier", "edge", "buydown_total", "issued", "start",
-              "era", "source", "final_total", "result"]
+              "era", "source", "paper_track_only", "final_total", "result"]
     with (ROOT / "data/cbb_settled_log.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n")
         writer.writeheader()

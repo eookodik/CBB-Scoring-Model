@@ -2,11 +2,13 @@ import numpy as np
 from v16_calibration import calibrate
 from v16_selection import synthetic_price,select_parlays
 from v16_injuries import injury_flags,adjust_matchup
-from v16_rules import classify,band_rate,eligible
+from v16_rules import classify,band_rate,eligible,conference_status
 from v16_live_odds import verified_alternate
 
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
+    conf_status=conference_status(r.get("conferences",[]))
+    r.update(conference_status=conf_status,paper_track_only=conf_status!="MAJOR")
     a,b=r["team_ids"]
     flags=injury_flags(injuries,tipoff,minutes)
     flags=[f for f in flags if f["team_id"] in (str(a),str(b))]
@@ -42,8 +44,11 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff,line=actual_line)
     if reason:tier=reason
     if not offered:tier="PASS"
+    if r["paper_track_only"] and tier=="STRONG LEAN":tier="LEAN"
     r["spread_cutoff"]=cutoff
-    r.update(decision=tier,decision_reason="" if offered else "NO_ALT_LINE",side=side,line=line,
+    decision_reason=("NO_ALT_LINE" if not offered else
+                     "PAPER_ONLY_"+conf_status if r["paper_track_only"] and tier=="LEAN" else "")
+    r.update(decision=tier,decision_reason=decision_reason,side=side,line=line,
              main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",
              market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),
              market_event_id=odds.get("event_id"),

@@ -107,6 +107,17 @@ class GraderTests(unittest.TestCase):
         summary = grade.report([], [], {}, date(2026, 12, 17), True)
         self.assertIn("Last 7 Days — 2026-12-10 through 2026-12-16", summary)
 
+    def test_paper_picks_are_graded_separately(self):
+        paper = dict(row("2026-12-16T15:00:00Z"), paper_track_only="True")
+        versions = [("results/2026-12-16/1/v16_today.csv",
+                     grade.timestamp("2026-12-16T16:00:00Z"), csv_text([paper]))]
+        latest, _, _ = grade.read_archives(versions)
+        picks = grade.make_picks(latest, {"1": event("1")})
+        self.assertTrue(picks[0]["paper_track_only"])
+        summary = "\n".join(grade.render_section("test", picks, [], {}))
+        self.assertIn("| All picks | 0-0-0 | N/A | 0 |", summary)
+        self.assertIn("| Paper-track only | 1-0-0 | 100.0% | 0 |", summary)
+
     def test_api_scores_and_network_errors(self):
         response = json.dumps({"events": [event("1")]}).encode()
         with patch("grade_cbb.urllib.request.urlopen", return_value=io.BytesIO(response)) as fetch:
