@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-19 — run 50540846570](2026-12-19/50540846570/README.md)
+[2026-12-20 — run 50634865240](2026-12-20/50634865240/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -8,22 +8,23 @@
 
 | Rank | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---|---:|---:|---:|---:|---|---|---:|---|
+| #1 | 3:00 PM | UConn Huskies @ Virginia Cavaliers | 143.5 | 140.5 | 144.10 | 3.60 | yes | fanduel | -156 | TOP PRIORITY |
 
 ## 2. TOP PRIORITY and STRONG LEAN
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
+| 3:00 PM | UConn Huskies @ Virginia Cavaliers | 143.5 | 140.5 | 144.10 | 3.60 | yes | fanduel | -156 | TOP PRIORITY |
 
 ## Live odds audit
 API status: OK
-- events: 80
-- credits_remaining: 18871
-- credits_used: 1129
+- events: 33
+- credits_remaining: 18614
+- credits_used: 1386
 - credits_last: 2
-- Texas A&M-Corpus Christi Islanders / Lamar Cardinals: UNMATCHED
-- Lipscomb Bisons / Southeast Missouri State Redhawks: UNMATCHED
-- George Washington Revolutionaries / San Francisco Dons: UNMATCHED
-- Loyola Marymount Lions / Cal State Bakersfield Roadrunners: UNMATCHED
+- UMass Lowell River Hawks / Boston University Terriers: UNMATCHED
+- Florida International Panthers / Lehigh Mountain Hawks: UNMATCHED
+- Cal State Fullerton Titans / Utah Tech Trailblazers: UNMATCHED
 
 Started games retained in the dated daily ledger, not actionable tables.
 Alternate lines are verified snapshots from US sportsbooks; availability and prices can change.
@@ -32,41 +33,39 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | Alt Offered | Decision | Reason |
 |---|---|---|---|---|
-| 4:30 PM | Quinnipiac Bobcats @ UCLA Bruins | yes | PASS_SLOW_LOW_EFFICIENCY |  |
-| 4:30 PM | Jacksonville Dolphins @ USC Trojans | yes | PASS_SPREAD |  |
-| 4:30 PM | McNeese Cowboys @ Northwestern State Demons | no | PASS | NO_ALT_LINE |
-| 4:30 PM | Lamar Cardinals @ Texas A&M-Corpus Christi Islanders | no | PASS | NO_ALT_LINE |
-| 4:30 PM | LSU New Orleans Privateers @ Houston Christian Huskies | no | PASS | NO_ALT_LINE |
-| 4:30 PM | Morehead State Eagles @ UNC Asheville Bulldogs | no | PASS | NO_ALT_LINE |
-| 4:30 PM | Virginia Tech Hokies @ UCF Knights | yes | LEAN |  |
-| 4:30 PM | Sacramento State Hornets @ Fresno State Bulldogs | no | PASS | NO_ALT_LINE |
-| 4:30 PM | Coastal Carolina Chanticleers @ Troy Trojans | no | PASS | NO_ALT_LINE |
-| 5:00 PM | Gonzaga Bulldogs @ Michigan State Spartans | no | PASS | NO_ALT_LINE |
-| 5:00 PM | Nicholls Colonels @ Incarnate Word Cardinals | no | PASS | NO_ALT_LINE |
-| 5:00 PM | Southeast Missouri State Redhawks @ Lipscomb Bisons | no | PASS | NO_ALT_LINE |
-| 5:00 PM | Holy Cross Crusaders @ TCU Horned Frogs | no | PASS | NO_ALT_LINE |
-| 5:00 PM | Wofford Terriers @ Samford Bulldogs | no | PASS | NO_ALT_LINE |
-| 5:30 PM | Stephen F. Austin Lumberjacks @ UT Rio Grande Valley Vaqueros | no | PASS | NO_ALT_LINE |
-| 5:30 PM | Old Dominion Monarchs @ South Alabama Jaguars | no | PASS | NO_ALT_LINE |
-| 5:30 PM | Colorado Buffaloes @ Purdue Boilermakers | yes | PASS |  |
-| 6:00 PM | North Florida Ospreys @ UT Arlington Mavericks | no | PASS | NO_ALT_LINE |
-| 6:00 PM | SE Louisiana Lions @ East Texas A&M Lions | no | PASS | NO_ALT_LINE |
-| 6:00 PM | San Francisco Dons @ George Washington Revolutionaries | no | PASS | NO_ALT_LINE |
-| 6:00 PM | Dayton Flyers @ Liberty Flames | no | PASS | NO_ALT_LINE |
-| 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | yes | LEAN |  |
-| 6:30 PM | Xavier Musketeers @ Marquette Golden Eagles | yes | PASS |  |
-| 7:00 PM | NC State Wolfpack @ Ole Miss Rebels | no | PASS | NO_ALT_LINE |
-| 7:00 PM | Sam Houston Bearkats @ Utah Utes | no | PASS | NO_ALT_LINE |
-| 7:30 PM | Washington State Cougars @ Seattle U Redhawks | no | PASS | NO_ALT_LINE |
-| 8:00 PM | Villanova Wildcats @ Creighton Bluejays | no | PASS | NO_ALT_LINE |
-| 8:00 PM | Central Arkansas Bears @ Oral Roberts Golden Eagles | no | PASS | NO_ALT_LINE |
-| 8:00 PM | Wyoming Cowboys @ Portland Pilots | no | PASS | NO_ALT_LINE |
-| 8:30 PM | DePaul Blue Demons @ St. John's Red Storm | yes | PASS |  |
-| 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | yes | LEAN |  |
-| 9:00 PM | Clemson Tigers @ Cincinnati Bearcats | yes | PASS |  |
-| 9:00 PM | Cal State Bakersfield Roadrunners @ Loyola Marymount Lions | no | PASS | NO_ALT_LINE |
-| 10:00 PM | BYU Cougars @ San Diego State Aztecs | yes | LEAN |  |
-| 10:00 PM | Baylor Bears @ Washington Huskies | yes | LEAN |  |
+| 12:00 PM | Siena Saints @ Colgate Raiders | no | PASS | NO_ALT_LINE |
+| 12:00 PM | Army Black Knights @ Rutgers Scarlet Knights | yes | PASS_SLOW_LOW_EFFICIENCY |  |
+| 12:00 PM | New Haven Chargers @ Boston College Eagles | no | PASS | NO_ALT_LINE |
+| 1:00 PM | Houston Cougars @ Florida State Seminoles | yes | LEAN |  |
+| 1:00 PM | Boston University Terriers @ UMass Lowell River Hawks | no | PASS | NO_ALT_LINE |
+| 1:00 PM | Manhattan Jaspers @ New Hampshire Wildcats | no | PASS | NO_ALT_LINE |
+| 1:00 PM | Delaware Blue Hens @ Bryant Bulldogs | no | PASS | NO_ALT_LINE |
+| 1:00 PM | Northwestern Wildcats @ Oklahoma State Cowboys | yes | PASS |  |
+| 2:00 PM | Lehigh Mountain Hawks @ Florida International Panthers | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Niagara Purple Eagles @ Duquesne Dukes | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Idaho State Bengals @ North Dakota State Bison | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Vermont Catamounts @ Robert Morris Colonials | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Sacred Heart Pioneers @ Dartmouth Big Green | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Alcorn State Braves @ Minnesota Golden Gophers | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Central Connecticut Blue Devils @ Fordham Rams | no | PASS | NO_ALT_LINE |
+| 2:00 PM | Gardner-Webb Runnin' Bulldogs @ Georgia Bulldogs | yes | PASS_SPREAD |  |
+| 3:00 PM | UConn Huskies @ Virginia Cavaliers | yes | STRONG LEAN |  |
+| 3:00 PM | Southern Jaguars @ California Golden Bears | yes | PASS_SPREAD |  |
+| 3:00 PM | Jackson State Tigers @ Saint Louis Billikens | yes | PASS_SPREAD |  |
+| 4:00 PM | Fairleigh Dickinson Knights @ Nebraska Cornhuskers | yes | PASS_SLOW_LOW_EFFICIENCY |  |
+| 4:00 PM | Marist Red Foxes @ Tennessee Volunteers | yes | PASS_SLOW_LOW_EFFICIENCY |  |
+| 4:00 PM | Bethune-Cookman Wildcats @ North Texas Mean Green | yes | PASS |  |
+| 4:00 PM | Northern Kentucky Norse @ Harvard Crimson | yes | PASS_SLOW_LOW_EFFICIENCY |  |
+| 4:30 PM | Portland State Vikings @ Oregon Ducks | yes | PASS_SPREAD |  |
+| 5:00 PM | Utah Tech Trailblazers @ Cal State Fullerton Titans | no | PASS | NO_ALT_LINE |
+| 6:00 PM | North Dakota Fighting Hawks @ Montana State Bobcats | no | PASS | NO_ALT_LINE |
+| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | yes | LEAN |  |
+| 7:00 PM | Omaha Mavericks @ Kent State Golden Flashes | no | PASS | NO_ALT_LINE |
+| 7:00 PM | San Diego Toreros @ Arizona State Sun Devils | yes | PASS_SPREAD |  |
+| 7:30 PM | Illinois Fighting Illini @ Missouri Tigers | yes | LEAN |  |
+| 8:30 PM | Nevada Wolf Pack @ Loyola Chicago Ramblers | no | PASS | NO_ALT_LINE |
+| 9:00 PM | Howard Bison @ UTEP Miners | yes | PASS |  |
+| 10:00 PM | UC Irvine Anteaters @ Hawai'i Rainbow Warriors | yes | PASS |  |
 
 ## 3. Ranked zero-overlap parlays
 
@@ -74,23 +73,21 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 152.5 | 149.5 | 156.02 | 6.52 | yes | fanduel | -152 | LEAN |
-| 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | 158.5 | 155.5 | 163.41 | 7.91 | yes | fanduel | -152 | LEAN |
-| 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | 154.5 | 151.5 | 158.05 | 6.55 | yes | fanduel | -160 | LEAN |
-
-### Parlay #2
-
-| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
-|---|---|---:|---:|---:|---:|---|---|---:|---|
-| 10:00 PM | BYU Cougars @ San Diego State Aztecs | 157.5 | 154.5 | 158.88 | 4.38 | yes | fanduel | -156 | LEAN |
-| 10:00 PM | Baylor Bears @ Washington Huskies | 148.5 | 145.5 | 150.33 | 4.83 | yes | fanduel | -148 | LEAN |
+| 1:00 PM | Houston Cougars @ Florida State Seminoles | 148.5 | 145.5 | 152.76 | 7.26 | yes | fanduel | -158 | LEAN |
+| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -158 | LEAN |
+| 7:30 PM | Illinois Fighting Illini @ Missouri Tigers | 170.5 | 167.5 | 172.91 | 5.41 | yes | fanduel | -152 | LEAN |
 
 ## 4. Secondary LEANS
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 4:30 PM | Virginia Tech Hokies @ UCF Knights | 152.5 | 149.5 | 156.02 | 6.52 | yes | fanduel | -152 | LEAN |
-| 6:30 PM | Arkansas Razorbacks @ Arizona Wildcats | 158.5 | 155.5 | 163.41 | 7.91 | yes | fanduel | -152 | LEAN |
-| 8:30 PM | Utah State Aggies @ Tulsa Golden Hurricane | 154.5 | 151.5 | 158.05 | 6.55 | yes | fanduel | -160 | LEAN |
-| 10:00 PM | BYU Cougars @ San Diego State Aztecs | 157.5 | 154.5 | 158.88 | 4.38 | yes | fanduel | -156 | LEAN |
-| 10:00 PM | Baylor Bears @ Washington Huskies | 148.5 | 145.5 | 150.33 | 4.83 | yes | fanduel | -148 | LEAN |
+| 1:00 PM | Houston Cougars @ Florida State Seminoles | 148.5 | 145.5 | 152.76 | 7.26 | yes | fanduel | -158 | LEAN |
+| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -158 | LEAN |
+| 7:30 PM | Illinois Fighting Illini @ Missouri Tigers | 170.5 | 167.5 | 172.91 | 5.41 | yes | fanduel | -152 | LEAN |
+
+## Paper-track only
+
+Mid-major matchups and games without a confirmed major conference are not real-money selections.
+
+| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
+|---|---|---:|---:|---:|---:|---|---|---:|---|
