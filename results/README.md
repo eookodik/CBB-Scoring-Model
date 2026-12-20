@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-20 — run 50634865240](2026-12-20/50634865240/README.md)
+[2026-12-20 — run 50644578875](2026-12-20/50644578875/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -19,8 +19,8 @@
 ## Live odds audit
 API status: OK
 - events: 33
-- credits_remaining: 18614
-- credits_used: 1386
+- credits_remaining: 18452
+- credits_used: 1548
 - credits_last: 2
 - UMass Lowell River Hawks / Boston University Terriers: UNMATCHED
 - Florida International Panthers / Lehigh Mountain Hawks: UNMATCHED
@@ -40,7 +40,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 | 1:00 PM | Boston University Terriers @ UMass Lowell River Hawks | no | PASS | NO_ALT_LINE |
 | 1:00 PM | Manhattan Jaspers @ New Hampshire Wildcats | no | PASS | NO_ALT_LINE |
 | 1:00 PM | Delaware Blue Hens @ Bryant Bulldogs | no | PASS | NO_ALT_LINE |
-| 1:00 PM | Northwestern Wildcats @ Oklahoma State Cowboys | yes | PASS |  |
+| 1:00 PM | Northwestern Wildcats @ Oklahoma State Cowboys | no | PASS | NO_ALT_LINE |
 | 2:00 PM | Lehigh Mountain Hawks @ Florida International Panthers | no | PASS | NO_ALT_LINE |
 | 2:00 PM | Niagara Purple Eagles @ Duquesne Dukes | no | PASS | NO_ALT_LINE |
 | 2:00 PM | Idaho State Bengals @ North Dakota State Bison | no | PASS | NO_ALT_LINE |
@@ -73,16 +73,16 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 1:00 PM | Houston Cougars @ Florida State Seminoles | 148.5 | 145.5 | 152.76 | 7.26 | yes | fanduel | -158 | LEAN |
-| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -158 | LEAN |
+| 1:00 PM | Houston Cougars @ Florida State Seminoles | 149.5 | 146.5 | 153.01 | 6.51 | yes | fanduel | -154 | LEAN |
+| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -154 | LEAN |
 | 7:30 PM | Illinois Fighting Illini @ Missouri Tigers | 170.5 | 167.5 | 172.91 | 5.41 | yes | fanduel | -152 | LEAN |
 
 ## 4. Secondary LEANS
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 1:00 PM | Houston Cougars @ Florida State Seminoles | 148.5 | 145.5 | 152.76 | 7.26 | yes | fanduel | -158 | LEAN |
-| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -158 | LEAN |
+| 1:00 PM | Houston Cougars @ Florida State Seminoles | 149.5 | 146.5 | 153.01 | 6.51 | yes | fanduel | -154 | LEAN |
+| 6:00 PM | Colorado State Rams @ Florida Atlantic Owls | 157.5 | 154.5 | 160.97 | 6.47 | yes | fanduel | -154 | LEAN |
 | 7:30 PM | Illinois Fighting Illini @ Missouri Tigers | 170.5 | 167.5 | 172.91 | 5.41 | yes | fanduel | -152 | LEAN |
 
 ## Paper-track only
