@@ -1,502 +1,679 @@
 {
   "usage": {
     "status": "OK",
-    "events": 33,
-    "credits_remaining": "18452",
-    "credits_used": "1548",
+    "events": 47,
+    "credits_remaining": "17554",
+    "credits_used": "2446",
     "credits_last": "2",
-    "captured_at": "2026-12-20T15:35:11.330235+00:00"
+    "captured_at": "2026-12-21T19:28:18.733051+00:00"
   },
   "matches": [
     {
-      "game": "401920779",
-      "team_a": "Colgate Raiders",
-      "team_b": "Siena Saints",
+      "game": "401928628",
+      "team_a": "Missouri State Bears",
+      "team_b": "UIC Flames",
       "status": "MATCHED"
     },
     {
-      "game": "401912237",
-      "team_a": "Rutgers Scarlet Knights",
-      "team_b": "Army Black Knights",
+      "game": "401921016",
+      "team_a": "Kansas City Roos",
+      "team_b": "SIU Edwardsville Cougars",
       "status": "MATCHED"
     },
     {
-      "game": "401909560",
-      "team_a": "Boston College Eagles",
-      "team_b": "New Haven Chargers",
+      "game": "401919027",
+      "team_a": "UAB Blazers",
+      "team_b": "UNC Asheville Bulldogs",
       "status": "MATCHED"
     },
     {
-      "game": "401909703",
-      "team_a": "Florida State Seminoles",
-      "team_b": "Houston Cougars",
+      "game": "401911343",
+      "team_a": "Air Force Falcons",
+      "team_b": "Eastern Kentucky Colonels",
       "status": "MATCHED"
     },
     {
-      "game": "401923404",
-      "team_a": "UMass Lowell River Hawks",
-      "team_b": "Boston University Terriers",
+      "game": "401925735",
+      "team_a": "Michigan Wolverines",
+      "team_b": "Detroit Mercy Titans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917677",
+      "team_a": "San Francisco Dons",
+      "team_b": "Tulsa Golden Hurricane",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921829",
+      "team_a": "Vanderbilt Commodores",
+      "team_b": "Milwaukee Panthers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917583",
+      "team_a": "Boise State Broncos",
+      "team_b": "Santa Clara Broncos",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920408",
+      "team_a": "Virginia Tech Hokies",
+      "team_b": "VMI Keydets",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920347",
+      "team_a": "Purdue Boilermakers",
+      "team_b": "California Baptist Lancers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909781",
+      "team_a": "Iowa State Cyclones",
+      "team_b": "Northern Arizona Lumberjacks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911216",
+      "team_a": "George Washington Revolutionaries",
+      "team_b": "Utah State Aggies",
       "status": "UNMATCHED"
     },
     {
-      "game": "401923313",
-      "team_a": "New Hampshire Wildcats",
-      "team_b": "Manhattan Jaspers",
+      "game": "401909692",
+      "team_a": "Duke Blue Devils",
+      "team_b": "Texas Tech Red Raiders",
       "status": "MATCHED"
     },
     {
-      "game": "401920910",
-      "team_a": "Bryant Bulldogs",
-      "team_b": "Delaware Blue Hens",
+      "game": "401906777",
+      "team_a": "Florida Gators",
+      "team_b": "Florida A&M Rattlers",
       "status": "MATCHED"
     },
     {
-      "game": "401919045",
-      "team_a": "Oklahoma State Cowboys",
-      "team_b": "Northwestern Wildcats",
+      "game": "401921771",
+      "team_a": "West Virginia Mountaineers",
+      "team_b": "South Carolina State Bulldogs",
       "status": "MATCHED"
     },
     {
-      "game": "401926760",
-      "team_a": "Florida International Panthers",
-      "team_b": "Lehigh Mountain Hawks",
-      "status": "UNMATCHED"
-    },
-    {
-      "game": "401924848",
-      "team_a": "Duquesne Dukes",
-      "team_b": "Niagara Purple Eagles",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401922026",
-      "team_a": "North Dakota State Bison",
-      "team_b": "Idaho State Bengals",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920699",
-      "team_a": "Robert Morris Colonials",
-      "team_b": "Vermont Catamounts",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920243",
-      "team_a": "Dartmouth Big Green",
-      "team_b": "Sacred Heart Pioneers",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401916311",
-      "team_a": "Minnesota Golden Gophers",
-      "team_b": "Alcorn State Braves",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911207",
-      "team_a": "Fordham Rams",
-      "team_b": "Central Connecticut Blue Devils",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401906789",
-      "team_a": "Georgia Bulldogs",
-      "team_b": "Gardner-Webb Runnin' Bulldogs",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920433",
-      "team_a": "Virginia Cavaliers",
-      "team_b": "UConn Huskies",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401918062",
-      "team_a": "California Golden Bears",
-      "team_b": "Southern Jaguars",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911259",
-      "team_a": "Saint Louis Billikens",
-      "team_b": "Jackson State Tigers",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401919766",
-      "team_a": "Nebraska Cornhuskers",
-      "team_b": "Fairleigh Dickinson Knights",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401906858",
-      "team_a": "Tennessee Volunteers",
-      "team_b": "Marist Red Foxes",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401925835",
-      "team_a": "North Texas Mean Green",
-      "team_b": "Bethune-Cookman Wildcats",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920360",
-      "team_a": "Harvard Crimson",
-      "team_b": "Northern Kentucky Norse",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401925920",
-      "team_a": "Oregon Ducks",
-      "team_b": "Portland State Vikings",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401920163",
-      "team_a": "Cal State Fullerton Titans",
-      "team_b": "Utah Tech Trailblazers",
-      "status": "UNMATCHED"
-    },
-    {
-      "game": "401925884",
-      "team_a": "Montana State Bobcats",
-      "team_b": "North Dakota Fighting Hawks",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401923266",
-      "team_a": "Florida Atlantic Owls",
-      "team_b": "Colorado State Rams",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401929397",
-      "team_a": "Kent State Golden Flashes",
+      "game": "401932058",
+      "team_a": "Howard Bison",
       "team_b": "Omaha Mavericks",
       "status": "MATCHED"
     },
     {
-      "game": "401917582",
-      "team_a": "Arizona State Sun Devils",
-      "team_b": "San Diego Toreros",
+      "game": "401924943",
+      "team_a": "Hofstra Pride",
+      "team_b": "Bucknell Bison",
       "status": "MATCHED"
     },
     {
-      "game": "401913533",
-      "team_a": "Missouri Tigers",
-      "team_b": "Illinois Fighting Illini",
+      "game": "401924863",
+      "team_a": "Pepperdine Waves",
+      "team_b": "Quinnipiac Bobcats",
       "status": "MATCHED"
     },
     {
-      "game": "401911236",
-      "team_a": "Loyola Chicago Ramblers",
-      "team_b": "Nevada Wolf Pack",
+      "game": "401924725",
+      "team_a": "Monmouth Hawks",
+      "team_b": "Cornell Big Red",
       "status": "MATCHED"
     },
     {
-      "game": "401930158",
+      "game": "401922518",
+      "team_a": "Northern Iowa Panthers",
+      "team_b": "Bradley Braves",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922257",
+      "team_a": "North Alabama Lions",
+      "team_b": "West Florida Argonauts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922244",
+      "team_a": "Stetson Hatters",
+      "team_b": "Tarleton State Texans",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920420",
+      "team_a": "High Point Panthers",
+      "team_b": "Loyola Maryland Greyhounds",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401919038",
+      "team_a": "Wichita State Shockers",
+      "team_b": "Jacksonville State Gamecocks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917974",
+      "team_a": "Florida Gulf Coast Eagles",
+      "team_b": "Abilene Christian Wildcats",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401917910",
+      "team_a": "West Georgia Wolves",
+      "team_b": "Queens University Royals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911247",
+      "team_a": "Richmond Spiders",
+      "team_b": "Lafayette Leopards",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909715",
+      "team_a": "Pittsburgh Panthers",
+      "team_b": "Cleveland State Vikings",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906767",
+      "team_a": "Iowa Hawkeyes",
+      "team_b": "Alabama Crimson Tide",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925018",
+      "team_a": "UT Rio Grande Valley Vaqueros",
+      "team_b": "Lamar Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920987",
+      "team_a": "East Texas A&M Lions",
+      "team_b": "McNeese Cowboys",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401920823",
+      "team_a": "Northwestern State Demons",
+      "team_b": "SE Louisiana Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906874",
+      "team_a": "Texas Longhorns",
+      "team_b": "Prairie View A&M Panthers",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401929194",
+      "team_a": "Oregon State Beavers",
+      "team_b": "New Mexico Lobos",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401928810",
+      "team_a": "South Dakota State Jackrabbits",
+      "team_b": "Green Bay Phoenix",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401925093",
+      "team_a": "Texas A&M-Corpus Christi Islanders",
+      "team_b": "Stephen F. Austin Lumberjacks",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917958",
+      "team_a": "Austin Peay Governors",
+      "team_b": "Lipscomb Bisons",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401913103",
+      "team_a": "North Carolina Tar Heels",
+      "team_b": "The Citadel Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909805",
+      "team_a": "Kansas State Wildcats",
+      "team_b": "Lindenwood Lions",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909748",
+      "team_a": "Arizona Wildcats",
+      "team_b": "Northern Illinois Huskies",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401932059",
       "team_a": "UTEP Miners",
-      "team_b": "Howard Bison",
+      "team_b": "Kent State Golden Flashes",
       "status": "MATCHED"
     },
     {
-      "game": "401929008",
-      "team_a": "Hawai'i Rainbow Warriors",
-      "team_b": "UC Irvine Anteaters",
+      "game": "401922517",
+      "team_a": "Illinois State Redbirds",
+      "team_b": "Belmont Bruins",
       "status": "MATCHED"
     }
   ],
   "alternates": [
     {
-      "game": "401920779",
-      "status": "NO_ALT_LINE",
-      "event_id": "60e7e52be7e482cdd76b83aa556d8f51",
-      "offer": null,
-      "credits_remaining": "18451"
-    },
-    {
-      "game": "401912237",
+      "game": "401928628",
       "status": "OFFERED",
-      "event_id": "f5517d1d967bd6d1d706b268340eb128",
+      "event_id": "a8f23ce19902d7ca683dcf884c9dc224",
       "offer": {
-        "line": 146.5,
-        "price": -158.0,
+        "line": 132.5,
+        "price": -148.0,
         "provider": "fanduel",
-        "updated": "2026-12-20T15:34:47Z"
+        "updated": "2026-12-21T19:27:39Z"
       },
-      "credits_remaining": "18450"
+      "credits_remaining": "17553"
     },
     {
-      "game": "401909560",
+      "game": "401921016",
       "status": "NO_ALT_LINE",
-      "event_id": "d6b9178ecd24447f55d27c67afa72de8",
+      "event_id": "3e48f84f17c0d6adc0a35983b132050d",
       "offer": null,
-      "credits_remaining": "18449"
+      "credits_remaining": "17552"
     },
     {
-      "game": "401909703",
+      "game": "401919027",
       "status": "OFFERED",
-      "event_id": "47756232234ebaa20f75b8594e18a3a5",
+      "event_id": "ba8a20670cede68084092385823a849d",
       "offer": {
-        "line": 146.5,
-        "price": -154.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:33:59Z"
-      },
-      "credits_remaining": "18448"
-    },
-    {
-      "game": "401923313",
-      "status": "NO_ALT_LINE",
-      "event_id": "303300ec1c3c832259f8751b1fddf075",
-      "offer": null,
-      "credits_remaining": "18447"
-    },
-    {
-      "game": "401920910",
-      "status": "NO_ALT_LINE",
-      "event_id": "37c703451a95daf55f049520ba3d1f49",
-      "offer": null,
-      "credits_remaining": "18446"
-    },
-    {
-      "game": "401919045",
-      "status": "NO_ALT_LINE",
-      "event_id": "ad2793c4c155c70740b41e34a0e2761b",
-      "offer": null,
-      "credits_remaining": "18445"
-    },
-    {
-      "game": "401924848",
-      "status": "NO_ALT_LINE",
-      "event_id": "6b53741c34c951fa201ca55032aa1afe",
-      "offer": null,
-      "credits_remaining": "18444"
-    },
-    {
-      "game": "401922026",
-      "status": "NO_ALT_LINE",
-      "event_id": "942b4f153f95b8070bcf3e3251755c54",
-      "offer": null,
-      "credits_remaining": "18443"
-    },
-    {
-      "game": "401920699",
-      "status": "NO_ALT_LINE",
-      "event_id": "c9e9b904abc5274c67d24446fce4607a",
-      "offer": null,
-      "credits_remaining": "18442"
-    },
-    {
-      "game": "401920243",
-      "status": "NO_ALT_LINE",
-      "event_id": "1d7b74fd6cf4da14972de5be8b1be3c5",
-      "offer": null,
-      "credits_remaining": "18441"
-    },
-    {
-      "game": "401916311",
-      "status": "NO_ALT_LINE",
-      "event_id": "817a583abd074a8eaf2cc85d54539bed",
-      "offer": null,
-      "credits_remaining": "18440"
-    },
-    {
-      "game": "401911207",
-      "status": "NO_ALT_LINE",
-      "event_id": "b2ef9c3d81a908f6eff76166e4c65370",
-      "offer": null,
-      "credits_remaining": "18439"
-    },
-    {
-      "game": "401906789",
-      "status": "OFFERED",
-      "event_id": "ef50f1a2165a925e882247880402b131",
-      "offer": {
-        "line": 148.5,
-        "price": -156.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:52Z"
-      },
-      "credits_remaining": "18438"
-    },
-    {
-      "game": "401920433",
-      "status": "OFFERED",
-      "event_id": "236e15ad1b14f8dd1b0641cedc8d363c",
-      "offer": {
-        "line": 140.5,
-        "price": -156.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:33:57Z"
-      },
-      "credits_remaining": "18437"
-    },
-    {
-      "game": "401918062",
-      "status": "OFFERED",
-      "event_id": "e1450486d9646a2b4b62038869b4655c",
-      "offer": {
-        "line": 152.5,
-        "price": -154.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:48Z"
-      },
-      "credits_remaining": "18436"
-    },
-    {
-      "game": "401911259",
-      "status": "OFFERED",
-      "event_id": "8c58e17cbba724fcb509fdea42736870",
-      "offer": {
-        "line": 155.5,
-        "price": -158.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:58Z"
-      },
-      "credits_remaining": "18435"
-    },
-    {
-      "game": "401919766",
-      "status": "OFFERED",
-      "event_id": "adea7c9fcbd3a4a84cb8feffb6606344",
-      "offer": {
-        "line": 145.5,
-        "price": -158.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:18Z"
-      },
-      "credits_remaining": "18434"
-    },
-    {
-      "game": "401906858",
-      "status": "OFFERED",
-      "event_id": "1f9bfe35c8caabcd656cd49771e73e47",
-      "offer": {
-        "line": 128.5,
-        "price": -160.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:47Z"
-      },
-      "credits_remaining": "18433"
-    },
-    {
-      "game": "401925835",
-      "status": "OFFERED",
-      "event_id": "53c90fb3fc4c3ff7b3698df446f10cc4",
-      "offer": {
-        "line": 140.5,
-        "price": -156.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:35:13Z"
-      },
-      "credits_remaining": "18432"
-    },
-    {
-      "game": "401920360",
-      "status": "OFFERED",
-      "event_id": "0b3ea0ae5313a1bd2e9fff2fda89f98e",
-      "offer": {
-        "line": 135.5,
-        "price": -154.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:58Z"
-      },
-      "credits_remaining": "18431"
-    },
-    {
-      "game": "401925920",
-      "status": "OFFERED",
-      "event_id": "471e20cf5f923043fdcf3bc9d67b59fc",
-      "offer": {
-        "line": 152.5,
+        "line": 147.5,
         "price": -152.0,
         "provider": "fanduel",
-        "updated": "2026-12-20T15:34:35Z"
+        "updated": "2026-12-21T19:27:44Z"
       },
-      "credits_remaining": "18430"
+      "credits_remaining": "17551"
     },
     {
-      "game": "401925884",
-      "status": "NO_ALT_LINE",
-      "event_id": "3773e9080991253550f2282447784c58",
-      "offer": null,
-      "credits_remaining": "18429"
-    },
-    {
-      "game": "401923266",
+      "game": "401911343",
       "status": "OFFERED",
-      "event_id": "6ac8717cbc1f52d37d03770f5cd25370",
+      "event_id": "20dbaf424b47ec93aa4ec5bcaac01132",
       "offer": {
-        "line": 154.5,
+        "line": 166.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:40Z"
+      },
+      "credits_remaining": "17550"
+    },
+    {
+      "game": "401925735",
+      "status": "OFFERED",
+      "event_id": "df94ab97c6a78e8605b0e588804acb56",
+      "offer": {
+        "line": 159.5,
+        "price": -160.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:09Z"
+      },
+      "credits_remaining": "17549"
+    },
+    {
+      "game": "401917677",
+      "status": "OFFERED",
+      "event_id": "d0b5a707047e2ef7bcce00dced8fc3cc",
+      "offer": {
+        "line": 135.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:27Z"
+      },
+      "credits_remaining": "17548"
+    },
+    {
+      "game": "401921829",
+      "status": "OFFERED",
+      "event_id": "42d00afd08ec89349126d5dd99ab4f1c",
+      "offer": {
+        "line": 150.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:06Z"
+      },
+      "credits_remaining": "17547"
+    },
+    {
+      "game": "401917583",
+      "status": "OFFERED",
+      "event_id": "b061824a6248d7b8fd42d605ad0a625c",
+      "offer": {
+        "line": 165.5,
         "price": -154.0,
         "provider": "fanduel",
-        "updated": "2026-12-20T15:34:59Z"
+        "updated": "2026-12-21T19:28:06Z"
       },
-      "credits_remaining": "18428"
+      "credits_remaining": "17546"
     },
     {
-      "game": "401929397",
+      "game": "401920408",
       "status": "NO_ALT_LINE",
-      "event_id": "3a9ce89a7389562b1f8121ab482148f2",
+      "event_id": "6d98a0b108d056f2c16f8dff09a61030",
       "offer": null,
-      "credits_remaining": "18427"
+      "credits_remaining": "17545"
     },
     {
-      "game": "401917582",
+      "game": "401920347",
       "status": "OFFERED",
-      "event_id": "f5423e39cf96d0eb350cd818dc3b1edf",
+      "event_id": "a916181cac8ca1d981a86903d0852918",
+      "offer": {
+        "line": 134.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:40Z"
+      },
+      "credits_remaining": "17544"
+    },
+    {
+      "game": "401909781",
+      "status": "OFFERED",
+      "event_id": "3d7b30b849379a226c2e2d6f4194bd28",
+      "offer": {
+        "line": 134.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:19Z"
+      },
+      "credits_remaining": "17543"
+    },
+    {
+      "game": "401909692",
+      "status": "OFFERED",
+      "event_id": "95cd14895fb91be87f374291c358dd6d",
       "offer": {
         "line": 137.5,
         "price": -156.0,
         "provider": "fanduel",
-        "updated": "2026-12-20T15:34:47Z"
+        "updated": "2026-12-21T19:27:42Z"
       },
-      "credits_remaining": "18426"
+      "credits_remaining": "17542"
     },
     {
-      "game": "401913533",
+      "game": "401906777",
       "status": "OFFERED",
-      "event_id": "24552395aea48129184bccf0620fdb28",
+      "event_id": "a137f026d39febc9fc608fcc12b9d884",
       "offer": {
-        "line": 167.5,
-        "price": -152.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:01Z"
-      },
-      "credits_remaining": "18425"
-    },
-    {
-      "game": "401911236",
-      "status": "NO_ALT_LINE",
-      "event_id": "66dfd08f50f45ef0490f9f72be0697e9",
-      "offer": null,
-      "credits_remaining": "18424"
-    },
-    {
-      "game": "401930158",
-      "status": "OFFERED",
-      "event_id": "77152d8909d4bee1078ac7de7b6a8c31",
-      "offer": {
-        "line": 138.5,
-        "price": -154.0,
-        "provider": "fanduel",
-        "updated": "2026-12-20T15:34:57Z"
-      },
-      "credits_remaining": "18423"
-    },
-    {
-      "game": "401929008",
-      "status": "OFFERED",
-      "event_id": "f4d3c049ee6ec2cd96ad8c9a1cc35968",
-      "offer": {
-        "line": 138.5,
+        "line": 144.5,
         "price": -156.0,
         "provider": "fanduel",
-        "updated": "2026-12-20T15:35:12Z"
+        "updated": "2026-12-21T19:27:40Z"
       },
-      "credits_remaining": "18422"
+      "credits_remaining": "17541"
+    },
+    {
+      "game": "401921771",
+      "status": "OFFERED",
+      "event_id": "9be3f0375e82b40c252b9d02fe3b275f",
+      "offer": {
+        "line": 134.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:41Z"
+      },
+      "credits_remaining": "17540"
+    },
+    {
+      "game": "401932058",
+      "status": "NO_ALT_LINE",
+      "event_id": "cd54bed56ce36ac611f64ce8f19fa11e",
+      "offer": null,
+      "credits_remaining": "17539"
+    },
+    {
+      "game": "401924943",
+      "status": "NO_ALT_LINE",
+      "event_id": "8a2e0d350244f7edb9fe1c082392d5df",
+      "offer": null,
+      "credits_remaining": "17538"
+    },
+    {
+      "game": "401924863",
+      "status": "NO_ALT_LINE",
+      "event_id": "f05fe87da9ad31c24d662a696c147236",
+      "offer": null,
+      "credits_remaining": "17537"
+    },
+    {
+      "game": "401924725",
+      "status": "NO_ALT_LINE",
+      "event_id": "28488d16b1674ab19c39bfce6065db83",
+      "offer": null,
+      "credits_remaining": "17536"
+    },
+    {
+      "game": "401922518",
+      "status": "NO_ALT_LINE",
+      "event_id": "f64326ab2b93d5404720166b03d1e117",
+      "offer": null,
+      "credits_remaining": "17535"
+    },
+    {
+      "game": "401922257",
+      "status": "OFFERED",
+      "event_id": "ee1c8f9dd1665d656d39bfee07894393",
+      "offer": {
+        "line": 142.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:21Z"
+      },
+      "credits_remaining": "17534"
+    },
+    {
+      "game": "401922244",
+      "status": "OFFERED",
+      "event_id": "139d27e962f46f1bc909d00e4a4649f1",
+      "offer": {
+        "line": 145.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:26:09Z"
+      },
+      "credits_remaining": "17533"
+    },
+    {
+      "game": "401920420",
+      "status": "NO_ALT_LINE",
+      "event_id": "6797caf6d15f169ea61a5dcc10a1f652",
+      "offer": null,
+      "credits_remaining": "17532"
+    },
+    {
+      "game": "401919038",
+      "status": "OFFERED",
+      "event_id": "8386cb3e16e16e4eb02d7538f7b4f499",
+      "offer": {
+        "line": 141.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:20Z"
+      },
+      "credits_remaining": "17531"
+    },
+    {
+      "game": "401917974",
+      "status": "NO_ALT_LINE",
+      "event_id": "7a419e42dc7bc06fcfac0a999208779e",
+      "offer": null,
+      "credits_remaining": "17530"
+    },
+    {
+      "game": "401917910",
+      "status": "OFFERED",
+      "event_id": "9b6a78cbebc92d324066817f437a120d",
+      "offer": {
+        "line": 160.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:05Z"
+      },
+      "credits_remaining": "17529"
+    },
+    {
+      "game": "401911247",
+      "status": "OFFERED",
+      "event_id": "409063543765398c8f1909f69503c4fe",
+      "offer": {
+        "line": 143.5,
+        "price": -160.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:05Z"
+      },
+      "credits_remaining": "17528"
+    },
+    {
+      "game": "401909715",
+      "status": "OFFERED",
+      "event_id": "f19ec0de03432a43792dce9340cf33cf",
+      "offer": {
+        "line": 145.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:09Z"
+      },
+      "credits_remaining": "17527"
+    },
+    {
+      "game": "401906767",
+      "status": "OFFERED",
+      "event_id": "9b885e3935cc0c95c3bef4e948526e90",
+      "offer": {
+        "line": 151.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:09Z"
+      },
+      "credits_remaining": "17526"
+    },
+    {
+      "game": "401925018",
+      "status": "NO_ALT_LINE",
+      "event_id": "99573523e1ac8946e9c9d04c403fd737",
+      "offer": null,
+      "credits_remaining": "17525"
+    },
+    {
+      "game": "401920987",
+      "status": "OFFERED",
+      "event_id": "54cb60b92a5804d863119d56d0448c86",
+      "offer": {
+        "line": 145.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:08Z"
+      },
+      "credits_remaining": "17524"
+    },
+    {
+      "game": "401920823",
+      "status": "OFFERED",
+      "event_id": "096070747b78378f1da8da17a9d44d0f",
+      "offer": {
+        "line": 130.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:23Z"
+      },
+      "credits_remaining": "17523"
+    },
+    {
+      "game": "401929194",
+      "status": "OFFERED",
+      "event_id": "0470c3ebf82eda785761a3d43ebc6fc3",
+      "offer": {
+        "line": 162.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:09Z"
+      },
+      "credits_remaining": "17522"
+    },
+    {
+      "game": "401928810",
+      "status": "OFFERED",
+      "event_id": "f290dd1d90896d25e7700c5440891d87",
+      "offer": {
+        "line": 141.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:42Z"
+      },
+      "credits_remaining": "17521"
+    },
+    {
+      "game": "401917958",
+      "status": "NO_ALT_LINE",
+      "event_id": "f23c9654969395ea9821d4ac9252ed1d",
+      "offer": null,
+      "credits_remaining": "17520"
+    },
+    {
+      "game": "401913103",
+      "status": "OFFERED",
+      "event_id": "7641f9cb08fd9c9949110230c6870e13",
+      "offer": {
+        "line": 148.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:24Z"
+      },
+      "credits_remaining": "17519"
+    },
+    {
+      "game": "401909805",
+      "status": "OFFERED",
+      "event_id": "e3a5bae98bdfc4ed9424ce67044f515e",
+      "offer": {
+        "line": 149.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:20Z"
+      },
+      "credits_remaining": "17518"
+    },
+    {
+      "game": "401909748",
+      "status": "OFFERED",
+      "event_id": "de992714bdbc25b8457c213bbb89231e",
+      "offer": {
+        "line": 149.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:40Z"
+      },
+      "credits_remaining": "17517"
+    },
+    {
+      "game": "401932059",
+      "status": "OFFERED",
+      "event_id": "7995c71ee81b024ca404c6a59871081e",
+      "offer": {
+        "line": 138.5,
+        "price": -148.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:27:21Z"
+      },
+      "credits_remaining": "17516"
+    },
+    {
+      "game": "401922517",
+      "status": "OFFERED",
+      "event_id": "5dcd6a0023f26be6b21365e7f14fe5b7",
+      "offer": {
+        "line": 136.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-21T19:28:09Z"
+      },
+      "credits_remaining": "17515"
     }
   ]
 }
