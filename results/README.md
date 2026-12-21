@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-21 — run 50880559528](2026-12-21/50880559528/README.md)
+[2026-12-21 — run 50903150943](2026-12-21/50903150943/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -18,9 +18,9 @@
 
 ## Live odds audit
 API status: OK
-- events: 47
-- credits_remaining: 17554
-- credits_used: 2446
+- events: 91
+- credits_remaining: 17453
+- credits_used: 2547
 - credits_last: 2
 - George Washington Revolutionaries / Utah State Aggies: UNMATCHED
 - Texas Longhorns / Prairie View A&M Panthers: UNMATCHED
@@ -33,12 +33,6 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | Alt Offered | Decision | Reason |
 |---|---|---|---|---|
-| 3:00 PM | UIC Flames @ Missouri State Bears | yes | PASS_SLOW_LOW_EFFICIENCY |  |
-| 3:00 PM | SIU Edwardsville Cougars @ Kansas City Roos | no | PASS | NO_ALT_LINE |
-| 3:00 PM | UNC Asheville Bulldogs @ UAB Blazers | yes | PASS_SLOW_LOW_EFFICIENCY |  |
-| 3:00 PM | Eastern Kentucky Colonels @ Air Force Falcons | yes | LEAN |  |
-| 4:00 PM | Detroit Mercy Titans @ Michigan Wolverines | yes | PASS_SPREAD |  |
-| 4:00 PM | Tulsa Golden Hurricane @ San Francisco Dons | yes | PASS |  |
 | 5:00 PM | Milwaukee Panthers @ Vanderbilt Commodores | yes | PASS_SPREAD |  |
 | 5:30 PM | Santa Clara Broncos @ Boise State Broncos | yes | LEAN |  |
 | 6:00 PM | VMI Keydets @ Virginia Tech Hokies | no | PASS | NO_ALT_LINE |
@@ -82,8 +76,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 3:00 PM | Eastern Kentucky Colonels @ Air Force Falcons | 169.5 | 166.5 | 168.84 | 2.34 | yes | fanduel | -156 | LEAN |
-| 5:30 PM | Santa Clara Broncos @ Boise State Broncos | 168.5 | 165.5 | 170.69 | 5.19 | yes | fanduel | -154 | LEAN |
+| 5:30 PM | Santa Clara Broncos @ Boise State Broncos | 167.5 | 164.5 | 170.44 | 5.94 | yes | fanduel | -154 | LEAN |
 | 8:00 PM | New Mexico Lobos @ Oregon State Beavers | 165.5 | 162.5 | 173.40 | 10.90 | yes | fanduel | -154 | LEAN |
 | 9:00 PM | Northern Illinois Huskies @ Arizona Wildcats | 152.5 | 149.5 | 153.57 | 4.07 | yes | fanduel | -158 | LEAN |
 
@@ -91,8 +84,7 @@ Alternate lines are verified snapshots from US sportsbooks; availability and pri
 
 | Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |
 |---|---|---:|---:|---:|---:|---|---|---:|---|
-| 3:00 PM | Eastern Kentucky Colonels @ Air Force Falcons | 169.5 | 166.5 | 168.84 | 2.34 | yes | fanduel | -156 | LEAN |
-| 5:30 PM | Santa Clara Broncos @ Boise State Broncos | 168.5 | 165.5 | 170.69 | 5.19 | yes | fanduel | -154 | LEAN |
+| 5:30 PM | Santa Clara Broncos @ Boise State Broncos | 167.5 | 164.5 | 170.44 | 5.94 | yes | fanduel | -154 | LEAN |
 | 8:00 PM | New Mexico Lobos @ Oregon State Beavers | 165.5 | 162.5 | 173.40 | 10.90 | yes | fanduel | -154 | LEAN |
 | 9:00 PM | Northern Illinois Huskies @ Arizona Wildcats | 152.5 | 149.5 | 153.57 | 4.07 | yes | fanduel | -158 | LEAN |
 
