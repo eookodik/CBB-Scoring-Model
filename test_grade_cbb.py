@@ -35,6 +35,12 @@ def csv_text(rows):
 
 
 class GraderTests(unittest.TestCase):
+    def test_priority_floor_is_respected_without_rewriting_old_tiers(self):
+        strong = row("2026-12-16T15:00:00Z", "STRONG LEAN", "3.7")
+        self.assertEqual(grade.tier(strong), "TOP PRIORITY")
+        self.assertEqual(grade.tier(dict(strong, priority_floor_met="False")), "STRONG LEAN")
+        self.assertEqual(grade.tier(dict(strong, priority_floor_met="True")), "TOP PRIORITY")
+
     def test_latest_pre_tip_decision_and_later_pass(self):
         first = row("2026-12-16T15:00:00Z")
         refresh = row("2026-12-16T21:00:00Z", "STRONG LEAN", "3.7")

@@ -5,7 +5,7 @@ import os
 from v16_integrated import evaluate,tickets
 from zoneinfo import ZoneInfo
 from v16_live_odds import fetch,match,fetch_alternates
-from v16_rules import offense_ranks
+from v16_rules import offense_ranks,defense_ranks
 
 def process_slate(rows,train,residuals,inputs,engine=None):
     out=[]
@@ -41,6 +41,12 @@ def main(engine=None):
             ranks=offense_ranks(r)
         except ValueError as exc:
             print("WARNING: Torvik ranks unavailable:",str(exc))
+    defensive_ranks={}
+    if engine is None and not r.empty:
+        try:
+            defensive_ranks=defense_ranks(r)
+        except (ValueError,KeyError) as exc:
+            print("WARNING: Torvik defensive ranks unavailable:",str(exc))
     if engine is not None:
         if r.empty:
             raise ValueError("Current Torvik ratings unavailable for V17")
@@ -95,6 +101,8 @@ def main(engine=None):
                    offense_ranks=[ranks.get(i) for i in ids])
         if engine is None:
             row["conferences"]=[teams.get(i,{}).get("conf") for i in ids]
+            row["adj_defenses"]=[teams.get(i,{}).get("adj_de") for i in ids]
+            row["defense_ranks"]=[defensive_ranks.get(i) for i in ids]
             row.update(baseline_model_total=baseline_total,form_adjustment=form_adjustment,
                        form_status=form_status,form_source="ESPN_BOX_SCORE")
         if engine is not None:

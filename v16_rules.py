@@ -17,14 +17,20 @@ def conference_status(conferences):
 def drag(total,weak_pair):
     return total-3.0 if weak_pair else total
 
-def offense_ranks(ratings):
+def rating_ranks(ratings, column, ascending):
     """Rank a complete, contemporaneous Division I population."""
-    valid=ratings.dropna(subset=["team_id","adj_oe"]).copy()
-    valid=valid[np.isfinite(valid.adj_oe)&(valid.adj_oe>0)]
+    valid=ratings.dropna(subset=["team_id",column]).copy()
+    valid=valid[np.isfinite(valid[column])&(valid[column]>0)]
     if len(valid)<350 or len(valid)!=len(ratings) or valid.team_id.astype(str).duplicated().any():
         raise ValueError("Incomplete or duplicate Torvik population; cannot determine national ranks")
-    valid["rank"]=valid.adj_oe.rank(ascending=False,method="min")
+    valid["rank"]=valid[column].rank(ascending=ascending,method="min")
     return dict(zip(valid.team_id.astype(str),valid["rank"].astype(int)))
+
+def offense_ranks(ratings):
+    return rating_ranks(ratings,"adj_oe",False)
+
+def defense_ranks(ratings):
+    return rating_ranks(ratings,"adj_de",True)
 
 def eligible(adj_offenses,ranks,tempo,spread):
     """Return a rejection reason or None; unknown guardrail inputs fail closed."""

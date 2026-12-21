@@ -8,7 +8,13 @@ from v16_live_odds import verified_alternate
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
     conf_status=conference_status(r.get("conferences",[]))
-    r.update(conference_status=conf_status,paper_track_only=conf_status!="MAJOR")
+    defense=r.get("defense_ranks",[])
+    valid_defense=(len(defense)==2 and all(x is not None and np.isfinite(x) and x>0 for x in defense))
+    defense_status=("UNKNOWN" if not valid_defense else
+                    "ELITE_DUAL_DEFENSE" if all(x<=35 for x in defense) else "CLEAR")
+    r.update(conference_status=conf_status,defense_status=defense_status,
+             paper_track_only=conf_status!="MAJOR" or defense_status!="CLEAR",
+             priority_floor_met=False)
     a,b=r["team_ids"]
     flags=injury_flags(injuries,tipoff,minutes)
     flags=[f for f in flags if f["team_id"] in (str(a),str(b))]
@@ -41,12 +47,14 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     cutoff=26.0 if len(ranks)==2 and all(x is not None and np.isfinite(x) and x>0 for x in ranks) and min(ranks)<=25 else 12.0
     offered=verified_alternate(odds)
     actual_line=float(odds["alternate_line"]) if offered else market-3
+    r["priority_floor_met"]=bool(offered and market>=149.5 and actual_line>=146.5)
     tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff,line=actual_line)
     if reason:tier=reason
     if not offered:tier="PASS"
     if r["paper_track_only"] and tier=="STRONG LEAN":tier="LEAN"
     r["spread_cutoff"]=cutoff
     decision_reason=("NO_ALT_LINE" if not offered else
+                     "PAPER_ONLY_"+defense_status if defense_status!="CLEAR" and tier=="LEAN" else
                      "PAPER_ONLY_"+conf_status if r["paper_track_only"] and tier=="LEAN" else "")
     r.update(decision=tier,decision_reason=decision_reason,side=side,line=line,
              main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",

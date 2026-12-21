@@ -159,7 +159,9 @@ def tier(row):
     if row.get("display_tier"):
         return row["display_tier"]
     decision = row["decision"].upper()
-    if decision == "STRONG LEAN" and Decimal("3.5") <= Decimal(row["edge"]) <= Decimal("4"):
+    floor = row.get("priority_floor_met")
+    if (decision == "STRONG LEAN" and (floor in (None, "") or str(floor).lower() == "true")
+            and Decimal("3.5") <= Decimal(row["edge"]) <= Decimal("4")):
         return "TOP PRIORITY"
     return decision
 

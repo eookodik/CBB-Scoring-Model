@@ -13,7 +13,7 @@ import pandas as pd
 import production_v16
 from v16_integrated import evaluate, tickets
 from v16_live_odds import fetch_alternates
-from v16_rules import conference_status
+from v16_rules import conference_status, defense_ranks
 
 
 def verified(main, **kwargs):
@@ -31,10 +31,62 @@ class MarketAnchorTests(unittest.TestCase):
             "weak_pair": False,
             "adj_offenses": [110.0, 110.0],
             "offense_ranks": [80, 90],
+            "defense_ranks": [36, 90],
             "conferences": ["ACC", "MAC"],
         }
         self.train = pd.DataFrame(columns=["edge", "win", "side"])
         self.tipoff = datetime(2026, 12, 12)
+
+    def test_defense_ranks_use_lowest_efficiency_and_require_complete_population(self):
+        ratings = pd.DataFrame({"team_id": [str(i) for i in range(350)],
+                                "adj_de": [80 + i for i in range(350)]})
+        ratings.loc[35, "adj_de"] = ratings.loc[34, "adj_de"]
+        ranks = defense_ranks(ratings)
+        self.assertEqual((ranks["0"], ranks["34"], ranks["35"], ranks["36"]), (1, 35, 35, 37))
+        ratings.loc[349, "adj_de"] = float("nan")
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            defense_ranks(ratings)
+
+    def test_elite_or_unknown_defenses_are_paper_only(self):
+        for ranks, status, paper in (([1, 35], "ELITE_DUAL_DEFENSE", True),
+                                     ([35, 36], "CLEAR", False),
+                                     ([1, None], "UNKNOWN", True)):
+            with self.subTest(ranks=ranks):
+                self.row["defense_ranks"] = ranks
+                pick = evaluate(self.row, self.train, [], [], {}, self.tipoff,
+                                verified(140.0, spread=1.0))
+                self.assertEqual(pick["defense_status"], status)
+                self.assertEqual(pick["paper_track_only"], paper)
+                self.assertEqual(pick["decision"], "LEAN" if paper else "STRONG LEAN")
+                pick["game"] = "1"
+                other = dict(pick, game="2", team_ids=["3", "4"])
+                self.assertEqual(bool(tickets([pick, other])), not paper)
+        self.row["defense_ranks"] = [1, 35]
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff,
+                        verified(144.0, spread=1.0))
+        self.assertEqual(pick["decision"], "PASS")
+
+    def test_priority_floor_requires_both_actual_line_and_main_total(self):
+        for main, line, expected in ((149.5, 146.5, True), (149.5, 146.0, False),
+                                     (149.0, 146.5, False), (150.0, 146.5, True)):
+            with self.subTest(main=main, line=line):
+                self.row["score_a"] = self.row["score_b"] = (line + 3.75 - .25 * main) / 1.5
+                odds = verified(main, spread=1.0)
+                odds["alternate_line"] = line
+                pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
+                self.assertEqual((pick["decision"], pick["priority_floor_met"]),
+                                 ("STRONG LEAN", expected))
+
+    def test_parlay_tiers_respect_priority_floor(self):
+        self.row["score_a"] = self.row["score_b"] = 70.5
+        pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, verified(140, spread=1))
+        self.assertEqual(pick["decision"], "STRONG LEAN")
+        low = [dict(pick, game=str(i), team_ids=[str(i*2), str(i*2+1)]) for i in (1, 2)]
+        high = [dict(p, game=str(i+3), team_ids=[str(i*2+10), str(i*2+11)],
+                     priority_floor_met=True) for i, p in enumerate(low)]
+        result = tickets(low + high)
+        self.assertEqual([{leg["priority_floor_met"] for leg in ticket["legs"]} for ticket in result],
+                         [{True}, {False}])
 
     def test_matched_market_anchors_projection_and_preserves_raw_total(self):
         result = evaluate(
@@ -122,7 +174,8 @@ class MarketAnchorTests(unittest.TestCase):
         population = ids + [f"test{i}" for i in range(350)]
         ratings = pd.DataFrame([
             dict(team_id=team, date=str(today-timedelta(days=1)),
-                 adj_oe=140.0 if team == ids[0] else 110.0, adj_de=105.0,
+                 adj_oe=140.0 if team == ids[0] else 110.0,
+                 adj_de=105.0 if team in ids else 90.0,
                  adj_tempo=70.0, sos=1.0, wins=8, losses=2, team=f"team-{team}",
                  conf="ACC" if team == ids[0] else "MAC")
             for team in population
@@ -143,7 +196,8 @@ class MarketAnchorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             odds = {"test-game": verified(80.0, spread=15.0, provider="fanduel")}
             patches = [patch("production_v16.duckdb.connect", return_value=Query()),
-                       patch("production_v16.urllib.request.urlopen", return_value=io.BytesIO(json.dumps(event).encode())),
+                       patch("production_v16.urllib.request.urlopen",
+                             side_effect=lambda *args, **kwargs: io.BytesIO(json.dumps(event).encode())),
                        patch("production_v16.fetch", return_value=([], {})),
                        patch("production_v16.match", return_value=(odds, [])),
                        patch("production_v16.fetch_alternates", return_value=[]),
@@ -156,8 +210,15 @@ class MarketAnchorTests(unittest.TestCase):
             self.assertEqual(row.spread_cutoff, 26.0)
             self.assertTrue(row.guardrails_applied)
             self.assertEqual(row.conference_status, "MAJOR")
+            self.assertEqual(row.defense_status, "CLEAR")
             self.assertEqual(row.form_source, "ESPN_BOX_SCORE")
             self.assertAlmostEqual(row.baseline_model_total + row.form_adjustment, row.raw_model_total)
+            ratings.loc[ratings.team_id.isin(ids), "adj_de"] = 80.0
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
+                production_v16.main()
+            row = pd.read_csv(Path(output)/"v16_today.csv").iloc[0]
+            self.assertEqual((row.defense_status, row.decision), ("ELITE_DUAL_DEFENSE", "LEAN"))
+            self.assertTrue(row.paper_track_only)
 
     def test_unavailable_alt_fails_closed_and_verified_line_changes_edge(self):
         odds = {"main_total": 130, "spread": 1}
