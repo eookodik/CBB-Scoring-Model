@@ -23,6 +23,7 @@ id,name,conference
 248,Houston,big-12-conference
 2599,St. John's,big-east-conference
 58,South Florida,american-conference
+2294,Iowa,big-ten-conference
 57,Florida,southeastern-conference
 294,Jacksonville,atlantic-sun-conference
 52,Florida State,atlantic-coast-conference
@@ -31,12 +32,14 @@ id,name,conference
 270,Milwaukee,horizon-league
 150,Duke,atlantic-coast-conference
 261,Vermont,america-east-conference
+50,Florida A&M,southwestern-athletic-conference
 61,Georgia,southeastern-conference
 2428,North Carolina Central,mid-eastern-athletic-conference
 526,Florida Gulf Coast,atlantic-sun-conference
 103,Boston College,atlantic-coast-conference
 2010,Alabama A&M,southwestern-athletic-conference
 2698,West Georgia,united-athletic-conference
+2241,Gardner-Webb,big-south-conference
 344,Mississippi State,southeastern-conference
 2635,Tennessee Tech,southern-conference
 2466,Northwestern State,southland-conference
@@ -62,20 +65,20 @@ id,name,conference
 120,Maryland,big-ten-conference
 152,NC State,atlantic-coast-conference
 2413,Morehead State,ohio-valley-conference
+2368,Marist,metro-conference
 251,Texas,southeastern-conference
 2130,Chicago State,northeast-conference
-2241,Gardner-Webb,big-south-conference
 2755,Grambling,southwestern-athletic-conference
 253,Southern Utah,big-sky-conference
 88,Southern Indiana,ohio-valley-conference
 46,Georgetown,big-east-conference
 97,Louisville,atlantic-coast-conference
 235,Memphis,american-conference
+2504,Prairie View A&M,southwestern-athletic-conference
 156,Creighton,big-east-conference
 140,Kansas City,summit-league
 2330,Le Moyne,northeast-conference
 2306,Kansas State,big-12-conference
-2294,Iowa,big-ten-conference
 2065,Bethune-Cookman,southwestern-athletic-conference
 130,Michigan,big-ten-conference
 2250,Gonzaga,pac-12-conference
@@ -117,12 +120,13 @@ id,name,conference
 108,Harvard,ivy-league
 2885,NJIT,america-east-conference
 45,George Washington,atlantic-10-conference
+2441,New Haven,northeast-conference
 349,Army,patriot-league
 2565,SIU Edwardsville,ohio-valley-conference
 356,Illinois,big-ten-conference
 265,Washington State,pac-12-conference
 41,UConn,big-east-conference
-50,Florida A&M,southwestern-athletic-conference
+2641,Texas Tech,big-12-conference
 2653,Troy,sun-belt-conference
 357,Texas A&M-Corpus Christi,southland-conference
 2050,Ball State,mid-american-conference
@@ -138,7 +142,6 @@ id,name,conference
 277,West Virginia,big-12-conference
 2182,Drexel,coastal-athletic-association
 2247,Georgia State,sun-belt-conference
-2441,New Haven,northeast-conference
 2115,Central Connecticut,northeast-conference
 84,Indiana,big-ten-conference
 399,UAlbany,america-east-conference
@@ -188,6 +191,7 @@ id,name,conference
 85,IU Indianapolis,horizon-league
 2724,Wichita State,american-conference
 2031,Little Rock,united-athletic-conference
+2815,Lindenwood,ohio-valley-conference
 309,Louisiana,sun-belt-conference
 2006,Akron,mid-american-conference
 189,Bowling Green,mid-american-conference
@@ -225,11 +229,13 @@ id,name,conference
 2545,SE Louisiana,southland-conference
 44,American University,patriot-league
 2539,San Francisco,west-coast-conference
+328,Utah State,pac-12-conference
 2350,Loyola Chicago,atlantic-10-conference
 2643,The Citadel,southern-conference
 2005,Air Force,mountain-west-conference
 23,San José State,mountain-west-conference
 2226,Florida Atlantic,american-conference
+2440,Nevada,mountain-west-conference
 257,Richmond,atlantic-10-conference
 218,Temple,american-conference
 79,Southern Illinois,missouri-valley-conference
@@ -258,7 +264,6 @@ id,name,conference
 2454,North Florida,atlantic-sun-conference
 2579,South Carolina,southeastern-conference
 2430,UNC Greensboro,southern-conference
-2440,Nevada,mountain-west-conference
 2523,Robert Morris,horizon-league
 2540,UC Santa Barbara,big-west-conference
 3084,Utah Valley,big-west-conference
@@ -287,8 +292,8 @@ id,name,conference
 2026,App State,sun-belt-conference
 2116,UCF,big-12-conference
 2900,St. Thomas,summit-league
-2368,Marist,metro-conference
 171,Columbia,ivy-league
+164,Rutgers,big-ten-conference
 2751,Wyoming,mountain-west-conference
 2502,Portland State,big-sky-conference
 331,Eastern Washington,big-sky-conference
@@ -297,7 +302,6 @@ id,name,conference
 2692,Weber State,big-sky-conference
 147,Montana State,big-sky-conference
 219,Pennsylvania,ivy-league
-2641,Texas Tech,big-12-conference
 2197,Eastern Illinois,ohio-valley-conference
 2737,Winthrop,big-south-conference
 98,Western Kentucky,conference-usa
@@ -312,7 +316,6 @@ id,name,conference
 135,Minnesota,big-ten-conference
 25,California,atlantic-coast-conference
 252,BYU,big-12-conference
-2504,Prairie View A&M,southwestern-athletic-conference
 288,Lipscomb,atlantic-sun-conference
 2619,Stony Brook,coastal-athletic-association
 2239,Cal State Fullerton,big-west-conference
@@ -331,6 +334,7 @@ id,name,conference
 2377,McNeese,southland-conference
 254,Utah,big-12-conference
 204,Oregon State,pac-12-conference
+202,Tulsa,american-conference
 2697,West Florida,atlantic-sun-conference
 198,Oral Roberts,summit-league
 145,Ole Miss,southeastern-conference
@@ -338,7 +342,6 @@ id,name,conference
 2277,Houston Christian,southland-conference
 2655,Tulane,american-conference
 48,Delaware,conference-usa
-328,Utah State,pac-12-conference
 350,UNC Wilmington,coastal-athletic-association
 2448,North Carolina A&T,coastal-athletic-association
 2603,Saint Joseph's,atlantic-10-conference
@@ -347,7 +350,6 @@ id,name,conference
 2166,Davidson,atlantic-10-conference
 5,UAB,american-conference
 2057,Belmont,missouri-valley-conference
-2815,Lindenwood,ohio-valley-conference
 2674,Valparaiso,missouri-valley-conference
 233,South Dakota,summit-league
 2352,Loyola Maryland,patriot-league
@@ -355,10 +357,8 @@ id,name,conference
 163,Princeton,ivy-league
 2344,Longwood,big-south-conference
 159,Dartmouth,ivy-league
-164,Rutgers,big-ten-conference
 2514,Quinnipiac,metro-conference
 2429,Charlotte,american-conference
-202,Tulsa,american-conference
 326,Texas State,pac-12-conference
 242,Rice,american-conference
 47,Howard,mid-eastern-athletic-conference
