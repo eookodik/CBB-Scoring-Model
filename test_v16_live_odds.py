@@ -24,23 +24,23 @@ def over(line, price):
 class AlternateOddsTests(unittest.TestCase):
     def test_fanduel_only_price_and_half_point_boundaries(self):
         event = {"bookmakers": [book("draftkings", [over(137, -110)]),
-                               book("fanduel", [over(136.5, -185), over(137.5, -110),
-                                                over(137, -186), over(136.49, -100),
+                               book("fanduel", [over(136.5, -165), over(137.5, -110),
+                                                over(137, -166), over(136.49, -100),
                                                 {"name": "Under", "point": 137, "price": -110}])]}
         offer = alternate_offer(event, 140)
         self.assertEqual((offer["provider"], offer["line"], offer["price"]), ("fanduel", 137.5, -110))
-        event["bookmakers"][1] = book("fanduel", [over(137, -186)])
+        event["bookmakers"][1] = book("fanduel", [over(137, -166)])
         self.assertIsNone(alternate_offer(event, 140))
         self.assertIsNone(alternate_offer({"bookmakers": [book("betrivers", [over(137, -110)])]}, 140))
         self.assertIsNone(alternate_offer({"bookmakers": [book("fanduel", [over(137.51, -110)])]}, 140))
-        self.assertEqual(alternate_offer({"bookmakers": [book("fanduel", [over(136.5, -185)])]}, 140)["price"], -185)
+        self.assertEqual(alternate_offer({"bookmakers": [book("fanduel", [over(136.5, -165)])]}, 140)["price"], -165)
 
     def test_fetch_event_odds_and_fail_closed_on_error(self):
         class Response(io.BytesIO):
             headers = {"x-requests-remaining": "42"}
         matched = {"1": {"event_id": "event1", "main_total": 140},
                    "2": {"event_id": "event2", "main_total": 150}}
-        data = {"id": "event1", "bookmakers": [book("fanduel", [over(137, -170)])]}
+        data = {"id": "event1", "bookmakers": [book("fanduel", [over(137, -160)])]}
         response = Response(json.dumps(data).encode())
         error = urllib.error.HTTPError("https://example.invalid", 429, "rate limit", {}, None)
         with patch.dict(os.environ, {"ODDS_API_KEY": "test-key"}), \

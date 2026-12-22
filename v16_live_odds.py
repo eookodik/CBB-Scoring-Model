@@ -47,7 +47,7 @@ def alternate_offer(event, main_total):
                 except (KeyError,ValueError,TypeError):
                     continue
                 if (math.isfinite(point) and math.isfinite(price) and
-                    abs(point-target)<=.5 and (price>=100 or -185<=price<=-100)):
+                    abs(point-target)<=.5 and (price>=100 or -165<=price<=-100)):
                     offers.append((abs(point-target),-price,point,price,market.get("last_update")))
         if offers:
             _,_,point,price,updated=min(offers)
@@ -60,7 +60,7 @@ def verified_alternate(odds):
         main=float(odds["main_total"])
         return (odds.get("alternate_verified") is True and odds.get("alternate_provider")=="fanduel"
                 and math.isfinite(main) and math.isfinite(line) and math.isfinite(price)
-                and abs(line-(main-3))<=.5 and (price>=100 or -185<=price<=-100))
+                and abs(line-(main-3))<=.5 and (price>=100 or -165<=price<=-100))
     except (KeyError,ValueError,TypeError):
         return False
 

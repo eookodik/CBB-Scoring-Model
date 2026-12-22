@@ -5,6 +5,22 @@ from v16_injuries import injury_flags,adjust_matchup
 from v16_rules import classify,band_rate,eligible,conference_status
 from v16_live_odds import verified_alternate
 
+def _num(v):
+    try:
+        v=float(v)
+    except (TypeError,ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+def quality_gates(row):
+    """Data-driven caps for STRONG LEAN / TOP PRIORITY; missing data fails closed."""
+    games=[_num(x) for x in row.get("di_games",[])]
+    tempos=[_num(x) for x in row.get("adj_tempos",[])]
+    sample_ok=len(games)==2 and all(g is not None and g>=8 for g in games)
+    tempo_ok=len(tempos)==2 and all(t is not None for t in tempos) and (
+        min(tempos)>=68.5 or (sum(tempos)>=138.0 and min(tempos)>=67.0))
+    return sample_ok,tempo_ok
+
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
     conf_status=conference_status(r.get("conferences",[]))
@@ -51,11 +67,17 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff,line=actual_line)
     if reason:tier=reason
     if not offered:tier="PASS"
-    if r["paper_track_only"] and tier=="STRONG LEAN":tier="LEAN"
+    sample_ok,tempo_ok=quality_gates(r)
+    r.update(sample_gate_met=sample_ok,tempo_gate_met=tempo_ok)
+    capped=r["paper_track_only"] or not sample_ok or not tempo_ok
+    if capped and tier=="STRONG LEAN":tier="LEAN"
+    if capped:r["priority_floor_met"]=False
     r["spread_cutoff"]=cutoff
     decision_reason=("NO_ALT_LINE" if not offered else
                      "PAPER_ONLY_"+defense_status if defense_status!="CLEAR" and tier=="LEAN" else
-                     "PAPER_ONLY_"+conf_status if r["paper_track_only"] and tier=="LEAN" else "")
+                     "PAPER_ONLY_"+conf_status if r["paper_track_only"] and tier=="LEAN" else
+                     "LOW_SAMPLE" if not sample_ok and tier=="LEAN" else
+                     "SLOW_TEMPO" if not tempo_ok and tier=="LEAN" else "")
     r.update(decision=tier,decision_reason=decision_reason,side=side,line=line,
              main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",
              market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),

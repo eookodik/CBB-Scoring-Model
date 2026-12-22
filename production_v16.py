@@ -7,6 +7,13 @@ from zoneinfo import ZoneInfo
 from v16_live_odds import fetch,match,fetch_alternates
 from v16_rules import offense_ranks,defense_ranks
 
+def di_games(t):
+    """Division I games played from Torvik ratings; None when unreported."""
+    for k in ("games","g"):
+        if t.get(k) is not None and pd.notna(t[k]):return float(t[k])
+    w,l=t.get("wins"),t.get("losses")
+    return float(w+l) if w is not None and l is not None and pd.notna(w) and pd.notna(l) else None
+
 def process_slate(rows,train,residuals,inputs,engine=None):
     out=[]
     for row in rows:
@@ -101,6 +108,8 @@ def main(engine=None):
                    offense_ranks=[ranks.get(i) for i in ids])
         if engine is None:
             row["conferences"]=[teams.get(i,{}).get("conf") for i in ids]
+            row["adj_tempos"]=[teams.get(i,{}).get("adj_tempo") for i in ids]
+            row["di_games"]=[di_games(teams.get(i,{})) for i in ids]
             row["adj_defenses"]=[teams.get(i,{}).get("adj_de") for i in ids]
             row["defense_ranks"]=[defensive_ranks.get(i) for i in ids]
             row.update(baseline_model_total=baseline_total,form_adjustment=form_adjustment,

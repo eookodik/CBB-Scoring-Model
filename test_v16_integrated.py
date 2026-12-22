@@ -32,6 +32,8 @@ class MarketAnchorTests(unittest.TestCase):
             "adj_offenses": [110.0, 110.0],
             "offense_ranks": [80, 90],
             "defense_ranks": [36, 90],
+            "adj_tempos": [70.0, 70.0],
+            "di_games": [10, 10],
             "conferences": ["ACC", "MAC"],
         }
         self.train = pd.DataFrame(columns=["edge", "win", "side"])
@@ -65,6 +67,22 @@ class MarketAnchorTests(unittest.TestCase):
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff,
                         verified(144.0, spread=1.0))
         self.assertEqual(pick["decision"], "PASS")
+
+    def test_sample_and_tempo_gates_cap_strong_lean(self):
+        odds = verified(140, spread=1)
+        base = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"]
+        for name, change, expected in [
+                ("few games", {"di_games": [10, 7]}, "LEAN"),
+                ("slow team", {"adj_tempos": [68.0, 69.0]}, "LEAN"),
+                ("combined ok", {"adj_tempos": [67.0, 71.0]}, base),
+                ("combined low", {"adj_tempos": [67.0, 70.9]}, "LEAN"),
+                ("below 67", {"adj_tempos": [66.9, 75.0]}, "LEAN"),
+                ("missing data", {"di_games": [None, 10]}, "LEAN")]:
+            with self.subTest(name):
+                pick = evaluate({**self.row, "team_ids": ["1", "2"], **change}, self.train, [], [], {}, self.tipoff, odds)
+                self.assertEqual(pick["decision"], expected)
+                if expected == "LEAN":
+                    self.assertFalse(pick["priority_floor_met"])
 
     def test_priority_floor_requires_both_actual_line_and_main_total(self):
         for main, line, expected in ((149.5, 146.5, True), (149.5, 146.0, False),
@@ -225,16 +243,16 @@ class MarketAnchorTests(unittest.TestCase):
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
         self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
                          ("PASS", "NO_ALT_LINE", "no"))
-        odds.update(alternate_verified=True, alternate_line=127.5, alternate_price=-185,
+        odds.update(alternate_verified=True, alternate_line=127.5, alternate_price=-160,
                     alternate_provider="betrivers")
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
         self.assertEqual((pick["decision"], pick["decision_reason"], pick["alt_offered"]),
                          ("PASS", "NO_ALT_LINE", "no"))
         odds["alternate_provider"] = "fanduel"
         pick = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
-        self.assertEqual((pick["line"], pick["price"], pick["alt_offered"]), (127.5, -185, "yes"))
+        self.assertEqual((pick["line"], pick["price"], pick["alt_offered"]), (127.5, -160, "yes"))
         self.assertAlmostEqual(pick["edge"], 10)
-        odds["alternate_price"] = -186
+        odds["alternate_price"] = -166
         self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS")
 
     def test_empty_or_missing_event_alternate_market_is_pass(self):
