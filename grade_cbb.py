@@ -19,6 +19,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 ET = ZoneInfo("America/New_York")
 DEPLOYED = datetime.fromisoformat("2026-12-12T20:45:46+00:00")
+DEFENSIVE_GATE_START = date(2026, 12, 23)
+DEFENSIVE_GATE_RULESET = "V16.1 Defensive-Gate Model"
 API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates="
 TIERS = ("TOP PRIORITY", "STRONG LEAN", "LEAN")
 DATE_PATH = re.compile(r"(?:^|/)(\d{4}-\d{2}-\d{2})/")
@@ -223,6 +225,7 @@ def make_picks(latest, events):
         picks.append(dict(date=day, game_id=game, matchup=matchup(row), tier=decision,
                           edge=row["edge"], buydown_total=row["buydown_total"], issued=issued.isoformat(),
                           start=row["start"], era=era(issued), source=path,
+                          ruleset=row.get("ruleset", ""),
                           paper_track_only=str(row.get("paper_track_only", "")).lower()=="true",
                           final_total="" if total is None else str(total),
                           result=result(total, Decimal(row["buydown_total"]))))
@@ -230,10 +233,10 @@ def make_picks(latest, events):
 
 
 def parse_tickets(readmes, latest):
-    # Match exact published names to the associated ESPN game, not fuzzy names.
+    # Competitor order can change between refreshes; match exact names unordered.
     by_name = {}
     for (day, game), (_, _, row) in latest.items():
-        key = (day, matchup(row))
+        key = (day, frozenset((row["team_a"], row["team_b"])))
         if key in by_name and by_name[key] != game:
             raise ValueError(f"Ambiguous archived matchup: {key}")
         by_name[key] = game
@@ -275,7 +278,7 @@ def parse_tickets(readmes, latest):
                     name, line_total = item.split(": Over ", 1)
                     line_total = line_total.split()[0]
                 if name is not None:
-                    game = by_name.get((day, name))
+                    game = by_name.get((day, frozenset(name.split(" @ "))))
                     if game is None:
                         raise ValueError(f"Unmatched parlay leg {name!r} in {path}")
                     legs.append((game, Decimal(line_total)))
@@ -303,7 +306,7 @@ def metrics(results):
     return f"{wins}-{losses}-{counts['PUSH']}", rate, counts["PENDING"]
 
 
-def render_section(title, picks, tickets, events):
+def render_section(title, picks, tickets, events, include_parlays=True):
     out = [f"### {title}", "", "| Selection | W-L-P | Win / hit rate | Pending |",
            "|---|---:|---:|---:|"]
     actionable = [p for p in picks if not p.get("paper_track_only", False)]
@@ -314,8 +317,10 @@ def render_section(title, picks, tickets, events):
     for name, group in groups:
         record, rate, pending = metrics(p["result"] for p in group)
         out.append(f"| {name} | {record} | {rate} | {pending} |")
-    record, rate, pending = metrics(grade_ticket(t, events) for t in tickets)
-    out += [f"| Published parlays | {record} | {rate} | {pending} |", ""]
+    if include_parlays:
+        record, rate, pending = metrics(grade_ticket(t, events) for t in tickets)
+        out.append(f"| Published parlays | {record} | {rate} | {pending} |")
+    out.append("")
     return out
 
 
@@ -341,6 +346,10 @@ def report(picks, tickets, events, today, offline):
     lines += render_section(f"Last 7 Days — {start} through {end}",
                             window(picks, start.isoformat(), end.isoformat()), window(tickets, start.isoformat(), end.isoformat()), events)
     lines += render_section("Season-to-Date — V16 Live Era", live_picks, live_tickets, events)
+    defensive_picks = [p for p in picks if p.get("ruleset") == DEFENSIVE_GATE_RULESET
+                       and p["date"] >= DEFENSIVE_GATE_START.isoformat()]
+    lines += render_section("V16.1 Defensive-Gate Model (Dec 23+) — Straight Picks",
+                            defensive_picks, [], events, include_parlays=False)
     lines += render_section("Season-to-Date — All-Time Total", season_picks, season_tickets, events)
     if len(season_picks) != len(picks) or len(season_tickets) != len(tickets):
         lines += render_section("All-Time — All Seasons", picks, tickets, events)
@@ -349,11 +358,12 @@ def report(picks, tickets, events, today, offline):
         lines += ["### Earlier games awaiting an ESPN final", ""]
         lines += [f"- {p['date']}: {p['matchup']} (ESPN {p['game_id']})" for p in unresolved]
         lines.append("")
-    lines += ["*Watchlist overlaps LEAN: raw edge 4.01–5.00 inclusive; it is not an additional pick.",
+    lines += ["*The 4.01–5.00 edge bucket overlaps the tier rows; it is not an additional pick.",
               "",
               "Win rate excludes pushes and pending games. Parlays are unique published tickets (same date, legs and buy-down lines deduplicated across refreshes); different ticket combinations remain separate. A losing leg loses the ticket, pushes reduce it, and all-push tickets are void. Unresolved tickets without a loss are pending.",
               "",
               "Straight picks use the latest model issue published before tip per date and matchup, including later PASS decisions. Paper-track Overs are graded separately from actionable picks. Markdown-only runs use publication time and displayed edges, and cannot reveal omitted PASS decisions. Published tickets retain their own lines and publication-time era, not the final straight-pick lines.",
+              "The V16.1 section includes only explicitly tagged new-rule issues from December 23 onward; earlier issues are not retrospectively reclassified. Parlays are not tracked separately for V16.1.",
               "",
               "V16 Live Era begins with the SOS/recent-form and market-anchored deployment at 2026-12-12 20:45:46 UTC (commit `1407b39`); earlier archived runs remain in All-Time. Results are model recommendations, not verified wagers; alternate lines were not verified.",
               ""]
@@ -378,11 +388,16 @@ def main():
     tickets = parse_tickets(readmes, latest)
     summary = report(picks, tickets, events, today, args.offline)
     fields = ["date", "game_id", "matchup", "tier", "edge", "buydown_total", "issued", "start",
-              "era", "source", "paper_track_only", "final_total", "result"]
+              "era", "source", "ruleset", "paper_track_only", "final_total", "result"]
     with (ROOT / "data/cbb_settled_log.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(picks)
+    with (ROOT / "data/v16_1_defensive_gate_log.csv").open("w", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(p for p in picks if p["ruleset"] == DEFENSIVE_GATE_RULESET
+                         and p["date"] >= DEFENSIVE_GATE_START.isoformat())
     (ROOT / "results/CBB_PERFORMANCE.md").write_text(summary)
     print(f"Graded {len(picks)} picks and {len(tickets)} unique published parlays.")
 

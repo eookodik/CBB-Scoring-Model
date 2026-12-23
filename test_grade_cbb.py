@@ -92,6 +92,29 @@ class GraderTests(unittest.TestCase):
         tickets[0]["legs"] = [("1", Decimal("135")), ("2", Decimal("135"))]
         self.assertEqual(grade.grade_ticket(tickets[0], {"1": event("1"), "2": event("2")}), "PUSH")
 
+    def test_parlay_matching_survives_competitor_order_reversal(self):
+        published = grade.timestamp("2026-12-16T15:00:00Z")
+        first = dict(row("2026-12-16T14:00:00Z"), team_a="Away", team_b="Home")
+        second = dict(first, game="2", team_a="Other", team_b="Visitor", team_ids="['30', '40']")
+        latest, _, _ = grade.read_archives([("results/2026-12-16/1/v16_today.csv",
+                                             published, csv_text([first, second]))])
+        text = ("## Parlays\n### Parlay #1\n"
+                "| 6 PM | Away @ Home | 138 | 135 | 140 | 5 | LEAN |\n"
+                "| 6 PM | Visitor @ Other | 138 | 134 | 140 | 5 | LEAN |\n")
+        tickets = grade.parse_tickets([("2026-12-16", "one", published, text)], latest)
+        self.assertEqual({game for game, _ in tickets[0]["legs"]}, {"1", "2"})
+
+    def test_new_ruleset_ledger_does_not_reclassify_historical_picks(self):
+        base = dict(game_id="1", matchup="Away @ Home", tier="LEAN", edge="4.5",
+                    era="V16 live", result="WIN")
+        picks = [dict(base, date="2026-12-23"),
+                 dict(base, date="2026-12-22", ruleset=grade.DEFENSIVE_GATE_RULESET),
+                 dict(base, date="2026-12-23", ruleset=grade.DEFENSIVE_GATE_RULESET, result="LOSS")]
+        summary = grade.report(picks, [], {}, date(2026, 12, 24), True)
+        section = summary.split("### V16.1 Defensive-Gate Model")[1].split("###")[0]
+        self.assertIn("| All picks | 0-1-0 | 0.0% | 0 |", section)
+        self.assertNotIn("Published parlays", section)
+
     def test_markdown_only_and_exact_watchlist_bounds(self):
         published = grade.timestamp("2026-12-16T15:00:00Z")
         text = ("## Selections\n| Matchup | Provider | Main total | Over -3 | Spread | Edge | Rating |\n"

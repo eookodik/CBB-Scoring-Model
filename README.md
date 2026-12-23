@@ -22,6 +22,8 @@ otherwise the pick is capped at LEAN. Either team in the national top 45 in
 Torvik AdjD caps the game at LEAN; the existing top-35 dual-defense paper-only
 rule remains active. TOP PRIORITY still requires main total >= 149.5 and raw
 edge from 3.5 through 4.0 inclusive.
+Otherwise qualifying edges from 4.01 through 5.00 are STRONG LEAN; edges
+above 5.00 remain LEAN.
 
 V16 subtracts defensive suppression penalties after the 75/25 model/market
 blend, before calculating edge: 3.5 points for a road offense with 3PAr >= 42.0%,
@@ -41,4 +43,6 @@ matched event ID and selected alternate quote.
 Run `python grade_cbb.py` with full Git history to fetch ESPN scores and update
 the deduplicated ledger and performance report. Use `--offline` to grade using
 the repository's archived ESPN scoreboards instead. The grading workflow runs at
-8:15 AM Eastern, adjusting its UTC schedule for daylight saving time.
+8:15 AM Eastern, adjusting its UTC schedule for daylight saving time. The
+separate `data/v16_1_defensive_gate_log.csv` includes only explicitly tagged
+V16.1 issues from December 23 onward, not earlier December 23 predictions.

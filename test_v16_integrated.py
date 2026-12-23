@@ -13,7 +13,7 @@ import pandas as pd
 import production_v16
 from v16_integrated import evaluate, tickets
 from v16_live_odds import fetch_alternates
-from v16_rules import conference_status, defense_ranks
+from v16_rules import classify, conference_status, defense_ranks
 
 
 def verified(main, **kwargs):
@@ -93,6 +93,34 @@ class MarketAnchorTests(unittest.TestCase):
                 self.assertEqual(pick["decision"], expected)
                 if expected == "LEAN":
                     self.assertFalse(pick["priority_floor_met"])
+
+    def test_promoted_edge_boundaries_and_quality_gates(self):
+        for edge, expected in ((4.0, "STRONG LEAN"), (4.009, "LEAN"),
+                               (4.01, "STRONG LEAN"), (5.0, "STRONG LEAN"),
+                               (5.001, "LEAN")):
+            with self.subTest(edge=edge):
+                self.assertEqual(classify(edge, 0, 0, line=0)[0], expected)
+        base = {**self.row, "score_a": 76.0, "score_b": 76.0}
+        cases = [
+            ({}, verified(150, spread=1), "STRONG LEAN"),
+            ({"defense_ranks": [45, 90]}, verified(150, spread=1), "LEAN"),
+            ({"di_games": [7, 10]}, verified(150, spread=1), "LEAN"),
+            ({"adj_tempos": [66, 70]}, verified(150, spread=1), "LEAN"),
+            ({"free_throw_rates": [31, 32]}, verified(150, spread=1), "LEAN"),
+            ({"conferences": ["MAC", "MAC"]}, verified(150, spread=1), "LEAN"),
+            ({"three_point_rates": []}, verified(150, spread=1), "PASS"),
+            ({}, verified(150, spread=12), "PASS_SPREAD"),
+        ]
+        outside = verified(149.5, spread=1)
+        outside["alternate_line"] = 146.0
+        score = (150.5 - .25 * 149.5) / 1.5
+        cases.append(({"score_a": score, "score_b": score}, outside, "LEAN"))
+        cases.append(({"score_a": 77.0, "score_b": 77.0}, verified(150, spread=1), "LEAN"))
+        for change, odds, expected in cases:
+            with self.subTest(change=change, odds=odds):
+                pick = evaluate({**base, **change}, self.train, [], [], {}, self.tipoff, odds)
+                self.assertEqual(pick["decision"], expected)
+                self.assertEqual(pick["ruleset"], "V16.1 Defensive-Gate Model")
 
     def test_single_elite_defense_boundary_caps_both_high_tiers(self):
         for ranks in ([45, 90], [90, 45], [46, 90]):

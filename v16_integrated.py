@@ -49,6 +49,7 @@ def defensive_suppression(row):
 
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
+    r["ruleset"]="V16.1 Defensive-Gate Model"
     conf_status=conference_status(r.get("conferences",[]))
     defense=r.get("defense_ranks",[])
     valid_defense=(len(defense)==2 and all(x is not None and np.isfinite(x) and x>0 for x in defense))

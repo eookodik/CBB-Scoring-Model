@@ -13,8 +13,8 @@ When the user says “Today's NCAAB picks”, “College basketball picks”, or
 - Absolute pregame spread must be below 12.0, or below 26.0 if either team is nationally top 25 in Torvik AdjO. Missing or ambiguous market: PASS pending verification.
 - PASS when either team has Torvik AdjO below 102.0 and projected matchup tempo is below 67.5. Missing or incomplete current ratings or national rankings: PASS pending verification.
 - Edge = V16 adjusted projected total minus bought-down total.
-- STRONG LEAN: 3.0 through 4.0 inclusive.
-- LEAN: 2.0 inclusive to below 3.0, or above 4.0. No maximum edge cap.
+- STRONG LEAN: 3.0 through 4.0 or 4.01 through 5.0 inclusive, subject to all gates.
+- LEAN: 2.0 inclusive to below 3.0, above 4.0 to below 4.01, or above 5.0. No maximum edge cap.
 - PASS: edge below 2.0.
 - A matchup needs at least one Torvik conference of ACC, B10, B12, SEC, BE, MWC, A10, WCC or Amer for real-money selections. Other matchups are capped at LEAN and paper-track only; missing conference data also fails closed to paper tracking. Paper-track games are excluded from parlays.
 - When both teams rank top 35 nationally by Torvik AdjD (lower is better), cap the game at LEAN and paper-track only. Missing or incomplete current defensive rankings also require paper tracking.
@@ -35,7 +35,7 @@ Daily automation is configured at 15:00 and 21:00 UTC (10 AM and 4 PM EST / 11 A
 Every individual pick, shortlist and parlay leg must include scheduled tip-off time in Eastern Time (ET). Read the published dated v16_today.csv start timestamp if the README omits it. Preserve chronological slate order and show confidence rank separately. Never invent missing times.
 
 ## Mandatory presentation and parlay ranking (supersedes older reporting format)
-TOP PRIORITY is a display-only subdivision of underlying STRONG LEAN for raw edge 3.5 through 4.0 inclusive and the stated total floors; other STRONG LEAN games remain STRONG LEAN. LEAN remains 2.0 to below 3.0 or above 4.0.
+TOP PRIORITY is a display-only subdivision of underlying STRONG LEAN for raw edge 3.5 through 4.0 inclusive and the stated total floors; other qualifying STRONG LEAN games include edges 4.01 through 5.0. LEAN remains 2.0 to below 3.0, above 4.0 to below 4.01, or above 5.0.
 Every actionable table and parlay uses exactly: Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Decision. Mark DraftKings fallback (DK). Section 1 priority and strong leans; section 2 ranked parlays; section 3 secondary leans. Omit PASS and started games from actionable tables; retain in dated ledger. Filter again against current ET when retrieving.
 Parlays are tier-pure, TOP PRIORITY first, then STRONG LEAN, then LEAN; rank within tier by existing historical band rate. Two to four legs, no forced singleton, strict zero team/game overlap across tickets. Display every leg's decision and chronological tip time. Preserve morning archives for grading. No guarantee of independence or wins.
 

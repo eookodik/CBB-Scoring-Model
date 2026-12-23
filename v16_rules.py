@@ -49,7 +49,7 @@ def classify(total,market,spread,spread_cutoff=12,line=None):
     if not all(np.isfinite(v) for v in (total,market,spread)):return "PASS",None,None
     line=market-3 if line is None else line
     edge=total-line
-    tier="PASS" if abs(spread)>=spread_cutoff or edge<2 else "STRONG LEAN" if 3<=edge<=4 else "LEAN"
+    tier="PASS" if abs(spread)>=spread_cutoff or edge<2 else "STRONG LEAN" if 3<=edge<=4 or 4.01<=edge<=5 else "LEAN"
     return tier,"OVER",line
 
 def band_rate(edge):
