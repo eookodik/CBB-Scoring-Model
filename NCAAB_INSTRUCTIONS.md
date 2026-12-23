@@ -18,7 +18,10 @@ When the user says “Today's NCAAB picks”, “College basketball picks”, or
 - PASS: edge below 2.0.
 - A matchup needs at least one Torvik conference of ACC, B10, B12, SEC, BE, MWC, A10, WCC or Amer for real-money selections. Other matchups are capped at LEAN and paper-track only; missing conference data also fails closed to paper tracking. Paper-track games are excluded from parlays.
 - When both teams rank top 35 nationally by Torvik AdjD (lower is better), cap the game at LEAN and paper-track only. Missing or incomplete current defensive rankings also require paper tracking.
-- TOP PRIORITY additionally requires a verified actual buy-down total of at least 146.5 and a main total of at least 149.5. Below either floor, otherwise eligible STRONG LEAN games remain STRONG LEAN.
+- Either team ranked top 45 nationally in AdjD caps the game at LEAN / PASS, never STRONG LEAN or TOP PRIORITY.
+- After model/market blending, subtract 3.5 points if the road offense has 3PAr >= 42.0%, 3.0 points for each offense with 3PAr >= 40.0% facing a top-50 opponent 3P% defense, and 2.5 points if the home defense ranks top 50 in forced TO%. Penalties stack; neutral sites have no road or home-turnover penalty. Missing suppression inputs require PASS; invalid or stale national factor snapshots stop publication.
+- STRONG LEAN / TOP PRIORITY require combined offensive FTR >= 64.0 percentage points and verified actual buy-down total from 146.5 through 155.5 inclusive; otherwise cap at LEAN / PASS.
+- TOP PRIORITY additionally requires a main total of at least 149.5. Below that main-total floor, otherwise eligible STRONG LEAN games remain STRONG LEAN.
 - Both teams bottom quartile adjusted offensive efficiency: subtract 3 combined points.
 - Parlays: 2–4 Over legs, prioritize STRONG LEAN then historical edge-band win rate; no forced legs or duplicate games/teams across tickets.
 

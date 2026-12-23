@@ -21,16 +21,45 @@ def quality_gates(row):
         min(tempos)>=68.5 or (sum(tempos)>=138.0 and min(tempos)>=67.0))
     return sample_ok,tempo_ok
 
+def defensive_suppression(row):
+    """Rates use percentage points; arrays follow team_ids, not ESPN venue order."""
+    values={}
+    for key in ("three_point_rates","def_three_pct","def_three_ranks",
+                "def_to_rates","def_to_ranks","free_throw_rates"):
+        values[key]=[_num(v) for v in row.get(key,[])]
+        upper=300 if key=="free_throw_rates" else 100
+        if (len(values[key])!=2 or any(v is None or v<0 or
+                (v<1 if key.endswith("ranks") else v>=upper) for v in values[key])):
+            return 0.0,False,"MISSING_DEFENSIVE_INPUTS",{}
+    venues=row.get("venues",[])
+    neutral=row.get("neutral_site",False)
+    if not neutral and (len(venues)!=2 or venues.count("away")!=1 or venues.count("home")!=1):
+        return 0.0,False,"MISSING_VENUE",{}
+    road=0.0
+    turnovers=0.0
+    if not neutral:
+        road=3.5 if values["three_point_rates"][venues.index("away")]>=42 else 0.0
+        turnovers=2.5 if values["def_to_ranks"][venues.index("home")]<=50 else 0.0
+    perimeter=3.0*sum(values["three_point_rates"][i]>=40 and
+                      values["def_three_ranks"][1-i]<=50 for i in range(2))
+    combined_ftr=sum(values["free_throw_rates"])
+    details=dict(road_three_penalty=road,perimeter_penalty=perimeter,
+                 home_turnover_penalty=turnovers,combined_ftr=combined_ftr)
+    return road+perimeter+turnovers,combined_ftr>=64,"COMPLETE",details
+
 def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     r=dict(row)
     conf_status=conference_status(r.get("conferences",[]))
     defense=r.get("defense_ranks",[])
     valid_defense=(len(defense)==2 and all(x is not None and np.isfinite(x) and x>0 for x in defense))
     defense_status=("UNKNOWN" if not valid_defense else
-                    "ELITE_DUAL_DEFENSE" if all(x<=35 for x in defense) else "CLEAR")
+                    "ELITE_DUAL_DEFENSE" if all(x<=35 for x in defense) else
+                    "ELITE_SINGLE_DEFENSE" if any(x<=45 for x in defense) else "CLEAR")
+    penalty,ftr_ok,suppression_status,details=defensive_suppression(r)
     r.update(conference_status=conf_status,defense_status=defense_status,
-             paper_track_only=conf_status!="MAJOR" or defense_status!="CLEAR",
-             priority_floor_met=False)
+             paper_track_only=conf_status!="MAJOR" or defense_status in ("UNKNOWN","ELITE_DUAL_DEFENSE"),
+             priority_floor_met=False,defensive_penalty=penalty,ftr_gate_met=ftr_ok,
+             suppression_status=suppression_status,**details)
     a,b=r["team_ids"]
     flags=injury_flags(injuries,tipoff,minutes)
     flags=[f for f in flags if f["team_id"] in (str(a),str(b))]
@@ -54,30 +83,40 @@ def evaluate(row,train,residuals,injuries,minutes,tipoff,odds):
     market=float(odds["main_total"])
     if not np.isfinite(raw_total) or raw_total<=0 or not np.isfinite(market) or market<=0:
         raise ValueError("V16 model total and sportsbook main total must be finite and positive before market anchoring")
-    anchored_total=.75*raw_total+.25*market
+    blended_total=.75*raw_total+.25*market
+    anchored_total=blended_total-penalty
+    if anchored_total<=0:
+        raise ValueError("Defensive penalties exceed the projected total")
     scale=anchored_total/raw_total
     sa,sb=sa*scale,sb*scale
-    r.update(score_a=sa,score_b=sb,total=anchored_total)
+    r.update(score_a=sa,score_b=sb,total=anchored_total,market_blended_total=blended_total)
     r["model_minus3"]=anchored_total-3
     r["margin_proxy"]=abs(sa-sb)
     cutoff=26.0 if len(ranks)==2 and all(x is not None and np.isfinite(x) and x>0 for x in ranks) and min(ranks)<=25 else 12.0
     offered=verified_alternate(odds)
     actual_line=float(odds["alternate_line"]) if offered else market-3
-    r["priority_floor_met"]=bool(offered and market>=149.5 and actual_line>=146.5)
+    line_ok=146.5<=actual_line<=155.5
+    r["buydown_gate_met"]=line_ok
+    r["priority_floor_met"]=bool(offered and market>=149.5 and line_ok)
     tier,side,line=classify(anchored_total,market,spread,spread_cutoff=cutoff,line=actual_line)
     if reason:tier=reason
+    if suppression_status!="COMPLETE":tier="PASS"
     if not offered:tier="PASS"
     sample_ok,tempo_ok=quality_gates(r)
     r.update(sample_gate_met=sample_ok,tempo_gate_met=tempo_ok)
-    capped=r["paper_track_only"] or not sample_ok or not tempo_ok
+    capped=(r["paper_track_only"] or defense_status!="CLEAR" or not sample_ok
+            or not tempo_ok or not ftr_ok or not line_ok)
     if capped and tier=="STRONG LEAN":tier="LEAN"
     if capped:r["priority_floor_met"]=False
     r["spread_cutoff"]=cutoff
     decision_reason=("NO_ALT_LINE" if not offered else
-                     "PAPER_ONLY_"+defense_status if defense_status!="CLEAR" and tier=="LEAN" else
+                     suppression_status if suppression_status!="COMPLETE" else
+                     ("PAPER_ONLY_" if r["paper_track_only"] else "")+defense_status if defense_status!="CLEAR" and tier=="LEAN" else
                      "PAPER_ONLY_"+conf_status if r["paper_track_only"] and tier=="LEAN" else
                      "LOW_SAMPLE" if not sample_ok and tier=="LEAN" else
-                     "SLOW_TEMPO" if not tempo_ok and tier=="LEAN" else "")
+                     "SLOW_TEMPO" if not tempo_ok and tier=="LEAN" else
+                     "LOW_FTR" if not ftr_ok and tier=="LEAN" else
+                     "BUYDOWN_OUT_OF_RANGE" if not line_ok and tier=="LEAN" else "")
     r.update(decision=tier,decision_reason=decision_reason,side=side,line=line,
              main_total=market,buydown_total=actual_line,spread=spread,market_status="MATCHED",
              market_provider=odds.get("provider","unknown"),market_updated=odds.get("market_updated"),

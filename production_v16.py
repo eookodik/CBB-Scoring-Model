@@ -5,7 +5,21 @@ import os
 from v16_integrated import evaluate,tickets
 from zoneinfo import ZoneInfo
 from v16_live_odds import fetch,match,fetch_alternates
-from v16_rules import offense_ranks,defense_ranks
+from v16_rules import offense_ranks,defense_ranks,rating_ranks
+
+def suppression_factors(factors):
+    """Validate fractional Torvik inputs and compute full-population defensive ranks."""
+    factors=factors.copy()
+    for column,upper in (("fg3a_rate",1),("opp_fg3_pct",1),("opp_tov_pct",1),("ft_rate",3)):
+        if column not in factors:
+            raise ValueError("Missing Torvik suppression column: "+column)
+        values=pd.to_numeric(factors[column],errors="coerce")
+        if not (np.isfinite(values)&(values>0)&(values<upper)).all():
+            raise ValueError("Invalid Torvik suppression rates: "+column)
+        factors[column]=values
+    factors["def_three_rank"]=factors.team_id.astype(str).map(rating_ranks(factors,"opp_fg3_pct",True))
+    factors["def_to_rank"]=factors.team_id.astype(str).map(rating_ranks(factors,"opp_tov_pct",False))
+    return factors
 
 def di_games(t):
     """Division I games played from Torvik ratings; None when unreported."""
@@ -59,20 +73,22 @@ def main(engine=None):
             raise ValueError("Current Torvik ratings unavailable for V17")
         if not ranks:
             raise ValueError("Complete Torvik ranks unavailable for V17")
-        factors=con.execute("""SELECT f.*, t.team_id
+    factors=con.execute("""SELECT f.*, t.team_id
             FROM ext.torvik_four_factors f JOIN ext.team_seasons t
               ON f.season=t.season AND f.team=t.torvik_team
             WHERE f.season=?""", [season]).df()
-        factors["as_of_date"]=pd.to_datetime(factors["as_of_date"])
-        if factors.empty or factors.as_of_date.isna().any():
-            raise ValueError("Torvik four-factor snapshot missing or undated")
-        factor_date=factors.as_of_date.max()
-        if factor_date > pd.Timestamp(today) or (pd.Timestamp(today)-factor_date).days>3:
-            raise ValueError("Torvik four-factor snapshot is stale or future-dated")
-        factors=factors[factors.as_of_date==factor_date]
-        if len(factors)<350 or factors.team_id.isna().any() or not factors.team_id.is_unique:
-            raise ValueError("Torvik four-factor snapshot is incomplete or has duplicate teams")
-        factors=factors.set_index(factors.team_id.astype(str)).to_dict("index")
+    factors["as_of_date"]=pd.to_datetime(factors["as_of_date"])
+    if factors.empty or factors.as_of_date.isna().any():
+        raise ValueError("Torvik four-factor snapshot missing or undated")
+    factor_date=factors.as_of_date.max()
+    if factor_date > pd.Timestamp(today) or (pd.Timestamp(today)-factor_date).days>3:
+        raise ValueError("Torvik four-factor snapshot is stale or future-dated")
+    factors=factors[factors.as_of_date==factor_date]
+    if len(factors)<350 or factors.team_id.isna().any() or not factors.team_id.is_unique:
+        raise ValueError("Torvik four-factor snapshot is incomplete or has duplicate teams")
+    if engine is None:
+        factors=suppression_factors(factors)
+    factors=factors.set_index(factors.team_id.astype(str)).to_dict("index")
     l=r[["adj_oe","adj_de","adj_tempo"]].mean()
     teams=r.set_index(r.team_id.astype(str)).to_dict("index")
     box=pd.read_csv("model/team_box.csv",dtype={"team":str,"game":str,"opponent":str})
@@ -107,6 +123,14 @@ def main(engine=None):
         row.update(adj_offenses=[teams.get(i,{}).get("adj_oe") for i in ids],
                    offense_ranks=[ranks.get(i) for i in ids])
         if engine is None:
+            row.update(venues=[t.get("homeAway") for t in cs],
+                       neutral_site=bool(c.get("neutralSite",False)),
+                       factor_date=str(factor_date.date()))
+            for output,column in (("three_point_rates","fg3a_rate"),("def_three_pct","opp_fg3_pct"),
+                                  ("def_to_rates","opp_tov_pct"),("free_throw_rates","ft_rate"),
+                                  ("def_three_ranks","def_three_rank"),("def_to_ranks","def_to_rank")):
+                multiplier=1 if output.endswith("ranks") else 100
+                row[output]=[factors[i][column]*multiplier if i in factors else None for i in ids]
             row["conferences"]=[teams.get(i,{}).get("conf") for i in ids]
             row["adj_tempos"]=[teams.get(i,{}).get("adj_tempo") for i in ids]
             row["di_games"]=[di_games(teams.get(i,{})) for i in ids]
