@@ -2,24 +2,12 @@
   "usage": {
     "status": "OK",
     "events": 9,
-    "credits_remaining": "16701",
-    "credits_used": "3299",
+    "credits_remaining": "16659",
+    "credits_used": "3341",
     "credits_last": "2",
-    "captured_at": "2026-12-23T16:57:23.089917+00:00"
+    "captured_at": "2026-12-23T19:13:57.897989+00:00"
   },
   "matches": [
-    {
-      "game": "401920874",
-      "team_a": "Wagner Seahawks",
-      "team_b": "NJIT Highlanders",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401928827",
-      "team_a": "Robert Morris Colonials",
-      "team_b": "Ohio Bobcats",
-      "status": "MATCHED"
-    },
     {
       "game": "401920578",
       "team_a": "UConn Huskies",
@@ -65,52 +53,23 @@
   ],
   "alternates": [
     {
-      "game": "401920874",
-      "status": "OFFERED",
-      "event_id": "c5b1174bdca532ceb0d71703e9d99fcb",
-      "offer": {
-        "line": 127.5,
-        "price": -154.0,
-        "provider": "fanduel",
-        "updated": "2026-12-23T16:57:15Z"
-      },
-      "credits_remaining": "16700"
-    },
-    {
-      "game": "401928827",
-      "status": "OFFERED",
-      "event_id": "cd2bcb6ae9f9859c55a181aef0ea047d",
-      "offer": {
-        "line": 146.5,
-        "price": -152.0,
-        "provider": "fanduel",
-        "updated": "2026-12-23T16:56:40Z"
-      },
-      "credits_remaining": "16699"
-    },
-    {
       "game": "401920578",
-      "status": "OFFERED",
+      "status": "NO_ALT_LINE",
       "event_id": "421553b70393fe0baa93a7183df6d592",
-      "offer": {
-        "line": 142.5,
-        "price": -158.0,
-        "provider": "fanduel",
-        "updated": "2026-12-23T16:56:44Z"
-      },
-      "credits_remaining": "16698"
+      "offer": null,
+      "credits_remaining": "16658"
     },
     {
       "game": "401929173",
       "status": "OFFERED",
       "event_id": "f90ab791968432700ab792d579fad387",
       "offer": {
-        "line": 160.5,
+        "line": 159.5,
         "price": -152.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T16:57:12Z"
+        "updated": "2026-12-23T19:13:47Z"
       },
-      "credits_remaining": "16697"
+      "credits_remaining": "16657"
     },
     {
       "game": "401920576",
@@ -120,35 +79,35 @@
         "line": 143.5,
         "price": -154.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T16:56:50Z"
+        "updated": "2026-12-23T19:13:15Z"
       },
-      "credits_remaining": "16696"
+      "credits_remaining": "16656"
     },
     {
       "game": "401917589",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "d04896219d57dc57b3b2e237fcec9223",
-      "offer": null,
-      "credits_remaining": "16695"
+      "offer": {
+        "line": 164.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-23T19:12:57Z"
+      },
+      "credits_remaining": "16655"
     },
     {
       "game": "401911194",
       "status": "NO_ALT_LINE",
       "event_id": "eb0ecf30584c1b24bc08a8b7cbbfbeb0",
       "offer": null,
-      "credits_remaining": "16694"
+      "credits_remaining": "16654"
     },
     {
       "game": "401920577",
-      "status": "OFFERED",
+      "status": "NO_ALT_LINE",
       "event_id": "4d1d26810af86a4006a39dbc32458ed2",
-      "offer": {
-        "line": 138.5,
-        "price": -158.0,
-        "provider": "fanduel",
-        "updated": "2026-12-23T16:56:27Z"
-      },
-      "credits_remaining": "16693"
+      "offer": null,
+      "credits_remaining": "16653"
     },
     {
       "game": "401921738",
@@ -158,9 +117,9 @@
         "line": 142.5,
         "price": -158.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T16:57:15Z"
+        "updated": "2026-12-23T19:13:18Z"
       },
-      "credits_remaining": "16692"
+      "credits_remaining": "16652"
     }
   ]
 }
