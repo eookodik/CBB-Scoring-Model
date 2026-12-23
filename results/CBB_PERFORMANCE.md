@@ -1,6 +1,6 @@
 # CBB Performance
 
-Score source: ESPN men's college basketball archived scoreboard snapshots (offline).
+Score source: ESPN men's college basketball scoreboard API.
 As of 2026-12-23 ET. Last completed slate: 2026-12-22.
 
 ### Last Night — 2026-12-22
@@ -37,16 +37,16 @@ As of 2026-12-23 ET. Last completed slate: 2026-12-22.
 | LEAN | 40-29-0 | 58.0% | 2 |
 | 4.01–5.00 Watchlist* | 13-3-0 | 81.2% | 0 |
 | Paper-track only | 7-2-0 | 77.8% | 0 |
-| Published parlays | 11-53-0 | 17.2% | 1 |
+| Published parlays | 11-53-0 | 17.2% | 2 |
 
 ### V16.1 Defensive-Gate Model (Dec 23+) — Straight Picks
 
 | Selection | W-L-P | Win / hit rate | Pending |
 |---|---:|---:|---:|
-| All picks | 0-0-0 | N/A | 0 |
+| All picks | 0-0-0 | N/A | 2 |
 | TOP PRIORITY | 0-0-0 | N/A | 0 |
 | STRONG LEAN | 0-0-0 | N/A | 0 |
-| LEAN | 0-0-0 | N/A | 0 |
+| LEAN | 0-0-0 | N/A | 2 |
 | 4.01–5.00 Watchlist* | 0-0-0 | N/A | 0 |
 | Paper-track only | 0-0-0 | N/A | 0 |
 
@@ -60,7 +60,7 @@ As of 2026-12-23 ET. Last completed slate: 2026-12-22.
 | LEAN | 49-32-0 | 60.5% | 2 |
 | 4.01–5.00 Watchlist* | 16-3-0 | 84.2% | 0 |
 | Paper-track only | 7-2-0 | 77.8% | 0 |
-| Published parlays | 17-70-0 | 19.5% | 1 |
+| Published parlays | 17-70-0 | 19.5% | 2 |
 
 *The 4.01–5.00 edge bucket overlaps the tier rows; it is not an additional pick.
 
