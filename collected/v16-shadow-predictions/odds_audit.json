@@ -2,10 +2,10 @@
   "usage": {
     "status": "OK",
     "events": 9,
-    "credits_remaining": "16659",
-    "credits_used": "3341",
+    "credits_remaining": "16650",
+    "credits_used": "3350",
     "credits_last": "2",
-    "captured_at": "2026-12-23T19:13:57.897989+00:00"
+    "captured_at": "2026-12-23T19:17:35.680203+00:00"
   },
   "matches": [
     {
@@ -57,7 +57,7 @@
       "status": "NO_ALT_LINE",
       "event_id": "421553b70393fe0baa93a7183df6d592",
       "offer": null,
-      "credits_remaining": "16658"
+      "credits_remaining": "16649"
     },
     {
       "game": "401929173",
@@ -67,9 +67,9 @@
         "line": 159.5,
         "price": -152.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T19:13:47Z"
+        "updated": "2026-12-23T19:17:18Z"
       },
-      "credits_remaining": "16657"
+      "credits_remaining": "16648"
     },
     {
       "game": "401920576",
@@ -79,9 +79,9 @@
         "line": 143.5,
         "price": -154.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T19:13:15Z"
+        "updated": "2026-12-23T19:16:37Z"
       },
-      "credits_remaining": "16656"
+      "credits_remaining": "16647"
     },
     {
       "game": "401917589",
@@ -91,23 +91,23 @@
         "line": 164.5,
         "price": -152.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T19:12:57Z"
+        "updated": "2026-12-23T19:16:34Z"
       },
-      "credits_remaining": "16655"
+      "credits_remaining": "16646"
     },
     {
       "game": "401911194",
       "status": "NO_ALT_LINE",
       "event_id": "eb0ecf30584c1b24bc08a8b7cbbfbeb0",
       "offer": null,
-      "credits_remaining": "16654"
+      "credits_remaining": "16645"
     },
     {
       "game": "401920577",
       "status": "NO_ALT_LINE",
       "event_id": "4d1d26810af86a4006a39dbc32458ed2",
       "offer": null,
-      "credits_remaining": "16653"
+      "credits_remaining": "16644"
     },
     {
       "game": "401921738",
@@ -117,9 +117,9 @@
         "line": 142.5,
         "price": -158.0,
         "provider": "fanduel",
-        "updated": "2026-12-23T19:13:18Z"
+        "updated": "2026-12-23T19:17:06Z"
       },
-      "credits_remaining": "16652"
+      "credits_remaining": "16643"
     }
   ]
 }
