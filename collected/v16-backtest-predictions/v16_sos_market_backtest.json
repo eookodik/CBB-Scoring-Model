@@ -1,16 +1,16 @@
 {
-  "games": 2206,
+  "games": 2215,
   "date_range": {
     "from": "2026-11-02",
-    "through": "2026-12-22"
+    "through": "2026-12-23"
   },
   "rating_data_source": "DuckDB-derived Torvik daily ratings materialized by this workflow run",
   "market_source": "DraftKings opening main total",
   "market_timing_note": "ESPN-reported opening totals; historical availability timing was not independently verified.",
-  "market_join_coverage": 0.9995468962392388,
+  "market_join_coverage": 0.9995487364620939,
   "sos_strength_quartile_cutoffs": {
-    "low_max": 0.45819358557029644,
-    "high_min": 0.6529782238665608
+    "low_max": 0.4582033550404411,
+    "high_min": 0.6534254600169158
   },
   "filters": "No conference, spread, or game-total exclusions; OVER picks require edge >= 2.",
   "coverage": {
@@ -55,64 +55,64 @@
     ],
     "lowest_main_total_quartile": {
       "main_total_at_most": 143.5,
-      "games": 652,
+      "games": 655,
       "old_v16": {
-        "games": 652,
-        "over_picks": 340,
-        "wins": 190,
-        "losses": 150,
+        "games": 655,
+        "over_picks": 342,
+        "wins": 191,
+        "losses": 151,
         "pushes": 0,
-        "win_rate": 0.5588235294117647
+        "win_rate": 0.5584795321637427
       },
       "sos_recent_market_anchored_v16": {
-        "games": 652,
-        "over_picks": 227,
+        "games": 655,
+        "over_picks": 228,
         "wins": 132,
-        "losses": 95,
+        "losses": 96,
         "pushes": 0,
-        "win_rate": 0.5814977973568282
+        "win_rate": 0.5789473684210527
       }
     }
   },
   "old_v16": {
     "all": {
-      "games": 2206,
-      "over_picks": 1231,
-      "wins": 731,
-      "losses": 500,
+      "games": 2215,
+      "over_picks": 1237,
+      "wins": 735,
+      "losses": 502,
       "pushes": 0,
-      "win_rate": 0.5938261575954509
+      "win_rate": 0.5941794664510913
     },
     "low_sos": {
-      "games": 552,
-      "over_picks": 321,
-      "wins": 211,
+      "games": 554,
+      "over_picks": 322,
+      "wins": 212,
       "losses": 110,
       "pushes": 0,
-      "win_rate": 0.6573208722741433
+      "win_rate": 0.6583850931677019
     },
     "high_sos": {
-      "games": 552,
-      "over_picks": 312,
-      "wins": 181,
+      "games": 554,
+      "over_picks": 314,
+      "wins": 183,
       "losses": 131,
       "pushes": 0,
-      "win_rate": 0.5801282051282052
+      "win_rate": 0.5828025477707006
     },
-    "absolute_win_rate_gap_pp": 7.719266714593809,
+    "absolute_win_rate_gap_pp": 7.558254539700126,
     "parity_status": "GAP_EXCEEDS_5PP"
   },
   "sos_recent_market_anchored_v16": {
     "all": {
-      "games": 2206,
-      "over_picks": 1131,
-      "wins": 664,
-      "losses": 467,
+      "games": 2215,
+      "over_picks": 1135,
+      "wins": 666,
+      "losses": 469,
       "pushes": 0,
-      "win_rate": 0.5870910698496905
+      "win_rate": 0.586784140969163
     },
     "low_sos": {
-      "games": 552,
+      "games": 554,
       "over_picks": 282,
       "wins": 164,
       "losses": 118,
@@ -120,14 +120,14 @@
       "win_rate": 0.5815602836879432
     },
     "high_sos": {
-      "games": 552,
+      "games": 554,
       "over_picks": 269,
-      "wins": 155,
-      "losses": 114,
+      "wins": 156,
+      "losses": 113,
       "pushes": 0,
-      "win_rate": 0.5762081784386617
+      "win_rate": 0.5799256505576208
     },
-    "absolute_win_rate_gap_pp": 0.5352105249281536,
+    "absolute_win_rate_gap_pp": 0.1634633130322416,
     "parity_status": "WITHIN_5PP"
   },
   "method": {

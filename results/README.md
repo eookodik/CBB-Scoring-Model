@@ -1,6 +1,6 @@
 # Latest slate run
 
-[2026-12-24 — run 51535859863](2026-12-24/51535859863/README.md)
+[2026-12-24 — run 51662688915](2026-12-24/51662688915/README.md)
 
 ## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)
 
@@ -16,9 +16,9 @@
 
 ## Live odds audit
 API status: OK
-- events: 1
-- credits_remaining: 16249
-- credits_used: 3751
+- events: 5
+- credits_remaining: 16208
+- credits_used: 3792
 - credits_last: 2
 
 Started games retained in the dated daily ledger, not actionable tables.
