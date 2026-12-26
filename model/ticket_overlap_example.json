@@ -1,20 +1,20 @@
 {
   "ticket_count": 3,
   "exposure": {
-    "ASU": 1,
-    "HC": 1,
-    "TAMCC": 3,
+    "ETAM": 1,
     "WM": 1,
-    "FGCU": 3,
+    "ASU": 1,
     "PENN": 3,
     "AAM": 2,
-    "ETAM": 1,
+    "TAMCC": 3,
+    "HC": 1,
+    "FGCU": 3,
     "IND": 2
   },
   "shared_all": [
+    "PENN",
     "TAMCC",
-    "FGCU",
-    "PENN"
+    "FGCU"
   ],
   "pairwise": [
     {
