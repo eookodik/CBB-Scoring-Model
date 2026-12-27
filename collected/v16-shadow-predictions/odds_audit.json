@@ -1,11 +1,11 @@
 {
   "usage": {
     "status": "OK",
-    "events": 5,
-    "credits_remaining": "15354",
-    "credits_used": "4646",
+    "events": 14,
+    "credits_remaining": "14882",
+    "credits_used": "5118",
     "credits_last": "2",
-    "captured_at": "2026-12-26T19:24:03.243077+00:00"
+    "captured_at": "2026-12-27T00:40:55.362735+00:00"
   },
   "matches": [],
   "alternates": []
