@@ -1,7 +1,7 @@
 # CBB Performance
 
 Score source: ESPN men's college basketball scoreboard API.
-As of 2026-12-26 ET. Last completed slate: 2026-12-23.
+As of 2026-12-27 ET. Last completed slate: 2026-12-23.
 
 ### Last Night — 2026-12-23
 
