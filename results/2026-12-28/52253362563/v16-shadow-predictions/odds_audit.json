@@ -1,0 +1,150 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 16,
+    "credits_remaining": "14363",
+    "credits_used": "5637",
+    "credits_last": "2",
+    "captured_at": "2026-12-28T08:06:16.871033+00:00"
+  },
+  "matches": [
+    {
+      "game": "401911388",
+      "team_a": "Old Dominion Monarchs",
+      "team_b": "Charleston Southern Buccaneers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921041",
+      "team_a": "Ole Miss Rebels",
+      "team_b": "Jackson State Tigers",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401911400",
+      "team_a": "Kentucky Wildcats",
+      "team_b": "Gardner-Webb Runnin' Bulldogs",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921138",
+      "team_a": "Texas Tech Red Raiders",
+      "team_b": "Mississippi Valley State Delta Devils",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917946",
+      "team_a": "Central Arkansas Bears",
+      "team_b": "Stetson Hatters",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906799",
+      "team_a": "Mississippi State Bulldogs",
+      "team_b": "Campbell Fighting Camels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921814",
+      "team_a": "LSU Tigers",
+      "team_b": "Washington State Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922258",
+      "team_a": "Tarleton State Texans",
+      "team_b": "West Florida Argonauts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906814",
+      "team_a": "Oklahoma Sooners",
+      "team_b": "UL Monroe Warhawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909749",
+      "team_a": "Arizona Wildcats",
+      "team_b": "Incarnate Word Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924726",
+      "team_a": "Washington Huskies",
+      "team_b": "Cornell Big Red",
+      "status": "MATCHED"
+    }
+  ],
+  "alternates": [
+    {
+      "game": "401911388",
+      "status": "NO_ALT_LINE",
+      "event_id": "b0d271e9ede8a6cbda8abe843811259f",
+      "offer": null,
+      "credits_remaining": "14362"
+    },
+    {
+      "game": "401921041",
+      "status": "NO_ALT_LINE",
+      "event_id": "1c01d567fb86e496895ccc9337c1f16f",
+      "offer": null,
+      "credits_remaining": "14361"
+    },
+    {
+      "game": "401911400",
+      "status": "NO_ALT_LINE",
+      "event_id": "d326057374497f1602ae8d72ef618254",
+      "offer": null,
+      "credits_remaining": "14360"
+    },
+    {
+      "game": "401917946",
+      "status": "NO_ALT_LINE",
+      "event_id": "a356d27c94681d440ff9b7d7b815acdf",
+      "offer": null,
+      "credits_remaining": "14359"
+    },
+    {
+      "game": "401906799",
+      "status": "NO_ALT_LINE",
+      "event_id": "6e25088f50cd8557f2fbf145a870ad55",
+      "offer": null,
+      "credits_remaining": "14358"
+    },
+    {
+      "game": "401921814",
+      "status": "NO_ALT_LINE",
+      "event_id": "5842eba937740ae02ed257b67881dc26",
+      "offer": null,
+      "credits_remaining": "14357"
+    },
+    {
+      "game": "401922258",
+      "status": "NO_ALT_LINE",
+      "event_id": "187caecaf091f8458d10647c13cb7c38",
+      "offer": null,
+      "credits_remaining": "14356"
+    },
+    {
+      "game": "401906814",
+      "status": "NO_ALT_LINE",
+      "event_id": "7fefbb55e86ca0d1c686e91830da7017",
+      "offer": null,
+      "credits_remaining": "14355"
+    },
+    {
+      "game": "401909749",
+      "status": "NO_ALT_LINE",
+      "event_id": "d98dd78f86ea6c6296b9191a1f193391",
+      "offer": null,
+      "credits_remaining": "14354"
+    },
+    {
+      "game": "401924726",
+      "status": "NO_ALT_LINE",
+      "event_id": "05df94b23600bcb58539bac252393ba0",
+      "offer": null,
+      "credits_remaining": "14353"
+    }
+  ]
+}
