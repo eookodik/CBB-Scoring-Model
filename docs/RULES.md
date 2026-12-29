@@ -26,14 +26,17 @@ healthy. These impact coefficients are assumptions, not empirically calibrated.
 
 The requested line is the main total minus three. Only an exact matching
 alternate Over quote is used; unavailable quotes are PASS and have no inferred
-price or edge. Win probability is the normal CDF of
-`(projection - line) / 11.5`; edge is the difference between win probability
-and the American-odds implied probability, in percentage points. TOP PRIORITY
-requires edge at least 4.5 and win probability at least 58%; STRONG LEAN
-requires edge from 3.0 to below 4.5 and win probability at least 55%; otherwise
-the decision is PASS. There is no upper edge cap or spread veto.
+price or probability edge. Point edge is the projection minus the buy-down line
+in points. Win probability is the normal CDF of `(projection - line) / 11.5`;
+probability edge is win probability minus the American-odds implied probability,
+in percentage points. The legacy `edge` field retains that probability edge.
+TOP PRIORITY requires point edge at least 5.0 and win probability at least 62%;
+STRONG LEAN requires point edge from 3.5 to below 5.0 and win probability at
+least 58%. Both require American odds of -165 or better; otherwise the
+decision is PASS. There is no upper point-edge cap or spread veto.
 
-The mobile slate shows only PLAYs; the full audit and daily JSON contain every
+The mobile slate shows only upcoming unstarted PLAYs in chronological order;
+the full audit and daily JSON contain every
 evaluated game. Injury labels distinguish confirmed OUT starters from doubtful
 or unknown status. History records evaluation
 snapshots; scorecard settlement uses the latest pre-tip snapshot per game and

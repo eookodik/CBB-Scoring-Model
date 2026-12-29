@@ -174,11 +174,14 @@ def compact_reason(row):
     if names and unknown:
         label += "; status unknown"
     pace = fmt(row.get("pace"))
-    edge = f"{float(row['edge']):+.1f}" if row.get("edge") is not None else "—"
-    return f"{label} | {pace} tempo, {edge} edge"
+    point_edge = f"{float(row['point_edge']):+.1f} pts" if row.get("point_edge") is not None else "— pts"
+    prob_edge = row.get("prob_edge", row.get("edge"))
+    probability = f"{float(prob_edge):+.1f}% edge" if prob_edge is not None else "—% edge"
+    return f"{label} | {pace} tempo, {point_edge} ({probability})"
 
 
-def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), school_names=None):
+def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), school_names=None, *, now=None):
+    now = now if now is not None else datetime.now(timezone.utc)
     counts = scorecard(history, legacy_path)
     lines = ["# CBB Slate", "", "## PLAY vs. PASS Performance Scorecard", "",
              "| Decision | Wins | Losses | Pushes |", "|---|---:|---:|---:|"]
@@ -210,7 +213,8 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
     active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
-              and r.get("decision") == "PLAY" and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN")]
+              and r.get("decision") == "PLAY" and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN")
+              and timestamp(r["start"]) > now]
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() == today])
     lines += ["", "## Upcoming CBB Slate (Next 72 Hours)", ""]
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() > today], upcoming=True)
@@ -219,7 +223,7 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
 
 def render_audit(rows):
     fields = ("game", "start", "issued", "team_a", "team_b", "status", "score_a", "score_b",
-              "pace", "total", "line", "price", "alternate_provider", "edge", "win_pct",
+              "pace", "total", "line", "price", "alternate_provider", "point_edge", "prob_edge", "edge", "win_pct",
               "tier", "decision", "reason", "injury_status", "injury_impacts")
     lines = ["# Full CBB Slate Audit", "", "Every evaluated game; detailed records are in [daily_slate.json](daily_slate.json).", "",
              "| " + " | ".join(fields) + " |", "| " + " | ".join("---" for _ in fields) + " |"]
@@ -315,7 +319,7 @@ def main():
         school_names = {row["id"]: row["name"] for row in csv.DictReader(f)}
     write_history(history_path, history, rows)
     (ROOT / "daily_slate.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
-    (ROOT / "README.md").write_text(render(rows, history, today, school_names=school_names))
+    (ROOT / "README.md").write_text(render(rows, history, today, school_names=school_names, now=now))
     (ROOT / "full_audit.md").write_text(render_audit(rows))
 
 

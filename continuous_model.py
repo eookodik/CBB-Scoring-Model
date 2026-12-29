@@ -57,10 +57,21 @@ def implied_probability(price):
     return 100 / (price + 100) if price > 0 else -price / (-price + 100)
 
 
+def grade(point_edge, win_pct, price):
+    if price < -165:
+        return "PASS"
+    if point_edge >= 5 and win_pct >= 62:
+        return "TOP PRIORITY"
+    if 3.5 <= point_edge < 5 and win_pct >= 58:
+        return "STRONG LEAN"
+    return "PASS"
+
+
 def evaluate(row, odds, injuries):
-    """Apply injuries, market anchor, spread curve and probability-based grading."""
+    """Apply injuries, market anchor, spread curve and point/probability grading."""
     result = dict(row, side="OVER", decision="PASS", tier="PASS",
-                  win_pct=None, edge=None, price=None, line=None)
+                  win_pct=None, edge=None, point_edge=None, prob_edge=None,
+                  price=None, line=None)
     if result.get("status") in ("cancelled", "postponed"):
         result["reason"] = "Game " + result["status"]
         return result
@@ -88,7 +99,7 @@ def evaluate(row, odds, injuries):
                   total=anchored, main_total=market, spread=spread,
                   line=market-3, market_provider=odds.get("provider"))
     win = .5 * (1 + math.erf((anchored - (market-3)) / (11.5 * math.sqrt(2))))
-    result["win_pct"] = 100 * win
+    result.update(win_pct=100 * win, point_edge=anchored - result["line"])
     offer = odds.get("exact_alternate")
     if not offer:
         result["reason"] = "Exact buy-down quote unavailable"
@@ -96,10 +107,9 @@ def evaluate(row, odds, injuries):
     if float(offer["line"]) != market-3:
         raise ValueError("Alternate quote does not match buy-down line")
     price = float(offer["price"])
-    edge = 100 * (win - implied_probability(price))
-    tier = ("TOP PRIORITY" if edge >= 4.5 and win >= .58 else
-            "STRONG LEAN" if 3 <= edge < 4.5 and win >= .55 else "PASS")
-    result.update(price=price, edge=edge, tier=tier,
+    prob_edge = 100 * (win - implied_probability(price))
+    tier = grade(result["point_edge"], result["win_pct"], price)
+    result.update(price=price, edge=prob_edge, prob_edge=prob_edge, tier=tier,
                   decision="PLAY" if tier != "PASS" else "PASS",
                   alternate_provider=offer["provider"])
     result["reason"] = f"{row['pace']:.1f} tempo; {anchored:.1f} projection"

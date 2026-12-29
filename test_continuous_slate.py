@@ -2,7 +2,6 @@ import csv
 import io
 import json
 import math
-from statistics import NormalDist
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -65,7 +64,8 @@ def test_probability_and_smooth_spread_no_upper_downgrade():
     high = model.evaluate(row, odds, {})
     assert high["decision"] == "PLAY"
     assert high["tier"] == "TOP PRIORITY"
-    assert high["edge"] > 4.5
+    assert high["point_edge"] == pytest.approx(18)
+    assert high["prob_edge"] == pytest.approx(high["edge"])
     assert high["win_pct"] == pytest.approx(100*.5*(1+math.erf((155-137)/(11.5*math.sqrt(2)))))
     for spread in (11.5, 12, 12.01, 20, 30):
         result = model.evaluate(row, dict(odds, spread=spread), {})
@@ -74,23 +74,32 @@ def test_probability_and_smooth_spread_no_upper_downgrade():
     unknown = model.evaluate(row, dict(odds, exact_alternate=None), {})
     assert unknown["decision"] == "PASS"
     assert unknown["edge"] is None and unknown["price"] is None
+    assert unknown["point_edge"] == pytest.approx(18)
 
 
-@pytest.mark.parametrize(("win", "edge", "expected"), [
-    (.581, 4.6, "TOP PRIORITY"), (.579, 4.6, "PASS"),
-    (.56, 4.4, "STRONG LEAN"), (.551, 3.1, "STRONG LEAN"),
-    (.549, 3.1, "PASS"), (.56, 2.9, "PASS"),
+@pytest.mark.parametrize(("point_edge", "win_pct", "price", "expected"), [
+    (5, 62, -165, "TOP PRIORITY"),
+    (5.1, 61.99, -165, "PASS"),
+    (5, 62, -165.01, "PASS"),
+    (4.999, 62, -165, "STRONG LEAN"),
+    (3.5, 58, -165, "STRONG LEAN"),
+    (3.499, 80, -110, "PASS"),
+    (3.5, 57.99, -110, "PASS"),
+    (3.5, 58, -166, "PASS"),
+    (8, 80, 110, "TOP PRIORITY"),
 ])
-def test_probability_tier_thresholds(win, edge, expected):
-    line = 137
-    anchored = line + 11.5 * NormalDist().inv_cdf(win)
-    score = (anchored - .25 * 140) / 1.5
-    implied = win - edge / 100
-    price = -100 * implied / (1 - implied) if implied >= .5 else 100 * (1-implied) / implied
+def test_point_edge_tier_thresholds(point_edge, win_pct, price, expected):
+    assert model.grade(point_edge, win_pct, price) == expected
+
+
+def test_high_probability_edge_does_not_replace_point_edge():
+    row = dict(team_ids=["1", "2"], score_a=69., score_b=69., pace=70.)
     odds = dict(main_total=140, spread=0,
-                exact_alternate=dict(line=line, price=price, provider="fanduel"))
-    result = model.evaluate(dict(team_ids=["1", "2"], score_a=score, score_b=score, pace=70), odds, {})
-    assert result["tier"] == expected
+                exact_alternate=dict(line=137, price=1000, provider="fanduel"))
+    result = model.evaluate(row, odds, {})
+    assert result["point_edge"] == pytest.approx(1.5)
+    assert result["prob_edge"] > 40
+    assert result["tier"] == result["decision"] == "PASS"
 
 
 def test_injury_parser_roles_and_adjustments():
@@ -169,9 +178,10 @@ def test_started_final_upcoming_reporting_and_history():
     assert [r["game"] for r in rows] == ["started", "upcoming"]
     assert rows[0]["reason"] == "preserved"
     assert rows[1]["decision"] == "PASS"
-    text = slate.render(rows, [], now.astimezone(slate.ET).date(), Path("/nonexistent"))
+    text = slate.render(rows, [], now.astimezone(slate.ET).date(), Path("/nonexistent"), now=now)
     assert text.index("PLAY vs. PASS") < text.index("Today's Over") < text.index("Upcoming CBB")
-    assert text.count("Away @ Home") == 1
+    assert "Away @ Home" not in text
+    assert "| started |" in slate.render_audit(rows)
     assert "No qualifying upcoming CBB Over plays." in text
     assert all(len(line.split("|")) == 7 for line in text.splitlines() if "Away @ Home" in line)
     with tempfile.TemporaryDirectory() as directory:
@@ -222,36 +232,40 @@ def test_main_exports_every_evaluated_game_and_settles_history():
 
 
 def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
-    today = datetime(2026, 12, 29, tzinfo=slate.ET).date()
+    now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
+    today = now.astimezone(slate.ET).date()
     def row(game, start, decision="PLAY", **kwargs):
         return dict(game=game, start=start, team_a="Maine Black Bears",
                     team_b="Brown Bears", team_a_short="Maine", team_b_short="Brown",
                     team_ids=["1", "2"], status="active", decision=decision,
                     tier="TOP PRIORITY" if decision == "PLAY" else "PASS",
                     reason="No reported starter impacts; verbose projection",
-                    pace=71.4, edge=4.8, injury_status="OK", injury_impacts={},
+                    pace=71.4, point_edge=5.4, prob_edge=11.2, edge=11.2,
+                    injury_status="OK", injury_impacts={},
                     line=140, price=-110, alternate_provider="book", **kwargs)
     early = row("early", "2026-12-29T22:00:00Z")
     late = row("late", "2026-12-30T00:00:00Z")
     upcoming = row("upcoming", "2026-12-31T00:00:00Z")
     passed = row("passed", "2026-12-29T23:00:00Z", "PASS")
-    text = slate.render([late, passed, upcoming, early], [], today, Path("/nonexistent"))
+    started = row("started", "2026-12-29T20:59:00Z")
+    at_tip = row("at_tip", now.isoformat())
+    text = slate.render([late, passed, upcoming, early, started, at_tip], [], today, Path("/nonexistent"), now=now)
     today_text, future_text = text.split("## Upcoming CBB Slate (Next 72 Hours)")
     assert today_text.index("5:00 PM") < today_text.index("7:00 PM")
     assert "Dec 30 7:00 PM" in future_text
     assert text.count("Maine @ Brown") == 3
     assert "Black Bears" not in text and "verbose projection" not in text
-    assert "Full rosters &#124; 71.4 tempo, +4.8 edge" in text
+    assert "Full rosters &#124; 71.4 tempo, +5.4 pts (+11.2% edge)" in text
     assert all("<br" not in line.lower() and len(line.split("|")) == 7
                for line in text.splitlines() if "Maine @ Brown" in line)
-    audit = slate.render_audit([late, passed, upcoming, early])
-    assert all(f"| {game} |" in audit for game in ("early", "late", "passed", "upcoming"))
+    audit = slate.render_audit([late, passed, upcoming, early, started, at_tip])
+    assert all(f"| {game} |" in audit for game in ("early", "late", "passed", "upcoming", "started", "at_tip"))
     assert "verbose projection" in audit and "| PASS |" in audit
-    empty = slate.render([passed, upcoming], [], today, Path("/nonexistent"))
+    empty = slate.render([passed, upcoming], [], today, Path("/nonexistent"), now=now)
     assert "No qualifying CBB Over plays on today's slate." in empty
     assert empty.count("Maine @ Brown") == 1
     early["team_a_short"] = "Maine<br>Black\nBears"
-    sanitized = slate.render([early], [], today, Path("/nonexistent"))
+    sanitized = slate.render([early], [], today, Path("/nonexistent"), now=now)
     assert "Maine Black Bears @ Brown" in sanitized
     assert "<br>" not in sanitized
 
@@ -264,8 +278,8 @@ def test_compact_reason_only_labels_confirmed_out_starters():
     roles = {("1", p): [dict(starter=True, points=10, assists=0, blocks=0, steals=0)]
              for p in ("a", "b")}
     impacts = espn_injuries.adjustments(records, roles)
-    row = dict(injury_status="OK", injury_impacts=impacts, pace=72.1, edge=5.3)
-    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown | 72.1 tempo, +5.3 edge"
+    row = dict(injury_status="OK", injury_impacts=impacts, pace=72.1, point_edge=5.3, prob_edge=7.1)
+    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown | 72.1 tempo, +5.3 pts (+7.1% edge)"
     assert "Brown" not in slate.compact_reason(row)
     row["injury_impacts"] = {}
     row["injury_status"] = "UNAVAILABLE"
