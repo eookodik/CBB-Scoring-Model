@@ -101,7 +101,7 @@ Historical PLAY includes graded legacy selections; legacy PASS results are unava
 | Dec 30 2:00 PM | Temple Owls @ Rice Owls | 88.5 | 85.5 | 174.1 | Over — | — | — | PASS | PASS | No reported starter impacts; Market unavailable |
 | Dec 30 2:00 PM | Army Black Knights @ Holy Cross Crusaders | 68.3 | 66.5 | 134.9 | Over — | — | — | PASS | PASS | No reported starter impacts; Market unavailable |
 | Dec 30 2:00 PM | Boston University Terriers @ Loyola Maryland Greyhounds | 84.3 | 56.4 | 140.7 | Over — | — | — | PASS | PASS | No reported starter impacts; Market unavailable |
-| Dec 30 2:00 PM | Stanford Cardinal @ Notre Dame Fighting Irish | 71.9 | 76.5 | 148.4 | Over 138.5 | — | 80.5 | PASS | PASS | No reported starter impacts; Exact buy-down quote unavailable |
+| Dec 30 2:00 PM | Stanford Cardinal @ Notre Dame Fighting Irish | 71.8 | 76.4 | 148.1 | Over 137.5 | — | 82.2 | PASS | PASS | No reported starter impacts; Exact buy-down quote unavailable |
 | Dec 30 4:00 PM | Oregon Ducks @ Ohio State Buckeyes | 82.8 | 89.8 | 172.6 | Over 154.5 | — | 94.2 | PASS | PASS | No reported starter impacts; Exact buy-down quote unavailable |
 | Dec 30 4:00 PM | Lafayette Leopards @ Navy Midshipmen | 74.9 | 68.2 | 143.1 | Over — | — | — | PASS | PASS | No reported starter impacts; Market unavailable |
 | Dec 30 4:00 PM | Seton Hall Pirates @ DePaul Blue Demons | 62.1 | 62.7 | 124.8 | Over 126.5 | — | 44.3 | PASS | PASS | No reported starter impacts; Exact buy-down quote unavailable |
