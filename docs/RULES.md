@@ -33,7 +33,9 @@ requires edge at least 4.5 and win probability at least 58%; STRONG LEAN
 requires edge from 3.0 to below 4.5 and win probability at least 55%; otherwise
 the decision is PASS. There is no upper edge cap or spread veto.
 
-The daily JSON contains every evaluated game. History records evaluation
+The mobile slate shows only PLAYs; the full audit and daily JSON contain every
+evaluated game. Injury labels distinguish confirmed OUT starters from doubtful
+or unknown status. History records evaluation
 snapshots; scorecard settlement uses the latest pre-tip snapshot per game and
 ESPN final scores. Legacy graded actionable selections are included in PLAY,
 but legacy PASS outcomes are unavailable. Missing market lines cannot be

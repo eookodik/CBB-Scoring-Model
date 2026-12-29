@@ -1,6 +1,7 @@
 """Publish the continuous CBB slate from structured data feeds."""
 import csv
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -18,6 +19,7 @@ from v16_live_odds import fetch, fetch_exact_alternates, match
 ET = ZoneInfo("America/New_York")
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates="
 ROOT = Path("results")
+SCHOOLS = Path("model/schools.csv")
 HISTORY_FIELDS = ("game", "start", "issued", "team_a", "team_b", "side", "line",
                   "price", "total", "edge", "win_pct", "tier", "decision", "final_total", "result")
 
@@ -84,6 +86,8 @@ def game_row(event, now):
     away = next(c for c in competitors if c.get("homeAway") == "away")
     return dict(game=str(event["id"]), start=event["date"], issued=now.isoformat(),
                 team_a=away["team"]["displayName"], team_b=home["team"]["displayName"],
+                team_a_short=away["team"].get("location") or away["team"].get("shortDisplayName") or away["team"]["displayName"],
+                team_b_short=home["team"].get("location") or home["team"].get("shortDisplayName") or home["team"]["displayName"],
                 team_ids=[str(away["team"]["id"]), str(home["team"]["id"])],
                 status=event_status(event))
 
@@ -146,40 +150,83 @@ def scorecard(history, legacy_path=Path("data/cbb_settled_log.csv")):
     return counts
 
 
-def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv")):
+def clean(value):
+    return re.sub(r"<br\s*/?>|[\r\n]+", " ", str(value), flags=re.IGNORECASE).replace("|", "&#124;")
+
+
+def fmt(value, digits=1):
+    return f"{float(value):.{digits}f}" if value is not None and value != "" else "—"
+
+
+def compact_reason(row):
+    impacts = list(row.get("injury_impacts", {}).values())
+    names = [name for impact in impacts for name in impact.get("out_players", [])]
+    unknown = (row.get("injury_status") != "OK" or
+               any(impact.get("unknown") or impact.get("doubtful_players") or
+                   (impact.get("players") and "out_players" not in impact)
+                   for impact in impacts))
+    def short_name(name):
+        parts = str(name).split()
+        return "".join(part[0] + "." for part in parts[:-1]) + parts[-1] if parts else ""
+
+    label = "OUT: " + ",".join(short_name(name) for name in names) if names else (
+        "Starter status unknown" if unknown else "Full rosters")
+    if names and unknown:
+        label += "; status unknown"
+    pace = fmt(row.get("pace"))
+    edge = f"{float(row['edge']):+.1f}" if row.get("edge") is not None else "—"
+    return f"{label} | {pace} tempo, {edge} edge"
+
+
+def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), school_names=None):
     counts = scorecard(history, legacy_path)
     lines = ["# CBB Slate", "", "## PLAY vs. PASS Performance Scorecard", "",
              "| Decision | Wins | Losses | Pushes |", "|---|---:|---:|---:|"]
     for decision, c in counts.items():
         lines.append(f"| {decision} | {c['WIN']} | {c['LOSS']} | {c['PUSH']} |")
-    lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.", "",
+    lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.",
+              "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
-    header = ["| Start ET | Matchup | Away | Home | Total | Pick / Odds | Edge | Win % | Tier | Decision | Reason |",
-              "|---|---|---:|---:|---:|---|---:|---:|---|---|---|"]
+    header = ["| Start ET | Matchup | Pick / Odds | Tier | Reason |",
+              "|---|---|---|---|---|"]
+    school_names = school_names or {}
 
-    def clean(value):
-        return str(value).replace("|", "/").replace("\n", " ").replace("\r", " ")
-
-    def fmt(value, digits=1):
-        return f"{float(value):.{digits}f}" if value is not None and value != "" else "—"
-
-    def table(group):
+    def table(group, upcoming=False):
+        if not group:
+            return ["No qualifying upcoming CBB Over plays." if upcoming else
+                    "No qualifying CBB Over plays on today's slate."]
         result = header.copy()
         for r in sorted(group, key=lambda x: timestamp(x["start"])):
-            start = timestamp(r["start"]).astimezone(ET).strftime("%b %d %I:%M %p").replace(" 0", " ")
+            local = timestamp(r["start"]).astimezone(ET)
+            start = local.strftime("%b %d " if upcoming else "") + local.strftime("%I:%M %p").lstrip("0")
+            start = start.replace(" 0", " ")
             pick = f"Over {fmt(r.get('line'))}"
             if r.get("price") is not None:
                 pick += f" ({float(r['price']):+.0f}, {r.get('alternate_provider', '')})"
-            cells = [start, r["team_a"] + " @ " + r["team_b"], fmt(r.get("score_a")),
-                     fmt(r.get("score_b")), fmt(r.get("total")), pick,
-                     fmt(r.get("edge")), fmt(r.get("win_pct")), r.get("tier", "PASS"),
-                     r.get("decision", "PASS"), str(r.get("reason", ""))[:110]]
+            ids = r.get("team_ids", ["", ""])
+            away = school_names.get(str(ids[0])) or r.get("team_a_short") or r["team_a"]
+            home = school_names.get(str(ids[1])) or r.get("team_b_short") or r["team_b"]
+            cells = [start, away + " @ " + home, pick, r["tier"], compact_reason(r)]
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
-    active = [r for r in rows if r.get("status") != "final"]
+    active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
+              and r.get("decision") == "PLAY" and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN")]
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() == today])
     lines += ["", "## Upcoming CBB Slate (Next 72 Hours)", ""]
-    lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() > today])
+    lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() > today], upcoming=True)
+    return "\n".join(lines) + "\n"
+
+
+def render_audit(rows):
+    fields = ("game", "start", "issued", "team_a", "team_b", "status", "score_a", "score_b",
+              "pace", "total", "line", "price", "alternate_provider", "edge", "win_pct",
+              "tier", "decision", "reason", "injury_status", "injury_impacts")
+    lines = ["# Full CBB Slate Audit", "", "Every evaluated game; detailed records are in [daily_slate.json](daily_slate.json).", "",
+             "| " + " | ".join(fields) + " |", "| " + " | ".join("---" for _ in fields) + " |"]
+    for row in sorted(rows, key=lambda r: timestamp(r["start"])):
+        values = [json.dumps(row[field], ensure_ascii=False) if isinstance(row.get(field), (dict, list))
+                  else row.get(field, "") for field in fields]
+        lines.append("| " + " | ".join(clean(value if value is not None else "") for value in values) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -195,7 +242,8 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
             continue
         row = game_row(event, now)
         if start <= now and row["game"] in old:
-            row = dict(old[row["game"]], status=status)
+            row = dict(old[row["game"]], status=status,
+                       team_a_short=row["team_a_short"], team_b_short=row["team_b_short"])
             if status in ("cancelled", "postponed"):
                 row.update(decision="PASS", tier="PASS", reason="Game " + status)
             rows.append(row)
@@ -263,9 +311,12 @@ def main():
     prior_path = ROOT / "daily_slate.json"
     prior = json.loads(prior_path.read_text()) if prior_path.exists() else []
     rows = build_slate(slate_events, prior, now, teams, league, sos, factors, matched, impacts, injury_status)
+    with SCHOOLS.open(newline="") as f:
+        school_names = {row["id"]: row["name"] for row in csv.DictReader(f)}
     write_history(history_path, history, rows)
     (ROOT / "daily_slate.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
-    (ROOT / "README.md").write_text(render(rows, history, today))
+    (ROOT / "README.md").write_text(render(rows, history, today, school_names=school_names))
+    (ROOT / "full_audit.md").write_text(render_audit(rows))
 
 
 if __name__ == "__main__":

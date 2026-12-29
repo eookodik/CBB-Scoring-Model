@@ -10,7 +10,8 @@
 This repository is dedicated to college basketball and is separate from the NBA, NHL and NFL models.
 
 The [continuous Overs model and data rules](docs/RULES.md) describe the
-published slate. `results/daily_slate.json` includes every evaluated game and
+published slate. `results/README.md` shows only qualifying plays;
+`results/full_audit.md` and `results/daily_slate.json` include every evaluated game and
 `results/history_log.csv` records evaluation snapshots. Run
 `python continuous_slate.py` with `ODDS_API_KEY` set to refresh them. ESPN
 injuries and exact FanDuel/DraftKings alternate quotes are structured feeds;

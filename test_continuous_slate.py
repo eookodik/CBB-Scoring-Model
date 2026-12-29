@@ -171,8 +171,9 @@ def test_started_final_upcoming_reporting_and_history():
     assert rows[1]["decision"] == "PASS"
     text = slate.render(rows, [], now.astimezone(slate.ET).date(), Path("/nonexistent"))
     assert text.index("PLAY vs. PASS") < text.index("Today's Over") < text.index("Upcoming CBB")
-    assert text.count("Away @ Home") == 2
-    assert all(len(line.split("|")) == 13 for line in text.splitlines() if "Away @ Home" in line)
+    assert text.count("Away @ Home") == 1
+    assert "No qualifying upcoming CBB Over plays." in text
+    assert all(len(line.split("|")) == 7 for line in text.splitlines() if "Away @ Home" in line)
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "history.csv"
         history = []
@@ -189,6 +190,9 @@ def test_main_exports_every_evaluated_game_and_settles_history():
     now = datetime.now(timezone.utc)
     sos, teams, factors, league = fixtures()
     games = [event("a", now+timedelta(hours=1)), event("b", now+timedelta(hours=2))]
+    for game in games:
+        for competitor in game["competitions"][0]["competitors"]:
+            competitor["team"]["displayName"] += " Tigers"
     box = pd.DataFrame(columns=["date", "team", "game", "opponent"])
     odds = {"a": dict(main_total=130, spread=15,
                       exact_alternate=dict(line=127, price=-110, provider="fanduel"))}
@@ -201,12 +205,68 @@ def test_main_exports_every_evaluated_game_and_settles_history():
          patch.object(slate.espn_injuries, "fetch", return_value=[]), \
          patch.object(slate, "fetch", return_value=([], {"status": "OK"})), \
          patch.object(slate, "match", return_value=(odds, [])), \
-         patch.object(slate, "fetch_exact_alternates", return_value=[]):
+         patch.object(slate, "fetch_exact_alternates", return_value=[]), \
+         patch.object(slate, "SCHOOLS", Path(directory) / "schools.csv"):
+        slate.SCHOOLS.write_text("id,name\n1,Away\n2,Home\n")
         slate.main()
         rows = json.loads((Path(directory) / "daily_slate.json").read_text())
         history = slate.read_history(Path(directory) / "history_log.csv")
         report = (Path(directory) / "README.md").read_text()
+        audit = (Path(directory) / "full_audit.md").read_text()
     assert {row["game"] for row in rows} == {"a", "b"}
     assert {row["decision"] for row in rows} == {"PLAY", "PASS"}
     assert len(history) == len(rows)
-    assert report.count("Away @ Home") == 2
+    assert report.count("Away @ Home") == 1
+    assert audit.count("Away Tigers | Home Tigers") == 2
+    assert "| PLAY |" in audit and "| PASS |" in audit
+
+
+def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
+    today = datetime(2026, 12, 29, tzinfo=slate.ET).date()
+    def row(game, start, decision="PLAY", **kwargs):
+        return dict(game=game, start=start, team_a="Maine Black Bears",
+                    team_b="Brown Bears", team_a_short="Maine", team_b_short="Brown",
+                    team_ids=["1", "2"], status="active", decision=decision,
+                    tier="TOP PRIORITY" if decision == "PLAY" else "PASS",
+                    reason="No reported starter impacts; verbose projection",
+                    pace=71.4, edge=4.8, injury_status="OK", injury_impacts={},
+                    line=140, price=-110, alternate_provider="book", **kwargs)
+    early = row("early", "2026-12-29T22:00:00Z")
+    late = row("late", "2026-12-30T00:00:00Z")
+    upcoming = row("upcoming", "2026-12-31T00:00:00Z")
+    passed = row("passed", "2026-12-29T23:00:00Z", "PASS")
+    text = slate.render([late, passed, upcoming, early], [], today, Path("/nonexistent"))
+    today_text, future_text = text.split("## Upcoming CBB Slate (Next 72 Hours)")
+    assert today_text.index("5:00 PM") < today_text.index("7:00 PM")
+    assert "Dec 30 7:00 PM" in future_text
+    assert text.count("Maine @ Brown") == 3
+    assert "Black Bears" not in text and "verbose projection" not in text
+    assert "Full rosters &#124; 71.4 tempo, +4.8 edge" in text
+    assert all("<br" not in line.lower() and len(line.split("|")) == 7
+               for line in text.splitlines() if "Maine @ Brown" in line)
+    audit = slate.render_audit([late, passed, upcoming, early])
+    assert all(f"| {game} |" in audit for game in ("early", "late", "passed", "upcoming"))
+    assert "verbose projection" in audit and "| PASS |" in audit
+    empty = slate.render([passed, upcoming], [], today, Path("/nonexistent"))
+    assert "No qualifying CBB Over plays on today's slate." in empty
+    assert empty.count("Maine @ Brown") == 1
+    early["team_a_short"] = "Maine<br>Black\nBears"
+    sanitized = slate.render([early], [], today, Path("/nonexistent"))
+    assert "Maine Black Bears @ Brown" in sanitized
+    assert "<br>" not in sanitized
+
+
+def test_compact_reason_only_labels_confirmed_out_starters():
+    records = [
+        dict(team_id="1", player_id="a", name="Jane Smith", status="Out"),
+        dict(team_id="1", player_id="b", name="Jo Brown", status="Doubtful"),
+    ]
+    roles = {("1", p): [dict(starter=True, points=10, assists=0, blocks=0, steals=0)]
+             for p in ("a", "b")}
+    impacts = espn_injuries.adjustments(records, roles)
+    row = dict(injury_status="OK", injury_impacts=impacts, pace=72.1, edge=5.3)
+    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown | 72.1 tempo, +5.3 edge"
+    assert "Brown" not in slate.compact_reason(row)
+    row["injury_impacts"] = {}
+    row["injury_status"] = "UNAVAILABLE"
+    assert slate.compact_reason(row).startswith("Starter status unknown")

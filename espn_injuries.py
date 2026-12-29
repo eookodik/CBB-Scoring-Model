@@ -74,7 +74,8 @@ def player_roles(records, box, cutoff, data_dir=Path("data")):
 
 
 def adjustments(records, roles):
-    result = defaultdict(lambda: {"own": 0.0, "opponent": 0.0, "players": [], "unknown": []})
+    result = defaultdict(lambda: {"own": 0.0, "opponent": 0.0, "players": [], "out_players": [],
+                                  "doubtful_players": [], "unknown": []})
     for player in records:
         team, pid = player["team_id"], player["player_id"]
         history = roles.get((team, pid), [])
@@ -91,4 +92,8 @@ def adjustments(records, roles):
         result[team]["own"] += own
         result[team]["opponent"] += opponent
         result[team]["players"].append(player["name"])
+        if player.get("status", "").strip().lower() == "out":
+            result[team]["out_players"].append(player["name"])
+        else:
+            result[team]["doubtful_players"].append(player["name"])
     return dict(result)
