@@ -47,16 +47,17 @@ id,name,conference
 2752,Xavier,big-east-conference
 269,Marquette,big-east-conference
 2400,Mississippi Valley State,southwestern-athletic-conference
+2097,Campbell,coastal-athletic-association
 201,Oklahoma,southeastern-conference
 2837,East Texas A&M,southland-conference
 2453,North Alabama,united-athletic-conference
-2097,Campbell,coastal-athletic-association
 2509,Purdue,big-ten-conference
 183,Syracuse,atlantic-coast-conference
 9,Arizona State,big-12-conference
 2011,Alabama State,southwestern-athletic-conference
 197,Oklahoma State,big-12-conference
 2567,SMU,atlantic-coast-conference
+2433,UL Monroe,sun-belt-conference
 2633,Tennessee,southeastern-conference
 2747,Wofford,southern-conference
 2515,Radford,big-south-conference
@@ -162,6 +163,7 @@ id,name,conference
 36,Colorado State,pac-12-conference
 2443,LSU New Orleans,southland-conference
 8,Arkansas,southeastern-conference
+2916,Incarnate Word,southland-conference
 2029,Arkansas-Pine Bluff,southwestern-athletic-conference
 43,Yale,ivy-league
 2511,Queens University,atlantic-sun-conference
@@ -199,7 +201,6 @@ id,name,conference
 2006,Akron,mid-american-conference
 189,Bowling Green,mid-american-conference
 276,Marshall,sun-belt-conference
-2433,UL Monroe,sun-belt-conference
 295,Old Dominion,sun-belt-conference
 2711,Western Michigan,mid-american-conference
 2649,Toledo,mid-american-conference
@@ -258,7 +259,6 @@ id,name,conference
 304,Idaho State,big-sky-conference
 2636,UTSA,american-conference
 2046,Austin Peay,united-athletic-conference
-2916,Incarnate Word,southland-conference
 2541,Santa Clara,west-coast-conference
 2382,Mercer,southern-conference
 2193,East Tennessee State,southern-conference
