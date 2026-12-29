@@ -10,12 +10,11 @@ WORKFLOW = Path(".github/workflows/parallel-slate.yml")
 
 
 class DispatchWorkflowTests(unittest.TestCase):
-    def test_dispatch_requires_successful_models_and_publication(self):
+    def test_dispatch_follows_publication(self):
         workflow = WORKFLOW.read_text()
-        step = workflow.split("      - name: Notify cross-sport parlay builder\n", 1)[1]
-        self.assertIn("success() && needs.v15-primary.result == 'success'", step)
-        self.assertIn("needs.v16-shadow.result == 'success'", step)
-        self.assertLess(workflow.index("git push origin main"), workflow.index("      - name: Notify cross-sport"))
+        self.assertIn("python continuous_slate.py", workflow)
+        self.assertLess(workflow.index("git push origin HEAD:main"),
+                        workflow.index("      - name: Notify cross-sport"))
 
     def run_dispatch(self, token, has_pat, gh_status):
         step = WORKFLOW.read_text().split("      - name: Notify cross-sport parlay builder\n", 1)[1]
@@ -51,7 +50,3 @@ class DispatchWorkflowTests(unittest.TestCase):
         result, _ = self.run_dispatch("token", "true", 1)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("::error::", result.stdout)
-
-
-if __name__ == "__main__":
-    unittest.main()

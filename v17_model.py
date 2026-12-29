@@ -87,7 +87,7 @@ def evaluate(row, train, injuries, minutes, tipoff, odds):
     offered = verified_alternate(odds)
     line = float(odds["alternate_line"]) if offered else market - 3
     edge = anchored - line
-    decision = reason or ("PASS" if edge < 2 else "STRONG LEAN" if 3 <= edge <= 4 else "LEAN")
+    decision = reason or ("PASS" if edge < 2 else "STRONG LEAN" if edge >= 3 else "LEAN")
     if not offered:
         decision = "PASS"
     r.update(score_a=sa, score_b=sb, total=anchored, model_minus3=anchored-3,

@@ -1,4 +1,4 @@
-name: Parallel slate - V15 primary and V16 shadow
+name: CBB continuous slate
 on:
   workflow_dispatch:
   push:
@@ -7,211 +7,40 @@ on:
   schedule:
     - cron: '13 15 * * *'
     - cron: '13 21 * * *'
-    # Wave 4: 8:15 PM EST / 9:15 PM EDT; publish step keeps started games
-    - cron: '15 1 * * 0-6'
+    - cron: '15 1 * * *'
 concurrency:
-  group: parallel-slate-main
+  group: cbb-continuous-slate
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
-  v15-primary:
-    runs-on: ubuntu-latest
-    concurrency:
-      group: prospective-validation
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
-      - run: python production.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: v15-primary-predictions
-          path: |
-            production/forecasts.csv
-            production/status.json
-            production/prospective_results.csv
-      - run: |
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git add -A
-          git diff --cached --quiet || git commit -m "Archive V15 primary forecasts"
-          git pull --rebase --autostash origin main
-          git push
-  v16-shadow:
-    permissions:
-      contents: read
-    uses: ./.github/workflows/production-v16.yml
-    secrets:
-      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
   publish:
-    needs: [v15-primary, v16-shadow]
-    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/download-artifact@v4
+      - uses: actions/setup-python@v5
         with:
-          pattern: '*-predictions'
-          path: collected
-      - run: python -m pip install numpy
-      - name: Publish dated results and summary
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Refresh box-score history from archived ESPN summaries
+        run: python model_v15.py
+      - name: Evaluate and publish slate
+        run: python continuous_slate.py
         env:
-          V15_STATUS: ${{ needs.v15-primary.result }}
-          V16_STATUS: ${{ needs.v16-shadow.result }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Commit slate
         run: |
-          python - <<'PY'
-          import csv,json,os
-          from pathlib import Path
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          day=datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-          dest=Path("results")/day/os.environ["GITHUB_RUN_ID"]
-          dest.mkdir(parents=True,exist_ok=True)
-          import shutil
-          for name in ("v15-primary-predictions","v16-shadow-predictions","v16-backtest-predictions"):
-              src=Path("collected")/name
-              if src.exists(): shutil.copytree(src,dest/name,dirs_exist_ok=True)
-          lines=["# Slate "+day,"","V15: "+os.environ["V15_STATUS"],"V16: "+os.environ["V16_STATUS"],""]
-          for f in sorted(dest.rglob("*")):
-              if f.is_file(): lines.append("- ["+f.name+"]("+str(f.relative_to(dest))+")")
-          reports=list(dest.rglob("v16_rules_report.json"))
-          if reports:
-              report=json.loads(reports[0].read_text())
-              lines+=["","## Historical backtest","Games: "+str(report.get("games","unknown")),"","| Scenario | Tier | Games | Wins | Losses | Win rate |","|---|---|---:|---:|---:|---:|"]
-              with (dest/"backtest_summary.csv").open("w",newline="") as out:
-                  w=csv.writer(out);w.writerow(["scenario","tier","n","wins","losses","pushes","rate"])
-                  for scenario in ("old","cutoff_only","cutoff_and_cap","new_overs_only","holdout"):
-                      for tier,m in report.get(scenario,{}).items():
-                          w.writerow([scenario,tier]+[m.get(k) for k in ("n","wins","losses","pushes","rate")])
-                          rate=m.get("rate")
-                          lines.append("| "+ " | ".join(map(str,[scenario,tier,m.get("n"),m.get("wins"),m.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
-          else: lines+=["","Historical backtest unavailable in this run."]
-          comparisons=list(dest.rglob("v16_sos_market_backtest.json"))
-          if comparisons:
-              report=json.loads(comparisons[0].read_text())
-              lines+=["","## SOS-regressed and market-anchored V16 backtest","Games: "+str(report.get("games","unknown")),"","| Model | SOS group | OVER picks | Wins | Losses | Win rate |","|---|---|---:|---:|---:|---:|"]
-              for model,label in (("old_v16","Old V16"),("sos_recent_market_anchored_v16","SOS + recent form + market")):
-                  for group in ("low_sos","high_sos"):
-                      metrics=report.get(model,{}).get(group,{})
-                      rate=metrics.get("win_rate")
-                      lines.append("| "+ " | ".join(map(str,[label,group.replace("_"," "),metrics.get("over_picks"),metrics.get("wins"),metrics.get("losses"),f"{rate:.1%}" if rate is not None else "N/A"]))+" |")
-                  lines.append("| "+label+" | parity | | | | "+str(report.get(model,{}).get("parity_status","unknown"))+" |")
-          else: lines+=["","SOS-regressed and market-anchored comparison unavailable in this run."]
-          picks=list(dest.rglob("v16_today.csv"))
-          now=datetime.now(ZoneInfo("America/New_York"))
-          def read_rows(path):
-              with path.open() as f:return list(csv.DictReader(f))
-          def start(r):return datetime.fromisoformat(r["start"].replace("Z","+00:00"))
-          def tip(r):return start(r).astimezone(ZoneInfo("America/New_York")).strftime("%I:%M %p").lstrip("0")
-          ledger=dest.parent/"v16_daily_ledger.csv"
-          prior=read_rows(ledger) if ledger.exists() else []
-          current=read_rows(picks[0]) if picks else []
-          from v16_live_odds import verified_alternate
-          def withhold(r):
-              r.update(decision="PASS",decision_reason="NO_ALT_LINE",
-                       alt_offered="no",alternate_verified="False")
-              for key in ("price","alternate_line","alternate_price","alternate_provider","alternate_updated"):
-                  if key in r:r[key]=""
-          def verified_row(r):
-              odds=dict(r,alternate_verified=r.get("alternate_verified")=="True")
-              if r.get("alt_offered")!="yes" or not verified_alternate(odds):return False
-              try:
-                  return (float(r["line"])==float(r["alternate_line"])==float(r["buydown_total"])
-                          and float(r["price"])==float(r["alternate_price"]))
-              except (KeyError,TypeError,ValueError):
-                  return False
-          for r in current:
-              if os.environ["V16_STATUS"]!="success" or not verified_row(r):
-                  withhold(r)
-          if picks and current:
-              with picks[0].open("w",newline="") as f:
-                  fields=list(dict.fromkeys(k for r in current for k in r))
-                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(current)
-          current_games={r["game"] for r in current}
-          for r in prior:
-              if start(r)>now and r["game"] not in current_games:
-                  withhold(r)
-          merged={r["game"]:r for r in prior}
-          for r in current:
-              if r["game"] in merged and start(merged[r["game"]])<=now:continue
-              merged[r["game"]]=r
-          rows=sorted(merged.values(),key=start)
-          if rows:
-              fields=list(dict.fromkeys(k for r in rows for k in r))
-              with ledger.open("w",newline="") as f:
-                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
-              shutil.copyfile(ledger,dest/"v16_daily_ledger.csv")
-          summary_cutoff=now
-
-          header=["| Time (ET) | Matchup | FD Main | Buy-Down Over | V16 Proj | Edge | Alt Offered | Alt Book | Alt Price | Decision |","|---|---|---:|---:|---:|---:|---|---|---:|---|"]
-          def label(r):
-              return "TOP PRIORITY" if r.get("priority_floor_met")=="True" and r["decision"]=="STRONG LEAN" and 3.5<=float(r["edge"])<=4 else r["decision"]
-          def table(rs):
-              return header+["| "+" | ".join([tip(r),r["team_b"]+" @ "+r["team_a"],r["main_total"]+(" (DK)" if r.get("market_provider")=="draftkings" else ""),r["buydown_total"],f'{float(r["buydown_total"])+float(r["edge"]):.2f}',f'{float(r["edge"]):.2f}',"yes",r["alternate_provider"],f'{float(r["price"]):+.0f}',label(r)])+" |" for r in sorted(rs,key=start)]
-          tracked=[r for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN") and r.get("guardrails_applied")=="True" and r.get("alt_offered")=="yes" and r.get("alternate_verified")=="True"]
-          active=[r for r in tracked if r.get("paper_track_only")!="True"]
-          paper=[r for r in tracked if r.get("paper_track_only")=="True"]
-          priority=[r for r in active if r["decision"]=="STRONG LEAN"]
-          ranked=sorted(priority,key=lambda r:(label(r)!="TOP PRIORITY",-float(r.get("historical_band_rate") or 0),abs(float(r["edge"])-3.75),start(r)))
-          rank_by_game={r["game"]:i for i,r in enumerate(ranked,1)}
-          summary=["## 1. Best Individual Straight Bets to Play Today (Ranked by Confidence)","","**Individual Straight Plays**","","| Rank "+header[0],"|---"+header[1]]
-          for r in sorted(ranked,key=start):
-              summary.append("| #"+str(rank_by_game[r["game"]])+" "+table([r])[2])
-          summary+=["","## 2. TOP PRIORITY and STRONG LEAN",""]+table(priority)
-          for f in dest.rglob("odds_audit.json"):
-              audit=json.loads(f.read_text())
-              summary+=["","## Live odds audit","API status: "+str(audit.get("usage",{}).get("status","unknown"))]
-              for k in ("events","credits_remaining","credits_used","credits_last"):
-                  summary.append("- "+k+": "+str(audit.get("usage",{}).get(k,"unavailable")))
-              for m in audit.get("matches",[]):
-                  if m["status"]!="MATCHED":summary.append("- "+m["team_a"]+" / "+m["team_b"]+": "+m["status"])
-          summary+=["","Started games retained in the dated daily ledger, not actionable tables.",
-                    "Alternate lines are verified snapshots from US sportsbooks; availability and prices can change.",
-                    "","## Alternate line availability","","| Time (ET) | Matchup | Alt Offered | Decision | Reason |","|---|---|---|---|---|"]
-          for r in rows:
-              if start(r)<=now:continue
-              offered=r.get("alt_offered")=="yes" and r.get("alternate_verified")=="True"
-              summary.append("| "+" | ".join([tip(r),r["team_b"]+" @ "+r["team_a"],
-                  "yes" if offered else "no",(r.get("decision","PASS")+(" (PAPER ONLY)" if r.get("paper_track_only")=="True" and r.get("decision")=="LEAN" else "")) if offered else "PASS",
-                  r.get("decision_reason","") if offered else "NO_ALT_LINE"])+" |")
-          summary+=["","## 3. Ranked zero-overlap parlays"]
-          omitted=sum(1 for r in rows if start(r)>now and r.get("decision") in ("STRONG LEAN","LEAN") and (r.get("guardrails_applied")!="True" or r.get("alt_offered")!="yes" or r.get("alternate_verified")!="True"))
-          if omitted:summary.insert(-2,f"{omitted} earlier picks withheld: current guardrail or alternate verification unavailable.")
-          from v16_selection import select_parlays
-          eligible=[]
-          for r in active:
-              x=dict(r)
-              x["alternate_verified"]=r["alternate_verified"]=="True"
-              for k in ("edge","spread","historical_band_rate","spread_cutoff"):
-                  x[k]=float(r.get(k) or 0)
-              import ast
-              x["team_ids"]=ast.literal_eval(r["team_ids"])
-              eligible.append(x)
-          bygame={r["game"]:r for r in active}
-          tickets=select_parlays(eligible)
-          for i,t in enumerate(tickets,1):
-              summary+=["",f"### Parlay #{i}",""]+table([bygame[r["game"]] for r in t["legs"]])
-          summary+=["","## 4. Secondary LEANS",""]+table([r for r in active if r["decision"]=="LEAN"])
-          summary+=["","## Paper-track only","",
-                    "Mid-major matchups, elite dual-defense games, and games with missing conference or defensive rankings are not real-money selections.",""]+table(paper)
-          lines+=[""]+summary
-          (dest/"README.md").write_text("\n".join(lines)+"\n")
-          Path("results/README.md").write_text("# Latest slate run\n\n["+day+" — run "+os.environ["GITHUB_RUN_ID"]+"]("+str(dest.relative_to("results"))+"/README.md)\n\n"+"\n".join(summary)+"\n")
-          PY
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add -A
-          git diff --cached --quiet || git commit -m "Publish parallel slate results [skip ci]"
-          git pull --rebase --autostash origin main
-          git push origin main
+          git add results/README.md results/daily_slate.json results/history_log.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish CBB slate [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
       - name: Notify cross-sport parlay builder
-        if: ${{ success() && needs.v15-primary.result == 'success' && needs.v16-shadow.result == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
           HAS_CROSS_REPO_TOKEN: ${{ secrets.GH_PAT != '' }}

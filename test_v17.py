@@ -70,12 +70,12 @@ class V17Tests(unittest.TestCase):
         self.assertFalse(SOS(box, "2026-12-17").hist)
 
     def test_guardrails_boundaries_and_precedence(self):
-        self.assertEqual(eligible([101.99, 120], [100, 1], 67.49, 1), "PASS_SLOW_LOW_EFFICIENCY")
+        self.assertIsNone(eligible([101.99, 120], [100, 1], 67.49, 1))
         self.assertIsNone(eligible([102, 120], [100, 1], 67.49, 25.99))
         self.assertIsNone(eligible([101, 120], [100, 1], 67.5, 25.99))
-        self.assertEqual(eligible([110, 120], [100, 25], 70, 26), "PASS_SPREAD")
+        self.assertIsNone(eligible([110, 120], [100, 25], 70, 26))
         self.assertIsNone(eligible([110, 120], [100, 25], 70, -12))
-        self.assertEqual(eligible([110, 120], [100, 26], 70, -12), "PASS_SPREAD")
+        self.assertIsNone(eligible([110, 120], [100, 26], 70, -12))
         self.assertEqual(eligible([110, np.nan], [100, 1], 70, 1), "PASS_MISSING_RATINGS")
         self.assertEqual(eligible([110, 120], [100, 1], 70, None), "PASS_PENDING_MARKET")
 
@@ -100,7 +100,7 @@ class V17Tests(unittest.TestCase):
         base = dict(team_ids=["1", "2"], score_a=70., score_b=70., pace=70.,
                     adj_offenses=[120., 110.], offense_ranks=[1, 150], weak_pair=False)
         result = evaluate(base, train, [], {}, datetime(2026, 12, 17), odds)
-        self.assertEqual(result["decision"], "LEAN")
+        self.assertEqual(result["decision"], "STRONG LEAN")
         self.assertEqual(result["spread_cutoff"], 26)
         self.assertAlmostEqual(result["total"], 137.5)
         result.update(game="1")
@@ -109,7 +109,7 @@ class V17Tests(unittest.TestCase):
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0]["legs"][0]["spread"], 15)
         base["offense_ranks"] = [26, 150]
-        self.assertEqual(evaluate(base, train, [], {}, datetime(2026, 12, 17), odds)["decision"], "PASS_SPREAD")
+        self.assertEqual(evaluate(base, train, [], {}, datetime(2026, 12, 17), odds)["decision"], "STRONG LEAN")
 
     def test_shadow_production_end_to_end(self):
         today = datetime.now(ZoneInfo("America/New_York")).date()

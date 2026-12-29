@@ -36,20 +36,17 @@ def eligible(adj_offenses,ranks,tempo,spread):
     """Return a rejection reason or None; unknown guardrail inputs fail closed."""
     if (len(adj_offenses)!=2 or not all(x is not None and np.isfinite(x) and x>0 for x in [*adj_offenses,tempo])):
         return "PASS_MISSING_RATINGS"
-    if any(x<102.0 for x in adj_offenses) and tempo<67.5:
-        return "PASS_SLOW_LOW_EFFICIENCY"
     if len(ranks)!=2 or not all(x is not None and np.isfinite(x) and x>0 for x in ranks):
         return "PASS_MISSING_RATINGS"
     if spread is None or not np.isfinite(spread):
         return "PASS_PENDING_MARKET"
-    cutoff=26.0 if min(ranks)<=25 else 12.0
-    return "PASS_SPREAD" if abs(spread)>=cutoff else None
+    return None
 
 def classify(total,market,spread,spread_cutoff=12,line=None):
     if not all(np.isfinite(v) for v in (total,market,spread)):return "PASS",None,None
     line=market-3 if line is None else line
     edge=total-line
-    tier="PASS" if abs(spread)>=spread_cutoff or edge<2 else "STRONG LEAN" if 3<=edge<=4 or 4.01<=edge<=5 else "LEAN"
+    tier="PASS" if edge<2 else "STRONG LEAN" if edge>=3 else "LEAN"
     return tier,"OVER",line
 
 def band_rate(edge):

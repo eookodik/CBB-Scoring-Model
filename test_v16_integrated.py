@@ -95,9 +95,9 @@ class MarketAnchorTests(unittest.TestCase):
                     self.assertFalse(pick["priority_floor_met"])
 
     def test_promoted_edge_boundaries_and_quality_gates(self):
-        for edge, expected in ((4.0, "STRONG LEAN"), (4.009, "LEAN"),
+        for edge, expected in ((4.0, "STRONG LEAN"), (4.009, "STRONG LEAN"),
                                (4.01, "STRONG LEAN"), (5.0, "STRONG LEAN"),
-                               (5.001, "LEAN")):
+                               (5.001, "STRONG LEAN")):
             with self.subTest(edge=edge):
                 self.assertEqual(classify(edge, 0, 0, line=0)[0], expected)
         base = {**self.row, "score_a": 76.0, "score_b": 76.0}
@@ -109,13 +109,13 @@ class MarketAnchorTests(unittest.TestCase):
             ({"free_throw_rates": [31, 32]}, verified(150, spread=1), "LEAN"),
             ({"conferences": ["MAC", "MAC"]}, verified(150, spread=1), "LEAN"),
             ({"three_point_rates": []}, verified(150, spread=1), "PASS"),
-            ({}, verified(150, spread=12), "PASS_SPREAD"),
+            ({}, verified(150, spread=12), "STRONG LEAN"),
         ]
         outside = verified(149.5, spread=1)
         outside["alternate_line"] = 146.0
         score = (150.5 - .25 * 149.5) / 1.5
         cases.append(({"score_a": score, "score_b": score}, outside, "LEAN"))
-        cases.append(({"score_a": 77.0, "score_b": 77.0}, verified(150, spread=1), "LEAN"))
+        cases.append(({"score_a": 77.0, "score_b": 77.0}, verified(150, spread=1), "STRONG LEAN"))
         for change, odds, expected in cases:
             with self.subTest(change=change, odds=odds):
                 pick = evaluate({**base, **change}, self.train, [], [], {}, self.tipoff, odds)
@@ -277,7 +277,7 @@ class MarketAnchorTests(unittest.TestCase):
         odds = verified(130.0, spread=1.0)
         self.row.update(adj_offenses=[101.99, 110.0], pace=67.49)
         trapped = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
-        self.assertEqual(trapped["decision"], "PASS_SLOW_LOW_EFFICIENCY")
+        self.assertEqual(trapped["decision"], "LEAN")
         self.assertAlmostEqual(trapped["raw_model_total"], 140.0)
         self.assertAlmostEqual(trapped["total"], 137.5)
         self.row["pace"] = 67.5
@@ -299,10 +299,12 @@ class MarketAnchorTests(unittest.TestCase):
         self.assertEqual(len(tickets([pick, other])), 1)
         self.assertEqual(tickets([pick, dict(other, alternate_verified=False)]), [])
         odds["spread"] = 26.0
-        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS_SPREAD")
+        wide = evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)
+        self.assertEqual(wide["decision"], "LEAN")
+        self.assertEqual(len(tickets([dict(wide, game="1"), dict(wide, game="2", team_ids=["3", "4"])])), 1)
         self.row["offense_ranks"] = [26, 100]
         odds["spread"] = 12.0
-        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "PASS_SPREAD")
+        self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "LEAN")
         odds["spread"] = 11.5
         self.assertEqual(evaluate(self.row, self.train, [], [], {}, self.tipoff, odds)["decision"], "LEAN")
         odds["spread"] = None
