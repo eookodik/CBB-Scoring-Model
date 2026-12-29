@@ -1,0 +1,136 @@
+{
+  "usage": {
+    "status": "OK",
+    "events": 48,
+    "credits_remaining": "14220",
+    "credits_used": "5780",
+    "credits_last": "2",
+    "captured_at": "2026-12-29T00:10:10.197916+00:00"
+  },
+  "matches": [
+    {
+      "game": "401921138",
+      "team_a": "Texas Tech Red Raiders",
+      "team_b": "Mississippi Valley State Delta Devils",
+      "status": "UNMATCHED"
+    },
+    {
+      "game": "401917946",
+      "team_a": "Central Arkansas Bears",
+      "team_b": "Stetson Hatters",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906799",
+      "team_a": "Mississippi State Bulldogs",
+      "team_b": "Campbell Fighting Camels",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401921814",
+      "team_a": "LSU Tigers",
+      "team_b": "Washington State Cougars",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401922258",
+      "team_a": "Tarleton State Texans",
+      "team_b": "West Florida Argonauts",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401906814",
+      "team_a": "Oklahoma Sooners",
+      "team_b": "UL Monroe Warhawks",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401909749",
+      "team_a": "Arizona Wildcats",
+      "team_b": "Incarnate Word Cardinals",
+      "status": "MATCHED"
+    },
+    {
+      "game": "401924726",
+      "team_a": "Washington Huskies",
+      "team_b": "Cornell Big Red",
+      "status": "MATCHED"
+    }
+  ],
+  "alternates": [
+    {
+      "game": "401917946",
+      "status": "NO_ALT_LINE",
+      "event_id": "a356d27c94681d440ff9b7d7b815acdf",
+      "offer": null,
+      "credits_remaining": "14219"
+    },
+    {
+      "game": "401906799",
+      "status": "OFFERED",
+      "event_id": "6e25088f50cd8557f2fbf145a870ad55",
+      "offer": {
+        "line": 149.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:10:09Z"
+      },
+      "credits_remaining": "14218"
+    },
+    {
+      "game": "401921814",
+      "status": "OFFERED",
+      "event_id": "5842eba937740ae02ed257b67881dc26",
+      "offer": {
+        "line": 148.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:32Z"
+      },
+      "credits_remaining": "14217"
+    },
+    {
+      "game": "401922258",
+      "status": "OFFERED",
+      "event_id": "187caecaf091f8458d10647c13cb7c38",
+      "offer": {
+        "line": 135.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:37Z"
+      },
+      "credits_remaining": "14216"
+    },
+    {
+      "game": "401906814",
+      "status": "NO_ALT_LINE",
+      "event_id": "7fefbb55e86ca0d1c686e91830da7017",
+      "offer": null,
+      "credits_remaining": "14215"
+    },
+    {
+      "game": "401909749",
+      "status": "OFFERED",
+      "event_id": "d98dd78f86ea6c6296b9191a1f193391",
+      "offer": {
+        "line": 150.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:37Z"
+      },
+      "credits_remaining": "14214"
+    },
+    {
+      "game": "401924726",
+      "status": "OFFERED",
+      "event_id": "05df94b23600bcb58539bac252393ba0",
+      "offer": {
+        "line": 158.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:55Z"
+      },
+      "credits_remaining": "14213"
+    }
+  ]
+}

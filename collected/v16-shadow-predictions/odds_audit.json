@@ -1,31 +1,13 @@
 {
   "usage": {
     "status": "OK",
-    "events": 16,
-    "credits_remaining": "14363",
-    "credits_used": "5637",
+    "events": 48,
+    "credits_remaining": "14220",
+    "credits_used": "5780",
     "credits_last": "2",
-    "captured_at": "2026-12-28T08:06:16.871033+00:00"
+    "captured_at": "2026-12-29T00:10:10.197916+00:00"
   },
   "matches": [
-    {
-      "game": "401911388",
-      "team_a": "Old Dominion Monarchs",
-      "team_b": "Charleston Southern Buccaneers",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401921041",
-      "team_a": "Ole Miss Rebels",
-      "team_b": "Jackson State Tigers",
-      "status": "MATCHED"
-    },
-    {
-      "game": "401911400",
-      "team_a": "Kentucky Wildcats",
-      "team_b": "Gardner-Webb Runnin' Bulldogs",
-      "status": "MATCHED"
-    },
     {
       "game": "401921138",
       "team_a": "Texas Tech Red Raiders",
@@ -77,74 +59,78 @@
   ],
   "alternates": [
     {
-      "game": "401911388",
-      "status": "NO_ALT_LINE",
-      "event_id": "b0d271e9ede8a6cbda8abe843811259f",
-      "offer": null,
-      "credits_remaining": "14362"
-    },
-    {
-      "game": "401921041",
-      "status": "NO_ALT_LINE",
-      "event_id": "1c01d567fb86e496895ccc9337c1f16f",
-      "offer": null,
-      "credits_remaining": "14361"
-    },
-    {
-      "game": "401911400",
-      "status": "NO_ALT_LINE",
-      "event_id": "d326057374497f1602ae8d72ef618254",
-      "offer": null,
-      "credits_remaining": "14360"
-    },
-    {
       "game": "401917946",
       "status": "NO_ALT_LINE",
       "event_id": "a356d27c94681d440ff9b7d7b815acdf",
       "offer": null,
-      "credits_remaining": "14359"
+      "credits_remaining": "14219"
     },
     {
       "game": "401906799",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "6e25088f50cd8557f2fbf145a870ad55",
-      "offer": null,
-      "credits_remaining": "14358"
+      "offer": {
+        "line": 149.5,
+        "price": -152.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:10:09Z"
+      },
+      "credits_remaining": "14218"
     },
     {
       "game": "401921814",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "5842eba937740ae02ed257b67881dc26",
-      "offer": null,
-      "credits_remaining": "14357"
+      "offer": {
+        "line": 148.5,
+        "price": -156.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:32Z"
+      },
+      "credits_remaining": "14217"
     },
     {
       "game": "401922258",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "187caecaf091f8458d10647c13cb7c38",
-      "offer": null,
-      "credits_remaining": "14356"
+      "offer": {
+        "line": 135.5,
+        "price": -154.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:37Z"
+      },
+      "credits_remaining": "14216"
     },
     {
       "game": "401906814",
       "status": "NO_ALT_LINE",
       "event_id": "7fefbb55e86ca0d1c686e91830da7017",
       "offer": null,
-      "credits_remaining": "14355"
+      "credits_remaining": "14215"
     },
     {
       "game": "401909749",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "d98dd78f86ea6c6296b9191a1f193391",
-      "offer": null,
-      "credits_remaining": "14354"
+      "offer": {
+        "line": 150.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:37Z"
+      },
+      "credits_remaining": "14214"
     },
     {
       "game": "401924726",
-      "status": "NO_ALT_LINE",
+      "status": "OFFERED",
       "event_id": "05df94b23600bcb58539bac252393ba0",
-      "offer": null,
-      "credits_remaining": "14353"
+      "offer": {
+        "line": 158.5,
+        "price": -158.0,
+        "provider": "fanduel",
+        "updated": "2026-12-29T00:09:55Z"
+      },
+      "credits_remaining": "14213"
     }
   ]
 }
