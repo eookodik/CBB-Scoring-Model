@@ -1,210 +1,5 @@
 [
   {
-    "game": "401925102",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Texas A&M-Corpus Christi Islanders",
-    "team_b": "Houston Cougars",
-    "team_ids": [
-      "357",
-      "248"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401923451",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Emerson Lions",
-    "team_b": "UMass Lowell River Hawks",
-    "team_ids": [
-      "108842",
-      "2349"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401922295",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Spartanburg Methodist Pioneers",
-    "team_b": "UNC Asheville Bulldogs",
-    "team_ids": [
-      "130241",
-      "2427"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401920911",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Georgian Court Lions",
-    "team_b": "Delaware Blue Hens",
-    "team_ids": [
-      "111179",
-      "48"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401920875",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Saint Elizabeth Eagles",
-    "team_b": "NJIT Highlanders",
-    "team_ids": [
-      "66786",
-      "2885"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401920361",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Harvard Crimson",
-    "team_b": "Bryant Bulldogs",
-    "team_ids": [
-      "108",
-      "2803"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401919855",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Stonehill Skyhawks",
-    "team_b": "Dartmouth Big Green",
-    "team_ids": [
-      "284",
-      "159"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401919046",
-    "start": "2026-12-29T19:00Z",
-    "issued": "2026-12-29T19:23:43.526825+00:00",
-    "team_a": "Houston Christian Huskies",
-    "team_b": "Oklahoma State Cowboys",
-    "team_ids": [
-      "2277",
-      "197"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "Started; no pregame forecast"
-  },
-  {
-    "game": "401928847",
-    "start": "2026-12-29T20:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
-    "team_a": "Bryant & Stratton (OH) Bobcats",
-    "team_b": "Ohio Bobcats",
-    "team_ids": [
-      "131761",
-      "195"
-    ],
-    "status": "active",
-    "score_a": null,
-    "score_b": null,
-    "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "reason": "No reported starter impacts; Missing model inputs",
-    "injury_status": "OK",
-    "injury_impacts": {
-      "131761": {},
-      "195": {}
-    },
-    "away_proj": null,
-    "home_proj": null
-  },
-  {
     "game": "401911068",
     "start": "2026-12-29T20:30Z",
     "issued": "2026-12-29T19:30:59.840271+00:00",
@@ -231,14 +26,18 @@
       "2117": {}
     },
     "away_proj": null,
-    "home_proj": null
+    "home_proj": null,
+    "team_a_short": "Michigan Dearborn",
+    "team_b_short": "Central Michigan"
   },
   {
     "game": "401929416",
     "start": "2026-12-29T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Texas A&M-San Antonio Jaguars",
     "team_b": "Texas Southern Tigers",
+    "team_a_short": "Texas A&M-San Antonio",
+    "team_b_short": "Texas Southern",
     "team_ids": [
       "130174",
       "2640"
@@ -265,44 +64,48 @@
   {
     "game": "401921752",
     "start": "2026-12-29T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Bethune-Cookman Wildcats",
     "team_b": "Cincinnati Bearcats",
+    "team_a_short": "Bethune-Cookman",
+    "team_b_short": "Cincinnati",
     "team_ids": [
       "2065",
       "2132"
     ],
     "status": "active",
-    "score_a": 58.39173240429104,
-    "score_b": 86.01753014754071,
+    "score_a": 58.593906874863286,
+    "score_b": 86.31535567696845,
     "pace": 69.24243704598581,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 53.15100593851422,
-    "edge": -7.478915321328305,
-    "price": -154.0,
-    "line": 143.5,
-    "total": 144.40926255183174,
-    "main_total": 146.5,
-    "spread": 22.5,
+    "win_pct": 51.4194580694016,
+    "edge": -7.764215399986152,
+    "price": -145.0,
+    "line": 144.5,
+    "total": 144.90926255183174,
+    "main_total": 147.5,
+    "spread": 21.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 69.2 tempo; 144.4 projection",
+    "reason": "No reported starter impacts; 69.2 tempo; 144.9 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2065": {},
       "2132": {}
     },
-    "away_proj": 58.39173240429104,
-    "home_proj": 86.01753014754071
+    "away_proj": 58.593906874863286,
+    "home_proj": 86.31535567696845
   },
   {
     "game": "401906778",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Long Island University Sharks",
     "team_b": "Florida Gators",
+    "team_a_short": "Long Island University",
+    "team_b_short": "Florida",
     "team_ids": [
       "112358",
       "57"
@@ -331,26 +134,28 @@
   {
     "game": "401926137",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Delaware State Hornets",
     "team_b": "Rutgers Scarlet Knights",
+    "team_a_short": "Delaware State",
+    "team_b_short": "Rutgers",
     "team_ids": [
       "2169",
       "164"
     ],
     "status": "active",
-    "score_a": 60.19751564747499,
-    "score_b": 93.05287602874458,
+    "score_a": 60.099314404742344,
+    "score_b": 92.90107727147722,
     "pace": 68.55196658436793,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 69.1474452095062,
+    "win_pct": 71.40486269846917,
     "edge": null,
     "price": null,
-    "line": 147.5,
-    "total": 153.25039167621955,
-    "main_total": 150.5,
+    "line": 146.5,
+    "total": 153.00039167621955,
+    "main_total": 149.5,
     "spread": 28.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
@@ -359,120 +164,128 @@
       "2169": {},
       "164": {}
     },
-    "away_proj": 60.19751564747499,
-    "home_proj": 93.05287602874458
+    "away_proj": 60.099314404742344,
+    "home_proj": 92.90107727147722
   },
   {
     "game": "401921824",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "South Carolina State Bulldogs",
     "team_b": "South Carolina Gamecocks",
+    "team_a_short": "South Carolina State",
+    "team_b_short": "South Carolina",
     "team_ids": [
       "2569",
       "2579"
     ],
     "status": "active",
-    "score_a": 52.92458614717996,
-    "score_b": 86.72177068202166,
+    "score_a": 52.82983862324006,
+    "score_b": 86.56651820596157,
     "pace": 68.8034440662298,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 57.40284407460812,
-    "edge": -5.00317096298587,
+    "win_pct": 56.54888875100658,
+    "edge": -5.857126286587411,
     "price": -166.0,
     "line": 137.5,
-    "total": 139.64635682920164,
+    "total": 139.39635682920164,
     "main_total": 140.5,
-    "spread": 24.5,
+    "spread": 25.5,
     "market_provider": "fanduel",
-    "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 68.8 tempo; 139.6 projection",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 68.8 tempo; 139.4 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2569": {},
       "2579": {}
     },
-    "away_proj": 52.92458614717996,
-    "home_proj": 86.72177068202166
+    "away_proj": 52.82983862324006,
+    "home_proj": 86.56651820596157
   },
   {
     "game": "401921092",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Coppin State Eagles",
     "team_b": "UMBC Retrievers",
+    "team_a_short": "Coppin State",
+    "team_b_short": "UMBC",
     "team_ids": [
       "2154",
       "2378"
     ],
     "status": "active",
-    "score_a": 59.130907010147915,
-    "score_b": 63.89819749335008,
+    "score_a": 59.010750671432824,
+    "score_b": 63.768353832065166,
     "pace": 67.77487907579753,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 23.068293659249946,
-    "edge": -38.470167879211594,
-    "price": -160.0,
-    "line": 131.5,
-    "total": 123.02910450349799,
-    "main_total": 134.5,
-    "spread": 5.5,
+    "win_pct": 25.09885352533514,
+    "edge": -35.53106773450738,
+    "price": -154.0,
+    "line": 130.5,
+    "total": 122.77910450349799,
+    "main_total": 133.5,
+    "spread": 6.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 67.8 tempo; 123.0 projection",
+    "reason": "No reported starter impacts; 67.8 tempo; 122.8 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2154": {},
       "2378": {}
     },
-    "away_proj": 59.130907010147915,
-    "home_proj": 63.89819749335008
+    "away_proj": 59.010750671432824,
+    "home_proj": 63.768353832065166
   },
   {
     "game": "401918093",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Syracuse Orange",
     "team_b": "Florida State Seminoles",
+    "team_a_short": "Syracuse",
+    "team_b_short": "Florida State",
     "team_ids": [
       "183",
       "52"
     ],
     "status": "active",
-    "score_a": 89.77206248866285,
-    "score_b": 73.07819715905394,
+    "score_a": 89.63424867325527,
+    "score_b": 72.96601097446153,
     "pace": 70.61876224370594,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 85.85742317099681,
-    "edge": 27.524089837663468,
-    "price": -140.0,
-    "line": 150.5,
-    "total": 162.8502596477168,
-    "main_total": 153.5,
+    "win_pct": 87.26803302291313,
+    "edge": 28.084359553525374,
+    "price": -145.0,
+    "line": 149.5,
+    "total": 162.6002596477168,
+    "main_total": 152.5,
     "spread": 2.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 70.6 tempo; 162.9 projection",
+    "reason": "No reported starter impacts; 70.6 tempo; 162.6 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "183": {},
       "52": {}
     },
-    "away_proj": 89.77206248866285,
-    "home_proj": 73.07819715905394
+    "away_proj": 89.63424867325527,
+    "home_proj": 72.96601097446153
   },
   {
     "game": "401911318",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Maine Black Bears",
     "team_b": "Brown Bears",
+    "team_a_short": "Maine",
+    "team_b_short": "Brown",
     "team_ids": [
       "311",
       "225"
@@ -505,9 +318,11 @@
   {
     "game": "401911285",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Marywood Pacers",
     "team_b": "Binghamton Bearcats",
+    "team_a_short": "Marywood",
+    "team_b_short": "Binghamton",
     "team_ids": [
       "2374",
       "2066"
@@ -534,9 +349,11 @@
   {
     "game": "401911065",
     "start": "2026-12-29T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Aquinas Saints",
     "team_b": "Bowling Green Falcons",
+    "team_a_short": "Aquinas",
+    "team_b_short": "Bowling Green",
     "team_ids": [
       "486",
       "189"
@@ -563,9 +380,11 @@
   {
     "game": "401925070",
     "start": "2026-12-29T23:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "College of Biblical Studies Ambassadors",
     "team_b": "Nicholls Colonels",
+    "team_a_short": "College of Biblical Studies",
+    "team_b_short": "Nicholls",
     "team_ids": [
       "128256",
       "2447"
@@ -592,9 +411,11 @@
   {
     "game": "401923321",
     "start": "2026-12-29T23:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Columbia Lions",
     "team_b": "UAlbany Great Danes",
+    "team_a_short": "Columbia",
+    "team_b_short": "UAlbany",
     "team_ids": [
       "171",
       "399"
@@ -627,44 +448,48 @@
   {
     "game": "401916302",
     "start": "2026-12-29T23:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Radford Highlanders",
     "team_b": "Maryland Terrapins",
+    "team_a_short": "Radford",
+    "team_b_short": "Maryland",
     "team_ids": [
       "2515",
       "120"
     ],
     "status": "active",
-    "score_a": 64.47550284145022,
-    "score_b": 89.75816663466416,
+    "score_a": 64.58001228977699,
+    "score_b": 89.9036571863374,
     "pace": 67.46903912459378,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 86.59126062442046,
-    "edge": 25.96133936457794,
+    "win_pct": 87.05541915285244,
+    "edge": 26.425497893009908,
     "price": -154.0,
     "line": 141.5,
-    "total": 154.2336694761144,
+    "total": 154.4836694761144,
     "main_total": 144.5,
-    "spread": 21.5,
+    "spread": 20.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 67.5 tempo; 154.2 projection",
+    "reason": "No reported starter impacts; 67.5 tempo; 154.5 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2515": {},
       "120": {}
     },
-    "away_proj": 64.47550284145022,
-    "home_proj": 89.75816663466416
+    "away_proj": 64.58001228977699,
+    "home_proj": 89.9036571863374
   },
   {
     "game": "401913534",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Seattle U Redhawks",
     "team_b": "Illinois Fighting Illini",
+    "team_a_short": "Seattle U",
+    "team_b_short": "Illinois",
     "team_ids": [
       "2547",
       "356"
@@ -697,44 +522,48 @@
   {
     "game": "401906859",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Norfolk State Spartans",
     "team_b": "Tennessee Volunteers",
+    "team_a_short": "Norfolk State",
+    "team_b_short": "Tennessee",
     "team_ids": [
       "2450",
       "2633"
     ],
     "status": "active",
-    "score_a": 53.407069689783306,
-    "score_b": 94.10645521272001,
+    "score_a": 53.31655753212677,
+    "score_b": 93.94696737037654,
     "pace": 66.73970518030447,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 80.80522875432416,
-    "edge": 20.487768436863853,
-    "price": -152.0,
-    "line": 137.5,
-    "total": 147.51352490250332,
-    "main_total": 140.5,
+    "win_pct": 82.53527705546911,
+    "edge": 21.597777055469102,
+    "price": -156.0,
+    "line": 136.5,
+    "total": 147.26352490250332,
+    "main_total": 139.5,
     "spread": 30.5,
     "market_provider": "fanduel",
     "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 66.7 tempo; 147.5 projection",
+    "reason": "No reported starter impacts; 66.7 tempo; 147.3 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2450": {},
       "2633": {}
     },
-    "away_proj": 53.407069689783306,
-    "home_proj": 94.10645521272001
+    "away_proj": 53.31655753212677,
+    "home_proj": 93.94696737037654
   },
   {
     "game": "401928844",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Union Commonwealth (KY) Bulldogs",
     "team_b": "Miami (OH) RedHawks",
+    "team_a_short": "Union Commonwealth (KY)",
+    "team_b_short": "Miami (OH)",
     "team_ids": [
       "2841",
       "193"
@@ -761,9 +590,11 @@
   {
     "game": "401928839",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Fairleigh Dickinson Knights",
     "team_b": "Villanova Wildcats",
+    "team_a_short": "Fairleigh Dickinson",
+    "team_b_short": "Villanova",
     "team_ids": [
       "161",
       "222"
@@ -796,9 +627,11 @@
   {
     "game": "401926831",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Molloy Lions",
     "team_b": "Hofstra Pride",
+    "team_a_short": "Molloy",
+    "team_b_short": "Hofstra",
     "team_ids": [
       "2404",
       "2275"
@@ -825,9 +658,11 @@
   {
     "game": "401925753",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Elms Blazers",
     "team_b": "Central Connecticut Blue Devils",
+    "team_a_short": "Elms",
+    "team_b_short": "Central Connecticut",
     "team_ids": [
       "111948",
       "2115"
@@ -854,9 +689,11 @@
   {
     "game": "401924916",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Westminster (UT) Griffins",
     "team_b": "UNLV Rebels",
+    "team_a_short": "Westminster (UT)",
+    "team_b_short": "UNLV",
     "team_ids": [
       "224",
       "2439"
@@ -883,9 +720,11 @@
   {
     "game": "401924864",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Quinnipiac Bobcats",
     "team_b": "Rider Broncs",
+    "team_a_short": "Quinnipiac",
+    "team_b_short": "Rider",
     "team_ids": [
       "2514",
       "2520"
@@ -918,9 +757,11 @@
   {
     "game": "401924767",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Siena Saints",
     "team_b": "Fairfield Stags",
+    "team_a_short": "Siena",
+    "team_b_short": "Fairfield",
     "team_ids": [
       "2561",
       "2217"
@@ -953,9 +794,11 @@
   {
     "game": "401922524",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northern Iowa Panthers",
     "team_b": "Belmont Bruins",
+    "team_a_short": "Northern Iowa",
+    "team_b_short": "Belmont",
     "team_ids": [
       "2460",
       "2057"
@@ -988,44 +831,48 @@
   {
     "game": "401922521",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Drake Bulldogs",
     "team_b": "Indiana State Sycamores",
+    "team_a_short": "Drake",
+    "team_b_short": "Indiana State",
     "team_ids": [
       "2181",
       "282"
     ],
     "status": "active",
-    "score_a": 83.99805670030202,
-    "score_b": 65.77076806386347,
+    "score_a": 84.13826955306455,
+    "score_b": 65.88055521110093,
     "pace": 66.62845079119161,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 85.69811891278182,
-    "edge": 25.068197652939293,
+    "win_pct": 84.17405124746024,
+    "edge": 23.544129987617723,
     "price": -154.0,
-    "line": 137.5,
-    "total": 149.7688247641655,
-    "main_total": 140.5,
+    "line": 138.5,
+    "total": 150.0188247641655,
+    "main_total": 141.5,
     "spread": 4.5,
     "market_provider": "fanduel",
-    "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 66.6 tempo; 149.8 projection",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 66.6 tempo; 150.0 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2181": {},
       "282": {}
     },
-    "away_proj": 83.99805670030202,
-    "home_proj": 65.77076806386347
+    "away_proj": 84.13826955306455,
+    "home_proj": 65.88055521110093
   },
   {
     "game": "401921196",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Iona Gaels",
     "team_b": "Merrimack Warriors",
+    "team_a_short": "Iona",
+    "team_b_short": "Merrimack",
     "team_ids": [
       "314",
       "2771"
@@ -1058,44 +905,48 @@
   {
     "game": "401920929",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Marist Red Foxes",
     "team_b": "Mount St. Mary's Mountaineers",
+    "team_a_short": "Marist",
+    "team_b_short": "Mount St. Mary's",
     "team_ids": [
       "2368",
       "116"
     ],
     "status": "active",
-    "score_a": 65.73723517114034,
-    "score_b": 58.683621318881954,
+    "score_a": 65.86932161754817,
+    "score_b": 58.80153487247413,
     "pace": 66.73988900169734,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 53.19109891798107,
-    "edge": -8.34736262048047,
-    "price": -160.0,
-    "line": 123.5,
-    "total": 124.42085649002229,
-    "main_total": 126.5,
+    "win_pct": 50.59269017598139,
+    "edge": -10.037231083861132,
+    "price": -154.0,
+    "line": 124.5,
+    "total": 124.67085649002229,
+    "main_total": 127.5,
     "spread": 2.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 66.7 tempo; 124.4 projection",
+    "reason": "No reported starter impacts; 66.7 tempo; 124.7 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2368": {},
       "116": {}
     },
-    "away_proj": 65.73723517114034,
-    "home_proj": 58.683621318881954
+    "away_proj": 65.86932161754817,
+    "home_proj": 58.80153487247413
   },
   {
     "game": "401920700",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Western New England Golden Bears",
     "team_b": "Vermont Catamounts",
+    "team_a_short": "Western New England",
+    "team_b_short": "Vermont",
     "team_ids": [
       "7933",
       "261"
@@ -1122,9 +973,11 @@
   {
     "game": "401919792",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "SUNY ESF Mighty Oaks",
     "team_b": "Le Moyne Dolphins",
+    "team_a_short": "SUNY ESF",
+    "team_b_short": "Le Moyne",
     "team_ids": [
       "131649",
       "2330"
@@ -1151,9 +1004,11 @@
   {
     "game": "401911066",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "East West Phantoms",
     "team_b": "Ball State Cardinals",
+    "team_a_short": "East West",
+    "team_b_short": "Ball State",
     "team_ids": [
       "3107",
       "2050"
@@ -1180,9 +1035,11 @@
   {
     "game": "401909758",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Mississippi Valley State Delta Devils",
     "team_b": "Baylor Bears",
+    "team_a_short": "Mississippi Valley State",
+    "team_b_short": "Baylor",
     "team_ids": [
       "2400",
       "239"
@@ -1211,9 +1068,11 @@
   {
     "game": "401906790",
     "start": "2026-12-30T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "North Florida Ospreys",
     "team_b": "Georgia Bulldogs",
+    "team_a_short": "North Florida",
+    "team_b_short": "Georgia",
     "team_ids": [
       "2454",
       "61"
@@ -1246,9 +1105,11 @@
   {
     "game": "401925082",
     "start": "2026-12-30T00:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northwestern State Demons",
     "team_b": "Stephen F. Austin Lumberjacks",
+    "team_a_short": "Northwestern State",
+    "team_b_short": "Stephen F. Austin",
     "team_ids": [
       "2466",
       "2617"
@@ -1281,9 +1142,11 @@
   {
     "game": "401911479",
     "start": "2026-12-30T00:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Lincoln (CA) Oaklanders",
     "team_b": "San Jos\u00e9 State Spartans",
+    "team_a_short": "Lincoln (CA)",
+    "team_b_short": "San Jos\u00e9 State",
     "team_ids": [
       "124946",
       "23"
@@ -1310,9 +1173,11 @@
   {
     "game": "401906875",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "East Texas A&M Lions",
     "team_b": "Texas Longhorns",
+    "team_a_short": "East Texas A&M",
+    "team_b_short": "Texas",
     "team_ids": [
       "2837",
       "251"
@@ -1344,62 +1209,66 @@
   {
     "game": "401921190",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Pennsylvania Quakers",
     "team_b": "Michigan State Spartans",
+    "team_a_short": "Pennsylvania",
+    "team_b_short": "Michigan State",
     "team_ids": [
       "219",
       "127"
     ],
     "status": "active",
-    "score_a": 68.92427045499294,
-    "score_b": 89.38129594924965,
+    "score_a": 69.1419642228766,
+    "score_b": 89.66360218136599,
     "pace": 69.25615094102888,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 80.3075491415758,
-    "edge": 17.90153410398182,
-    "price": -166.0,
-    "line": 148.5,
-    "total": 158.30556640424257,
-    "main_total": 151.5,
+    "win_pct": 76.49213585218804,
+    "edge": 17.308462382800283,
+    "price": -145.0,
+    "line": 150.5,
+    "total": 158.80556640424257,
+    "main_total": 153.5,
     "spread": 24.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 69.3 tempo; 158.3 projection",
+    "reason": "No reported starter impacts; 69.3 tempo; 158.8 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "219": {},
       "127": {}
     },
-    "away_proj": 68.92427045499294,
-    "home_proj": 89.38129594924965
+    "away_proj": 69.1419642228766,
+    "home_proj": 89.66360218136599
   },
   {
     "game": "401921830",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Alcorn State Braves",
     "team_b": "Vanderbilt Commodores",
+    "team_a_short": "Alcorn State",
+    "team_b_short": "Vanderbilt",
     "team_ids": [
       "2016",
       "238"
     ],
     "status": "active",
-    "score_a": 45.09034929821064,
-    "score_b": 122.19380802446027,
+    "score_a": 45.0229634351082,
+    "score_b": 122.01119388756271,
     "pace": 72.76639252883403,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 62.89437574139518,
+    "win_pct": 62.069934259435946,
     "edge": null,
     "price": null,
     "line": 163.5,
-    "total": 167.28415732267092,
+    "total": 167.03415732267092,
     "main_total": 166.5,
-    "spread": 48.5,
+    "spread": 49.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
@@ -1407,15 +1276,17 @@
       "2016": {},
       "238": {}
     },
-    "away_proj": 45.09034929821064,
-    "home_proj": 122.19380802446027
+    "away_proj": 45.0229634351082,
+    "home_proj": 122.01119388756271
   },
   {
     "game": "401909795",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "LSU New Orleans Privateers",
     "team_b": "Kansas Jayhawks",
+    "team_a_short": "LSU New Orleans",
+    "team_b_short": "Kansas",
     "team_ids": [
       "2443",
       "2305"
@@ -1444,9 +1315,11 @@
   {
     "game": "401918094",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "NC State Wolfpack",
     "team_b": "Miami Hurricanes",
+    "team_a_short": "NC State",
+    "team_b_short": "Miami",
     "team_ids": [
       "152",
       "2390"
@@ -1479,9 +1352,11 @@
   {
     "game": "401920815",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Prairie View A&M Panthers",
     "team_b": "Texas A&M Aggies",
+    "team_a_short": "Prairie View A&M",
+    "team_b_short": "Texas A&M",
     "team_ids": [
       "2504",
       "245"
@@ -1510,79 +1385,85 @@
   {
     "game": "401925111",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UT Rio Grande Valley Vaqueros",
     "team_b": "Arkansas Razorbacks",
+    "team_a_short": "UT Rio Grande Valley",
+    "team_b_short": "Arkansas",
     "team_ids": [
       "292",
       "8"
     ],
     "status": "active",
-    "score_a": 64.40768093397584,
-    "score_b": 89.65589803870282,
+    "score_a": 64.30316615935574,
+    "score_b": 89.5104128133229,
     "pace": 66.62211746743593,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 86.26900381051009,
-    "edge": 23.862988772916104,
+    "win_pct": 85.78581728153235,
+    "edge": 23.379802243938364,
     "price": -166.0,
     "line": 141.5,
-    "total": 154.06357897267864,
+    "total": 153.81357897267864,
     "main_total": 144.5,
-    "spread": 22.5,
+    "spread": 23.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 66.6 tempo; 154.1 projection",
+    "reason": "No reported starter impacts; 66.6 tempo; 153.8 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "292": {},
       "8": {}
     },
-    "away_proj": 64.40768093397584,
-    "home_proj": 89.65589803870282
+    "away_proj": 64.30316615935574,
+    "home_proj": 89.5104128133229
   },
   {
     "game": "401922523",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UIC Flames",
     "team_b": "Murray State Racers",
+    "team_a_short": "UIC",
+    "team_b_short": "Murray State",
     "team_ids": [
       "82",
       "93"
     ],
     "status": "active",
-    "score_a": 67.59426754246644,
-    "score_b": 84.01156684146108,
+    "score_a": 67.48280371289626,
+    "score_b": 83.87303067103126,
     "pace": 68.61135802131301,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 67.14735019914487,
-    "edge": 6.517428939302339,
-    "price": -154.0,
-    "line": 146.5,
-    "total": 151.60583438392752,
-    "main_total": 149.5,
+    "win_pct": 69.46950262204173,
+    "edge": 10.28582915265398,
+    "price": -145.0,
+    "line": 145.5,
+    "total": 151.35583438392752,
+    "main_total": 148.5,
     "spread": 10.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 68.6 tempo; 151.6 projection",
+    "reason": "No reported starter impacts; 68.6 tempo; 151.4 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "82": {},
       "93": {}
     },
-    "away_proj": 67.59426754246644,
-    "home_proj": 84.01156684146108
+    "away_proj": 67.48280371289626,
+    "home_proj": 83.87303067103126
   },
   {
     "game": "401922522",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Illinois State Redbirds",
     "team_b": "Evansville Purple Aces",
+    "team_a_short": "Illinois State",
+    "team_b_short": "Evansville",
     "team_ids": [
       "2287",
       "339"
@@ -1615,9 +1496,11 @@
   {
     "game": "401919743",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Chicago State Cougars",
     "team_b": "Northwestern Wildcats",
+    "team_a_short": "Chicago State",
+    "team_b_short": "Northwestern",
     "team_ids": [
       "2130",
       "77"
@@ -1650,9 +1533,11 @@
   {
     "game": "401919055",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Oral Roberts Golden Eagles",
     "team_b": "TCU Horned Frogs",
+    "team_a_short": "Oral Roberts",
+    "team_b_short": "TCU",
     "team_ids": [
       "198",
       "2628"
@@ -1685,9 +1570,11 @@
   {
     "game": "401917593",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Dominican (CA) Penguins",
     "team_b": "Santa Clara Broncos",
+    "team_a_short": "Dominican (CA)",
+    "team_b_short": "Santa Clara",
     "team_ids": [
       "2957",
       "2541"
@@ -1714,9 +1601,11 @@
   {
     "game": "401916312",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UTSA Roadrunners",
     "team_b": "Minnesota Golden Gophers",
+    "team_a_short": "UTSA",
+    "team_b_short": "Minnesota",
     "team_ids": [
       "2636",
       "135"
@@ -1749,9 +1638,11 @@
   {
     "game": "401911355",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Justice Lions",
     "team_b": "Grand Canyon Lopes",
+    "team_a_short": "Justice",
+    "team_b_short": "Grand Canyon",
     "team_ids": [
       "130183",
       "2253"
@@ -1778,9 +1669,11 @@
   {
     "game": "401909806",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Omaha Mavericks",
     "team_b": "Kansas State Wildcats",
+    "team_a_short": "Omaha",
+    "team_b_short": "Kansas State",
     "team_ids": [
       "2437",
       "2306"
@@ -1813,9 +1706,11 @@
   {
     "game": "401909782",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "New Hampshire Wildcats",
     "team_b": "Iowa State Cyclones",
+    "team_a_short": "New Hampshire",
+    "team_b_short": "Iowa State",
     "team_ids": [
       "160",
       "66"
@@ -1847,9 +1742,11 @@
   {
     "game": "401909770",
     "start": "2026-12-30T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Denver Pioneers",
     "team_b": "Colorado Buffaloes",
+    "team_a_short": "Denver",
+    "team_b_short": "Colorado",
     "team_ids": [
       "2172",
       "38"
@@ -1882,114 +1779,122 @@
   {
     "game": "401920805",
     "start": "2026-12-30T01:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Morgan State Bears",
     "team_b": "Auburn Tigers",
+    "team_a_short": "Morgan State",
+    "team_b_short": "Auburn",
     "team_ids": [
       "2415",
       "2"
     ],
     "status": "active",
-    "score_a": 50.10421758198754,
-    "score_b": 105.597754445504,
+    "score_a": 50.02376866902653,
+    "score_b": 105.42820335846498,
     "pace": 69.63842043934179,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 60.96597554809584,
-    "edge": 0.6485152306355269,
-    "price": -152.0,
+    "win_pct": 60.129219697677705,
+    "edge": 0.45180034283899273,
+    "price": -148.0,
     "line": 152.5,
-    "total": 155.70197202749154,
+    "total": 155.45197202749154,
     "main_total": 155.5,
-    "spread": 39.5,
+    "spread": 40.5,
     "market_provider": "fanduel",
     "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 69.6 tempo; 155.7 projection",
+    "reason": "No reported starter impacts; 69.6 tempo; 155.5 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2415": {},
       "2": {}
     },
-    "away_proj": 50.10421758198754,
-    "home_proj": 105.597754445504
+    "away_proj": 50.02376866902653,
+    "home_proj": 105.42820335846498
   },
   {
     "game": "401920731",
     "start": "2026-12-30T01:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "South Dakota Coyotes",
     "team_b": "Iowa Hawkeyes",
+    "team_a_short": "South Dakota",
+    "team_b_short": "Iowa",
     "team_ids": [
       "233",
       "2294"
     ],
     "status": "active",
-    "score_a": 62.09623185552599,
-    "score_b": 89.9706177885774,
+    "score_a": 61.99414479315695,
+    "score_b": 89.82270485094644,
     "pace": 63.927634697649715,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 96.31460017134003,
-    "edge": 35.07429009382065,
-    "price": -158.0,
-    "line": 131.5,
-    "total": 152.06684964410337,
-    "main_total": 134.5,
+    "win_pct": 96.8104595071943,
+    "edge": 35.87295950719429,
+    "price": -156.0,
+    "line": 130.5,
+    "total": 151.81684964410337,
+    "main_total": 133.5,
     "spread": 21.5,
     "market_provider": "fanduel",
     "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 63.9 tempo; 152.1 projection",
+    "reason": "No reported starter impacts; 63.9 tempo; 151.8 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "233": {},
       "2294": {}
     },
-    "away_proj": 62.09623185552599,
-    "home_proj": 89.9706177885774
+    "away_proj": 61.99414479315695,
+    "home_proj": 89.82270485094644
   },
   {
     "game": "401917592",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Pacific Tigers",
     "team_b": "Utah State Aggies",
+    "team_a_short": "Pacific",
+    "team_b_short": "Utah State",
     "team_ids": [
       "279",
       "328"
     ],
     "status": "active",
-    "score_a": 60.12184164047964,
-    "score_b": 93.81587545343173,
+    "score_a": 60.2194815216853,
+    "score_b": 93.96823557222608,
     "pace": 68.19610163380086,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 58.39368867073683,
-    "edge": -2.236232589105691,
+    "win_pct": 55.83384848281001,
+    "edge": -4.796072777032512,
     "price": -154.0,
-    "line": 151.5,
-    "total": 153.93771709391137,
-    "main_total": 154.5,
+    "line": 152.5,
+    "total": 154.18771709391137,
+    "main_total": 155.5,
     "spread": 21.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 68.2 tempo; 153.9 projection",
+    "reason": "No reported starter impacts; 68.2 tempo; 154.2 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "279": {},
       "328": {}
     },
-    "away_proj": 60.12184164047964,
-    "home_proj": 93.81587545343173
+    "away_proj": 60.2194815216853,
+    "home_proj": 93.96823557222608
   },
   {
     "game": "401944365",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northern New Mexico Eagles",
     "team_b": "New Mexico Lobos",
+    "team_a_short": "Northern New Mexico",
+    "team_b_short": "New Mexico",
     "team_ids": [
       "3141",
       "167"
@@ -2016,9 +1921,11 @@
   {
     "game": "401929618",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "New Mexico Highlands Cowboys",
     "team_b": "UTEP Miners",
+    "team_a_short": "New Mexico Highlands",
+    "team_b_short": "UTEP",
     "team_ids": [
       "2424",
       "2638"
@@ -2045,9 +1952,11 @@
   {
     "game": "401929183",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Fresno State Bulldogs",
     "team_b": "UC Irvine Anteaters",
+    "team_a_short": "Fresno State",
+    "team_b_short": "UC Irvine",
     "team_ids": [
       "278",
       "300"
@@ -2080,9 +1989,11 @@
   {
     "game": "401925019",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Lamar Cardinals",
     "team_b": "Boise State Broncos",
+    "team_a_short": "Lamar",
+    "team_b_short": "Boise State",
     "team_ids": [
       "2320",
       "68"
@@ -2115,9 +2026,11 @@
   {
     "game": "401922525",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Valparaiso Beacons",
     "team_b": "Bradley Braves",
+    "team_a_short": "Valparaiso",
+    "team_b_short": "Bradley",
     "team_ids": [
       "2674",
       "71"
@@ -2150,9 +2063,11 @@
   {
     "game": "401920958",
     "start": "2026-12-30T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Southern Illinois Salukis",
     "team_b": "Arizona State Sun Devils",
+    "team_a_short": "Southern Illinois",
+    "team_b_short": "Arizona State",
     "team_ids": [
       "79",
       "9"
@@ -2185,9 +2100,11 @@
   {
     "game": "401926140",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "San Diego State Aztecs",
     "team_b": "UCLA Bruins",
+    "team_a_short": "San Diego State",
+    "team_b_short": "UCLA",
     "team_ids": [
       "21",
       "26"
@@ -2220,9 +2137,11 @@
   {
     "game": "401921070",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Yale Bulldogs",
     "team_b": "San Francisco Dons",
+    "team_a_short": "Yale",
+    "team_b_short": "San Francisco",
     "team_ids": [
       "43",
       "2539"
@@ -2255,44 +2174,48 @@
   {
     "game": "401917594",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Pepperdine Waves",
     "team_b": "Loyola Marymount Lions",
+    "team_a_short": "Pepperdine",
+    "team_b_short": "Loyola Marymount",
     "team_ids": [
       "2492",
       "2351"
     ],
     "status": "active",
-    "score_a": 81.9425830145256,
-    "score_b": 69.76039556088837,
+    "score_a": 82.07762087565399,
+    "score_b": 69.87535769975996,
     "pace": 67.41361850868587,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 76.21706998898439,
-    "edge": 14.97675991146501,
-    "price": -158.0,
-    "line": 143.5,
-    "total": 151.70297857541397,
-    "main_total": 146.5,
+    "win_pct": 74.15350426500646,
+    "edge": 13.523583005163943,
+    "price": -154.0,
+    "line": 144.5,
+    "total": 151.95297857541397,
+    "main_total": 147.5,
     "spread": 2.5,
     "market_provider": "fanduel",
-    "alternate_provider": "fanduel",
-    "reason": "No reported starter impacts; 67.4 tempo; 151.7 projection",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 67.4 tempo; 152.0 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2492": {},
       "2351": {}
     },
-    "away_proj": 81.9425830145256,
-    "home_proj": 69.76039556088837
+    "away_proj": 82.07762087565399,
+    "home_proj": 69.87535769975996
   },
   {
     "game": "401917591",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Princeton Tigers",
     "team_b": "Saint Mary's Gaels",
+    "team_a_short": "Princeton",
+    "team_b_short": "Saint Mary's",
     "team_ids": [
       "163",
       "2608"
@@ -2325,44 +2248,48 @@
   {
     "game": "401911464",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "South Dakota State Jackrabbits",
     "team_b": "Nevada Wolf Pack",
+    "team_a_short": "South Dakota State",
+    "team_b_short": "Nevada",
     "team_ids": [
       "2571",
       "2440"
     ],
     "status": "active",
-    "score_a": 69.53924729980193,
-    "score_b": 89.916598995903,
+    "score_a": 69.43022143321369,
+    "score_b": 89.77562486249124,
     "pace": 67.92892890218522,
     "side": "OVER",
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
-    "win_pct": 87.00431927597232,
-    "edge": 28.670985942638982,
-    "price": -140.0,
-    "line": 146.5,
-    "total": 159.45584629570493,
-    "main_total": 149.5,
+    "win_pct": 88.3332656739152,
+    "edge": 26.794804135453653,
+    "price": -160.0,
+    "line": 145.5,
+    "total": 159.20584629570493,
+    "main_total": 148.5,
     "spread": 17.5,
     "market_provider": "fanduel",
     "alternate_provider": "draftkings",
-    "reason": "No reported starter impacts; 67.9 tempo; 159.5 projection",
+    "reason": "No reported starter impacts; 67.9 tempo; 159.2 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2571": {},
       "2440": {}
     },
-    "away_proj": 69.53924729980193,
-    "home_proj": 89.916598995903
+    "away_proj": 69.43022143321369,
+    "home_proj": 89.77562486249124
   },
   {
     "game": "401911344",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Air Force Falcons",
     "team_b": "Utah Utes",
+    "team_a_short": "Air Force",
+    "team_b_short": "Utah",
     "team_ids": [
       "2005",
       "254"
@@ -2375,8 +2302,8 @@
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
     "win_pct": 86.98827811621967,
-    "edge": 27.80460464683192,
-    "price": -145.0,
+    "edge": 26.358356856377153,
+    "price": -154.0,
     "line": 159.5,
     "total": 172.44712772936265,
     "main_total": 162.5,
@@ -2395,9 +2322,11 @@
   {
     "game": "401906768",
     "start": "2026-12-30T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Samford Bulldogs",
     "team_b": "Alabama Crimson Tide",
+    "team_a_short": "Samford",
+    "team_b_short": "Alabama",
     "team_ids": [
       "2535",
       "333"
@@ -2410,8 +2339,8 @@
     "decision": "PLAY",
     "tier": "TOP PRIORITY",
     "win_pct": 84.20983090619887,
-    "edge": 25.87649757286553,
-    "price": -140.0,
+    "edge": 25.026157436811115,
+    "price": -145.0,
     "line": 166.5,
     "total": 178.0358700860006,
     "main_total": 169.5,
@@ -2430,102 +2359,119 @@
   {
     "game": "401925736",
     "start": "2026-12-30T17:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Toledo Rockets",
     "team_b": "Michigan Wolverines",
+    "team_a_short": "Toledo",
+    "team_b_short": "Michigan",
     "team_ids": [
       "2649",
       "130"
     ],
     "status": "active",
-    "score_a": 72.14880525262656,
-    "score_b": 93.62330984310272,
+    "score_a": 70.8135106502016,
+    "score_b": 91.89057567159536,
     "pace": 72.66826178513915,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 50.707951209656144,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 165.77211509572928,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 162.5,
+    "total": 162.70408632179695,
+    "main_total": 165.5,
+    "spread": 23.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2649": {},
       "130": {}
     },
-    "away_proj": 72.14880525262656,
-    "home_proj": 93.62330984310272
+    "away_proj": 70.8135106502016,
+    "home_proj": 91.89057567159536
   },
   {
     "game": "401911837",
     "start": "2026-12-30T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Chattanooga Mocs",
     "team_b": "Western Carolina Catamounts",
+    "team_a_short": "Chattanooga",
+    "team_b_short": "Western Carolina",
     "team_ids": [
       "236",
       "2717"
     ],
     "status": "active",
-    "score_a": 85.22161714506557,
-    "score_b": 77.97073519381495,
+    "score_a": 83.1729187471889,
+    "score_b": 76.09634550697147,
     "pace": 67.35459033329498,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 90.04786719116093,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 163.1923523388805,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 144.5,
+    "total": 159.2692642541604,
+    "main_total": 147.5,
+    "spread": 2.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "236": {},
       "2717": {}
     },
-    "away_proj": 85.22161714506557,
-    "home_proj": 77.97073519381495
+    "away_proj": 83.1729187471889,
+    "home_proj": 76.09634550697147
   },
   {
     "game": "401926066",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "New Haven Chargers",
     "team_b": "Nebraska Cornhuskers",
+    "team_a_short": "New Haven",
+    "team_b_short": "Nebraska",
     "team_ids": [
       "2441",
       "158"
     ],
     "status": "active",
-    "score_a": 45.556001868875875,
-    "score_b": 100.02911474390415,
+    "score_a": 43.04601034916823,
+    "score_b": 94.51782711041679,
     "pace": 66.90206486160332,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 53.68526254640299,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 145.58511661278,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 136.5,
+    "total": 137.56383745958502,
+    "main_total": 139.5,
+    "spread": 37.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2441": {},
       "158": {}
     },
-    "away_proj": 45.556001868875875,
-    "home_proj": 100.02911474390415
+    "away_proj": 43.04601034916823,
+    "home_proj": 94.51782711041679
   },
   {
     "game": "401929052",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Culver Stockton Wildcats",
     "team_b": "Western Illinois Leathernecks",
+    "team_a_short": "Culver Stockton",
+    "team_b_short": "Western Illinois",
     "team_ids": [
       "510",
       "2710"
@@ -2552,40 +2498,47 @@
   {
     "game": "401927750",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Temple Owls",
     "team_b": "Rice Owls",
+    "team_a_short": "Temple",
+    "team_b_short": "Rice",
     "team_ids": [
       "218",
       "242"
     ],
     "status": "active",
-    "score_a": 88.53948480069194,
-    "score_b": 85.5209349739686,
+    "score_a": 85.67052707566499,
+    "score_b": 82.7497877553304,
     "pace": 68.6230808086838,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 95.83811352439852,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 174.06041977466055,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 148.5,
+    "total": 168.4203148309954,
+    "main_total": 151.5,
+    "spread": 1.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "218": {},
       "242": {}
     },
-    "away_proj": 88.53948480069194,
-    "home_proj": 85.5209349739686
+    "away_proj": 85.67052707566499,
+    "home_proj": 82.7497877553304
   },
   {
     "game": "401921291",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Army Black Knights",
     "team_b": "Holy Cross Crusaders",
+    "team_a_short": "Army",
+    "team_b_short": "Holy Cross",
     "team_ids": [
       "349",
       "107"
@@ -2614,9 +2567,11 @@
   {
     "game": "401921271",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Boston University Terriers",
     "team_b": "Loyola Maryland Greyhounds",
+    "team_a_short": "Boston University",
+    "team_b_short": "Loyola Maryland",
     "team_ids": [
       "104",
       "2352"
@@ -2645,9 +2600,11 @@
   {
     "game": "401918097",
     "start": "2026-12-30T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Stanford Cardinal",
     "team_b": "Notre Dame Fighting Irish",
+    "team_a_short": "Stanford",
+    "team_b_short": "Notre Dame",
     "team_ids": [
       "24",
       "87"
@@ -2679,26 +2636,28 @@
   {
     "game": "401921891",
     "start": "2026-12-30T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Oregon Ducks",
     "team_b": "Ohio State Buckeyes",
+    "team_a_short": "Oregon",
+    "team_b_short": "Ohio State",
     "team_ids": [
       "2483",
       "194"
     ],
     "status": "active",
-    "score_a": 82.83542802327383,
-    "score_b": 89.76830779063287,
+    "score_a": 82.95540721670302,
+    "score_b": 89.89832859720369,
     "pace": 69.67763779922913,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 94.22837694364358,
+    "win_pct": 93.43532286791866,
     "edge": null,
     "price": null,
-    "line": 154.5,
-    "total": 172.60373581390672,
-    "main_total": 157.5,
+    "line": 155.5,
+    "total": 172.85373581390672,
+    "main_total": 158.5,
     "spread": 9.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
@@ -2707,63 +2666,70 @@
       "2483": {},
       "194": {}
     },
-    "away_proj": 82.83542802327383,
-    "home_proj": 89.76830779063287
+    "away_proj": 82.95540721670302,
+    "home_proj": 89.89832859720369
   },
   {
     "game": "401921248",
     "start": "2026-12-30T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Lafayette Leopards",
     "team_b": "Navy Midshipmen",
+    "team_a_short": "Lafayette",
+    "team_b_short": "Navy",
     "team_ids": [
       "322",
       "2426"
     ],
     "status": "active",
-    "score_a": 74.90709970230114,
-    "score_b": 68.23016683170253,
+    "score_a": 73.6462476149994,
+    "score_b": 67.08170228550337,
     "pace": 65.92373948659083,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 81.31024214202168,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 143.1372665340037,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 130.5,
+    "total": 140.72794990050278,
+    "main_total": 133.5,
+    "spread": 1.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "322": {},
       "2426": {}
     },
-    "away_proj": 74.90709970230114,
-    "home_proj": 68.23016683170253
+    "away_proj": 73.6462476149994,
+    "home_proj": 67.08170228550337
   },
   {
     "game": "401920580",
     "start": "2026-12-30T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Seton Hall Pirates",
     "team_b": "DePaul Blue Demons",
+    "team_a_short": "Seton Hall",
+    "team_b_short": "DePaul",
     "team_ids": [
       "2550",
       "305"
     ],
     "status": "active",
-    "score_a": 62.102261646571556,
-    "score_b": 62.74360084579089,
+    "score_a": 62.22661951556054,
+    "score_b": 62.86924297680189,
     "pace": 67.24659504979672,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 44.28141801762307,
+    "win_pct": 41.72024816682426,
     "edge": null,
     "price": null,
-    "line": 126.5,
-    "total": 124.84586249236244,
-    "main_total": 129.5,
+    "line": 127.5,
+    "total": 125.09586249236244,
+    "main_total": 130.5,
     "spread": 4.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
@@ -2772,15 +2738,17 @@
       "2550": {},
       "305": {}
     },
-    "away_proj": 62.102261646571556,
-    "home_proj": 62.74360084579089
+    "away_proj": 62.22661951556054,
+    "home_proj": 62.86924297680189
   },
   {
     "game": "401918096",
     "start": "2026-12-30T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "California Golden Bears",
     "team_b": "North Carolina Tar Heels",
+    "team_a_short": "California",
+    "team_b_short": "North Carolina",
     "team_ids": [
       "25",
       "153"
@@ -2812,9 +2780,11 @@
   {
     "game": "401924926",
     "start": "2026-12-30T21:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "American University Eagles",
     "team_b": "Lehigh Mountain Hawks",
+    "team_a_short": "American University",
+    "team_b_short": "Lehigh",
     "team_ids": [
       "44",
       "2329"
@@ -2843,26 +2813,28 @@
   {
     "game": "401920581",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "St. John's Red Storm",
     "team_b": "Providence Friars",
+    "team_a_short": "St. John's",
+    "team_b_short": "Providence",
     "team_ids": [
       "2599",
       "2507"
     ],
     "status": "active",
-    "score_a": 81.81720683056503,
-    "score_b": 68.13907893556582,
+    "score_a": 81.4080015424411,
+    "score_b": 67.79828422368975,
     "pace": 71.10190765421152,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 41.24712580069536,
+    "win_pct": 48.98119749207822,
     "edge": null,
     "price": null,
-    "line": 152.5,
-    "total": 149.95628576613086,
-    "main_total": 155.5,
+    "line": 149.5,
+    "total": 149.20628576613086,
+    "main_total": 152.5,
     "spread": 4.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
@@ -2871,15 +2843,17 @@
       "2599": {},
       "2507": {}
     },
-    "away_proj": 81.81720683056503,
-    "home_proj": 68.13907893556582
+    "away_proj": 81.4080015424411,
+    "home_proj": 67.79828422368975
   },
   {
     "game": "401921892",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "USC Trojans",
     "team_b": "Purdue Boilermakers",
+    "team_a_short": "USC",
+    "team_b_short": "Purdue",
     "team_ids": [
       "30",
       "2509"
@@ -2911,164 +2885,192 @@
   {
     "game": "401919216",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northern Illinois Huskies",
     "team_b": "Youngstown State Penguins",
+    "team_a_short": "Northern Illinois",
+    "team_b_short": "Youngstown State",
     "team_ids": [
       "2459",
       "2754"
     ],
     "status": "active",
-    "score_a": 83.01797884053182,
-    "score_b": 78.27738807427308,
+    "score_a": 80.72818059298964,
+    "score_b": 76.11834459311403,
     "pace": 66.42717717883438,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 92.2405117820761,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 161.2953669148049,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 140.5,
+    "total": 156.8465251861037,
+    "main_total": 143.5,
+    "spread": 1.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2459": {},
       "2754": {}
     },
-    "away_proj": 83.01797884053182,
-    "home_proj": 78.27738807427308
+    "away_proj": 80.72818059298964,
+    "home_proj": 76.11834459311403
   },
   {
     "game": "401911838",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Tennessee Tech Golden Eagles",
     "team_b": "Wofford Terriers",
+    "team_a_short": "Tennessee Tech",
+    "team_b_short": "Wofford",
     "team_ids": [
       "2635",
       "2747"
     ],
     "status": "active",
-    "score_a": 109.64647199062041,
-    "score_b": 85.03149793137932,
+    "score_a": 106.8053143409303,
+    "score_b": 82.8281631005695,
     "pace": 72.96523171742803,
     "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "total": 194.67796992199973,
-    "reason": "No reported starter impacts; Market unavailable",
+    "decision": "PLAY",
+    "tier": "TOP PRIORITY",
+    "win_pct": 94.25820005715264,
+    "edge": 36.81139154651433,
+    "price": -135.0,
+    "line": 171.5,
+    "total": 189.6334774414998,
+    "main_total": 174.5,
+    "spread": 9.5,
+    "market_provider": "fanduel",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 73.0 tempo; 189.6 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2635": {},
       "2747": {}
     },
-    "away_proj": 109.64647199062041,
-    "home_proj": 85.03149793137932
+    "away_proj": 106.8053143409303,
+    "home_proj": 82.8281631005695
   },
   {
     "game": "401911836",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Furman Paladins",
     "team_b": "VMI Keydets",
+    "team_a_short": "Furman",
+    "team_b_short": "VMI",
     "team_ids": [
       "231",
       "2678"
     ],
     "status": "active",
-    "score_a": 90.03247721053188,
-    "score_b": 72.90822438894358,
+    "score_a": 88.59023132047895,
+    "score_b": 71.74029487912765,
     "pace": 68.89869807678096,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 82.68486078689594,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 162.94070159947546,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 149.5,
+    "total": 160.3305261996066,
+    "main_total": 152.5,
+    "spread": 7.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "231": {},
       "2678": {}
     },
-    "away_proj": 90.03247721053188,
-    "home_proj": 72.90822438894358
+    "away_proj": 88.59023132047895,
+    "home_proj": 71.74029487912765
   },
   {
     "game": "401911835",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "East Tennessee State Buccaneers",
     "team_b": "Mercer Bears",
+    "team_a_short": "East Tennessee State",
+    "team_b_short": "Mercer",
     "team_ids": [
       "2193",
       "2382"
     ],
     "status": "active",
-    "score_a": 83.49621331692519,
-    "score_b": 75.51544570069169,
+    "score_a": 82.7726772883279,
+    "score_b": 74.86106697488476,
     "pace": 70.03001841656199,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 73.24782740942202,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 159.01165901761686,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 150.5,
+    "total": 157.63374426321263,
+    "main_total": 153.5,
+    "spread": 1.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2193": {},
       "2382": {}
     },
-    "away_proj": 83.49621331692519,
-    "home_proj": 75.51544570069169
+    "away_proj": 82.7726772883279,
+    "home_proj": 74.86106697488476
   },
   {
     "game": "401911067",
     "start": "2026-12-30T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Akron Zips",
     "team_b": "Massachusetts Minutemen",
+    "team_a_short": "Akron",
+    "team_b_short": "Massachusetts",
     "team_ids": [
       "2006",
       "113"
     ],
     "status": "active",
-    "score_a": 75.6525147853329,
-    "score_b": 65.06877407115063,
+    "score_a": 76.56358259386717,
+    "score_b": 65.85238404849548,
     "pace": 68.77104523115679,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 42.80973338050055,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 140.7212888564835,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 144.5,
+    "total": 142.41596664236263,
+    "main_total": 147.5,
+    "spread": 5.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2006": {},
       "113": {}
     },
-    "away_proj": 75.6525147853329,
-    "home_proj": 65.06877407115063
+    "away_proj": 76.56358259386717,
+    "home_proj": 65.85238404849548
   },
   {
     "game": "401929422",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Thomas Night Hawks",
     "team_b": "Florida A&M Rattlers",
+    "team_a_short": "Thomas",
+    "team_b_short": "Florida A&M",
     "team_ids": [
       "7639",
       "50"
@@ -3095,164 +3097,191 @@
   {
     "game": "401927339",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Saint Louis Billikens",
     "team_b": "Fordham Rams",
+    "team_a_short": "Saint Louis",
+    "team_b_short": "Fordham",
     "team_ids": [
       "139",
       "2230"
     ],
     "status": "active",
-    "score_a": 87.58961786106394,
-    "score_b": 77.38740794959811,
+    "score_a": 86.19900198202394,
+    "score_b": 76.15876737597259,
     "pace": 69.41118048086346,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 82.74544845613691,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 164.97702581066204,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 151.5,
+    "total": 162.35776935799652,
+    "main_total": 154.5,
+    "spread": 6.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "139": {},
       "2230": {}
     },
-    "away_proj": 87.58961786106394,
-    "home_proj": 77.38740794959811
+    "away_proj": 86.19900198202394,
+    "home_proj": 76.15876737597259
   },
   {
     "game": "401927338",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Richmond Spiders",
     "team_b": "George Mason Patriots",
+    "team_a_short": "Richmond",
+    "team_b_short": "George Mason",
     "team_ids": [
       "257",
       "2244"
     ],
     "status": "active",
-    "score_a": 70.84769630000811,
-    "score_b": 87.41195261261859,
+    "score_a": 69.30775950301901,
+    "score_b": 85.511977181451,
     "pace": 67.62229299697937,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 87.66165319319343,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 158.2596489126267,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 141.5,
+    "total": 154.81973668447,
+    "main_total": 144.5,
+    "spread": 8.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "257": {},
       "2244": {}
     },
-    "away_proj": 70.84769630000811,
-    "home_proj": 87.41195261261859
+    "away_proj": 69.30775950301901,
+    "home_proj": 85.511977181451
   },
   {
     "game": "401927337",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Rhode Island Rams",
     "team_b": "Saint Joseph's Hawks",
+    "team_a_short": "Rhode Island",
+    "team_b_short": "Saint Joseph's",
     "team_ids": [
       "227",
       "2603"
     ],
     "status": "active",
-    "score_a": 69.83937141741892,
-    "score_b": 72.65678222083932,
+    "score_a": 70.08489974704037,
+    "score_b": 72.91221548165333,
     "pace": 68.16120729232613,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 55.178954696972646,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 142.49615363825825,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 141.5,
+    "total": 142.9971152286937,
+    "main_total": 144.5,
+    "spread": 5.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "227": {},
       "2603": {}
     },
-    "away_proj": 69.83937141741892,
-    "home_proj": 72.65678222083932
+    "away_proj": 70.08489974704037,
+    "home_proj": 72.91221548165333
   },
   {
     "game": "401927336",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "La Salle Explorers",
     "team_b": "Dayton Flyers",
+    "team_a_short": "La Salle",
+    "team_b_short": "Dayton",
     "team_ids": [
       "2325",
       "2168"
     ],
     "status": "active",
-    "score_a": 69.09806904635377,
-    "score_b": 87.25110246613094,
+    "score_a": 67.4574318294676,
+    "score_b": 85.17944680489596,
     "pace": 66.82629884366388,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 89.05191634194647,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 156.3491715124847,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 138.5,
+    "total": 152.63687863436354,
+    "main_total": 141.5,
+    "spread": 10.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2325": {},
       "2168": {}
     },
-    "away_proj": 69.09806904635377,
-    "home_proj": 87.25110246613094
+    "away_proj": 67.4574318294676,
+    "home_proj": 85.17944680489596
   },
   {
     "game": "401927334",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Davidson Wildcats",
     "team_b": "Duquesne Dukes",
+    "team_a_short": "Davidson",
+    "team_b_short": "Duquesne",
     "team_ids": [
       "2166",
       "2184"
     ],
     "status": "active",
-    "score_a": 79.38773634020592,
-    "score_b": 68.38894596168939,
+    "score_a": 77.60463068098171,
+    "score_b": 66.85288104543974,
     "pace": 65.3735698823725,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 87.00738191906206,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 147.7766823018953,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 131.5,
+    "total": 144.45751172642147,
+    "main_total": 134.5,
+    "spread": 3.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2166": {},
       "2184": {}
     },
-    "away_proj": 79.38773634020592,
-    "home_proj": 68.38894596168939
+    "away_proj": 77.60463068098171,
+    "home_proj": 66.85288104543974
   },
   {
     "game": "401925667",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Talladega Tornadoes",
     "team_b": "Alabama State Hornets",
+    "team_a_short": "Talladega",
+    "team_b_short": "Alabama State",
     "team_ids": [
       "2625",
       "2011"
@@ -3279,40 +3308,48 @@
   {
     "game": "401920780",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Colgate Raiders",
     "team_b": "Bucknell Bison",
+    "team_a_short": "Colgate",
+    "team_b_short": "Bucknell",
     "team_ids": [
       "2142",
       "2083"
     ],
     "status": "active",
-    "score_a": 73.23494470707746,
-    "score_b": 63.00183313471184,
+    "score_a": 73.40470797947508,
+    "score_b": 63.14787540186691,
     "pace": 66.14148761321619,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "total": 136.2367778417893,
-    "reason": "No reported starter impacts; Market unavailable",
+    "win_pct": 57.082915064218334,
+    "edge": -4.45554647424321,
+    "price": -160.0,
+    "line": 134.5,
+    "total": 136.55258338134198,
+    "main_total": 137.5,
+    "spread": 4.5,
+    "market_provider": "fanduel",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 66.1 tempo; 136.6 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2142": {},
       "2083": {}
     },
-    "away_proj": 73.23494470707746,
-    "home_proj": 63.00183313471184
+    "away_proj": 73.40470797947508,
+    "home_proj": 63.14787540186691
   },
   {
     "game": "401919219",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Robert Morris Colonials",
     "team_b": "Purdue Fort Wayne Mastodons",
+    "team_a_short": "Robert Morris",
+    "team_b_short": "Purdue Fort Wayne",
     "team_ids": [
       "2523",
       "2870"
@@ -3341,40 +3378,47 @@
   {
     "game": "401919218",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Wright State Raiders",
     "team_b": "Cleveland State Vikings",
+    "team_a_short": "Wright State",
+    "team_b_short": "Cleveland State",
     "team_ids": [
       "2750",
       "325"
     ],
     "status": "active",
-    "score_a": 92.6968607886907,
-    "score_b": 69.2082394941871,
+    "score_a": 90.77812766569257,
+    "score_b": 67.77569754646576,
     "pace": 67.95264914996552,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 87.18364806703987,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 161.9051002828778,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 145.5,
+    "total": 158.55382521215836,
+    "main_total": 148.5,
+    "spread": 10.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2750": {},
       "325": {}
     },
-    "away_proj": 92.6968607886907,
-    "home_proj": 69.2082394941871
+    "away_proj": 90.77812766569257,
+    "home_proj": 67.77569754646576
   },
   {
     "game": "401919217",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "IU Indianapolis Jaguars",
     "team_b": "Northern Kentucky Norse",
+    "team_a_short": "IU Indianapolis",
+    "team_b_short": "Northern Kentucky",
     "team_ids": [
       "85",
       "94"
@@ -3403,102 +3447,119 @@
   {
     "game": "401919215",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Milwaukee Panthers",
     "team_b": "Detroit Mercy Titans",
+    "team_a_short": "Milwaukee",
+    "team_b_short": "Detroit Mercy",
     "team_ids": [
       "270",
       "2174"
     ],
     "status": "active",
-    "score_a": 86.45478613686399,
-    "score_b": 76.31761934584549,
+    "score_a": 85.0907671305633,
+    "score_b": 75.11353698146881,
     "pace": 69.14685901087508,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 82.40238270952081,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 162.77240548270947,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 149.5,
+    "total": 160.2043041120321,
+    "main_total": 152.5,
+    "spread": 3.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "270": {},
       "2174": {}
     },
-    "away_proj": 86.45478613686399,
-    "home_proj": 76.31761934584549
+    "away_proj": 85.0907671305633,
+    "home_proj": 75.11353698146881
   },
   {
     "game": "401919214",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Green Bay Phoenix",
     "team_b": "Oakland Golden Grizzlies",
+    "team_a_short": "Green Bay",
+    "team_b_short": "Oakland",
     "team_ids": [
       "2739",
       "2473"
     ],
     "status": "active",
-    "score_a": 90.76018469151931,
-    "score_b": 79.72059702373713,
+    "score_a": 87.96775905226218,
+    "score_b": 77.26782723418016,
     "pace": 67.81651306282066,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 94.83626900800313,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 170.48078171525646,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 146.5,
+    "total": 165.23558628644236,
+    "main_total": 149.5,
+    "spread": 2.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2739": {},
       "2473": {}
     },
-    "away_proj": 90.76018469151931,
-    "home_proj": 79.72059702373713
+    "away_proj": 87.96775905226218,
+    "home_proj": 77.26782723418016
   },
   {
     "game": "401911834",
     "start": "2026-12-31T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "The Citadel Bulldogs",
     "team_b": "UNC Greensboro Spartans",
+    "team_a_short": "The Citadel",
+    "team_b_short": "UNC Greensboro",
     "team_ids": [
       "2643",
       "2430"
     ],
     "status": "active",
-    "score_a": 72.35900117513606,
-    "score_b": 76.31055019904898,
+    "score_a": 71.36494998573488,
+    "score_b": 75.26221354490389,
     "pace": 66.98101848695585,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 78.63051653632887,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 148.66955137418503,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 137.5,
+    "total": 146.62716353063877,
+    "main_total": 140.5,
+    "spread": 6.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2643": {},
       "2430": {}
     },
-    "away_proj": 72.35900117513606,
-    "home_proj": 76.31055019904898
+    "away_proj": 71.36494998573488,
+    "home_proj": 75.26221354490389
   },
   {
     "game": "401918098",
     "start": "2026-12-31T00:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Duke Blue Devils",
     "team_b": "Georgia Tech Yellow Jackets",
+    "team_a_short": "Duke",
+    "team_b_short": "Georgia Tech",
     "team_ids": [
       "150",
       "59"
@@ -3530,40 +3591,48 @@
   {
     "game": "401927748",
     "start": "2026-12-31T00:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Tulane Green Wave",
     "team_b": "UAB Blazers",
+    "team_a_short": "Tulane",
+    "team_b_short": "UAB",
     "team_ids": [
       "2655",
       "5"
     ],
     "status": "active",
-    "score_a": 85.27806252625231,
-    "score_b": 81.84866692338439,
+    "score_a": 83.15707434219213,
+    "score_b": 79.81297274503537,
     "pace": 68.51781103568452,
     "side": "OVER",
-    "decision": "PASS",
-    "tier": "PASS",
-    "win_pct": null,
-    "edge": null,
-    "price": null,
-    "line": null,
-    "total": 167.12672944963668,
-    "reason": "No reported starter impacts; Market unavailable",
+    "decision": "PLAY",
+    "tier": "TOP PRIORITY",
+    "win_pct": 91.07231401678165,
+    "edge": 30.442392756939118,
+    "price": -154.0,
+    "line": 147.5,
+    "total": 162.9700470872275,
+    "main_total": 150.5,
+    "spread": 4.5,
+    "market_provider": "fanduel",
+    "alternate_provider": "draftkings",
+    "reason": "No reported starter impacts; 68.5 tempo; 163.0 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2655": {},
       "5": {}
     },
-    "away_proj": 85.27806252625231,
-    "home_proj": 81.84866692338439
+    "away_proj": 83.15707434219213,
+    "home_proj": 79.81297274503537
   },
   {
     "game": "401926160",
     "start": "2026-12-31T00:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Covenant Fighting Scots",
     "team_b": "Samford Bulldogs",
+    "team_a_short": "Covenant",
+    "team_b_short": "Samford",
     "team_ids": [
       "2157",
       "2535"
@@ -3590,71 +3659,83 @@
   {
     "game": "401927751",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "South Florida Bulls",
     "team_b": "Tulsa Golden Hurricane",
+    "team_a_short": "South Florida",
+    "team_b_short": "Tulsa",
     "team_ids": [
       "58",
       "202"
     ],
     "status": "active",
-    "score_a": 79.3119590912352,
-    "score_b": 88.75551575423424,
+    "score_a": 77.94727045564953,
+    "score_b": 87.22833567845254,
     "pace": 69.11026257222453,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 84.50114531153332,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 168.06747484546943,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 153.5,
+    "total": 165.17560613410208,
+    "main_total": 156.5,
+    "spread": 3.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "58": {},
       "202": {}
     },
-    "away_proj": 79.3119590912352,
-    "home_proj": 88.75551575423424
+    "away_proj": 77.94727045564953,
+    "home_proj": 87.22833567845254
   },
   {
     "game": "401927340",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "VCU Rams",
     "team_b": "St. Bonaventure Bonnies",
+    "team_a_short": "VCU",
+    "team_b_short": "St. Bonaventure",
     "team_ids": [
       "2670",
       "179"
     ],
     "status": "active",
-    "score_a": 90.37587638253713,
-    "score_b": 74.48627063460735,
+    "score_a": 87.72233972026743,
+    "score_b": 72.29927054259093,
     "pace": 66.54296249636778,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 93.61979534415232,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 164.86214701714448,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 142.5,
+    "total": 160.02161026285836,
+    "main_total": 145.5,
+    "spread": 6.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2670": {},
       "179": {}
     },
-    "away_proj": 90.37587638253713,
-    "home_proj": 74.48627063460735
+    "away_proj": 87.72233972026743,
+    "home_proj": 72.29927054259093
   },
   {
     "game": "401927335",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "George Washington Revolutionaries",
     "team_b": "Loyola Chicago Ramblers",
+    "team_a_short": "George Washington",
+    "team_b_short": "Loyola Chicago",
     "team_ids": [
       "45",
       "2350"
@@ -3683,9 +3764,11 @@
   {
     "game": "401925644",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "William Carey Crusaders",
     "team_b": "Alabama A&M Bulldogs",
+    "team_a_short": "William Carey",
+    "team_b_short": "Alabama A&M",
     "team_ids": [
       "2730",
       "2010"
@@ -3712,9 +3795,11 @@
   {
     "game": "401922245",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Stetson Hatters",
     "team_b": "Little Rock Trojans",
+    "team_a_short": "Stetson",
+    "team_b_short": "Little Rock",
     "team_ids": [
       "56",
       "2031"
@@ -3743,57 +3828,64 @@
   {
     "game": "401920899",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Colorado State Rams",
     "team_b": "Wisconsin Badgers",
+    "team_a_short": "Colorado State",
+    "team_b_short": "Wisconsin",
     "team_ids": [
       "36",
       "275"
     ],
     "status": "active",
-    "score_a": 72.8293113200053,
-    "score_b": 78.48310498763836,
+    "score_a": 72.49089503562321,
+    "score_b": 78.11841719510954,
     "pace": 68.18748625455054,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 67.1582819254302,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 151.31241630764367,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 145.5,
+    "total": 150.60931223073277,
+    "main_total": 148.5,
+    "spread": 9.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "36": {},
       "275": {}
     },
-    "away_proj": 72.8293113200053,
-    "home_proj": 78.48310498763836
+    "away_proj": 72.49089503562321,
+    "home_proj": 78.11841719510954
   },
   {
     "game": "401920579",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Xavier Musketeers",
     "team_b": "Georgetown Hoyas",
+    "team_a_short": "Xavier",
+    "team_b_short": "Georgetown",
     "team_ids": [
       "2752",
       "46"
     ],
     "status": "active",
-    "score_a": 86.13354844073613,
-    "score_b": 79.4856802357615,
+    "score_a": 85.61347870530113,
+    "score_b": 79.00574997119651,
     "pace": 71.51683380419661,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 70.26740003590851,
+    "win_pct": 78.610421553768,
     "edge": null,
     "price": null,
-    "line": 159.5,
-    "total": 165.61922867649764,
-    "main_total": 162.5,
+    "line": 155.5,
+    "total": 164.61922867649764,
+    "main_total": 158.5,
     "spread": 2.5,
     "market_provider": "fanduel",
     "reason": "No reported starter impacts; Exact buy-down quote unavailable",
@@ -3802,15 +3894,17 @@
       "2752": {},
       "46": {}
     },
-    "away_proj": 86.13354844073613,
-    "home_proj": 79.4856802357615
+    "away_proj": 85.61347870530113,
+    "home_proj": 79.00574997119651
   },
   {
     "game": "401918099",
     "start": "2026-12-31T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Louisville Cardinals",
     "team_b": "Virginia Tech Hokies",
+    "team_a_short": "Louisville",
+    "team_b_short": "Virginia Tech",
     "team_ids": [
       "97",
       "259"
@@ -3842,9 +3936,11 @@
   {
     "game": "401921017",
     "start": "2026-12-31T01:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Lincoln (MO) Blue Tigers",
     "team_b": "Kansas City Roos",
+    "team_a_short": "Lincoln (MO)",
+    "team_b_short": "Kansas City",
     "team_ids": [
       "2876",
       "140"
@@ -3871,9 +3967,11 @@
   {
     "game": "401929414",
     "start": "2026-12-31T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Minnesota Morris Cougars",
     "team_b": "North Dakota Fighting Hawks",
+    "team_a_short": "Minnesota Morris",
+    "team_b_short": "North Dakota",
     "team_ids": [
       "2399",
       "155"
@@ -3900,102 +3998,119 @@
   {
     "game": "401911577",
     "start": "2026-12-31T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Morehead State Eagles",
     "team_b": "UT Martin Skyhawks",
+    "team_a_short": "Morehead State",
+    "team_b_short": "UT Martin",
     "team_ids": [
       "2413",
       "2630"
     ],
     "status": "active",
-    "score_a": 76.4650676452383,
-    "score_b": 82.86101107805686,
+    "score_a": 74.32625847107703,
+    "score_b": 80.54330057139435,
     "pace": 66.38858317920132,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 92.26956660158689,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 159.32607872329515,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 138.5,
+    "total": 154.86955904247137,
+    "main_total": 141.5,
+    "spread": 10.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2413": {},
       "2630": {}
     },
-    "away_proj": 76.4650676452383,
-    "home_proj": 82.86101107805686
+    "away_proj": 74.32625847107703,
+    "home_proj": 80.54330057139435
   },
   {
     "game": "401911563",
     "start": "2026-12-31T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Lindenwood Lions",
     "team_b": "SIU Edwardsville Cougars",
+    "team_a_short": "Lindenwood",
+    "team_b_short": "SIU Edwardsville",
     "team_ids": [
       "2815",
       "2565"
     ],
     "status": "active",
-    "score_a": 60.872777092165265,
-    "score_b": 66.51172041940362,
+    "score_a": 62.2007085093776,
+    "score_b": 67.96266462429907,
     "pace": 68.6704585156228,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 32.13043460309015,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 127.38449751156888,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 135.5,
+    "total": 130.16337313367666,
+    "main_total": 138.5,
+    "spread": 5.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "2815": {},
       "2565": {}
     },
-    "away_proj": 60.872777092165265,
-    "home_proj": 66.51172041940362
+    "away_proj": 62.2007085093776,
+    "home_proj": 67.96266462429907
   },
   {
     "game": "401927749",
     "start": "2026-12-31T02:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "East Carolina Pirates",
     "team_b": "Memphis Tigers",
+    "team_a_short": "East Carolina",
+    "team_b_short": "Memphis",
     "team_ids": [
       "151",
       "235"
     ],
     "status": "active",
-    "score_a": 69.15563058903956,
-    "score_b": 93.79180847198364,
+    "score_a": 67.9410443527407,
+    "score_b": 92.1445349430267,
     "pace": 71.251504970347,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": null,
+    "win_pct": 65.49598246102067,
     "edge": null,
     "price": null,
-    "line": null,
-    "total": 162.9474390610232,
-    "reason": "No reported starter impacts; Market unavailable",
+    "line": 155.5,
+    "total": 160.0855792957674,
+    "main_total": 158.5,
+    "spread": 18.5,
+    "market_provider": "fanduel",
+    "reason": "No reported starter impacts; Exact buy-down quote unavailable",
     "injury_status": "OK",
     "injury_impacts": {
       "151": {},
       "235": {}
     },
-    "away_proj": 69.15563058903956,
-    "home_proj": 93.79180847198364
+    "away_proj": 67.9410443527407,
+    "home_proj": 92.1445349430267
   },
   {
     "game": "401929195",
     "start": "2026-12-31T03:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Western Oregon Wolves",
     "team_b": "Oregon State Beavers",
+    "team_a_short": "Western Oregon",
+    "team_b_short": "Oregon State",
     "team_ids": [
       "2848",
       "204"
@@ -4022,9 +4137,11 @@
   {
     "game": "401932056",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Bowie State Bulldogs",
     "team_b": "Howard Bison",
+    "team_a_short": "Bowie State",
+    "team_b_short": "Howard",
     "team_ids": [
       "2075",
       "47"
@@ -4051,9 +4168,11 @@
   {
     "game": "401926829",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Regent Regent Royals",
     "team_b": "Hampton Pirates",
+    "team_a_short": "Regent",
+    "team_b_short": "Hampton",
     "team_ids": [
       "131784",
       "2261"
@@ -4080,9 +4199,11 @@
   {
     "game": "401924709",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Sarah Lawrence Gryphons",
     "team_b": "Columbia Lions",
+    "team_a_short": "Sarah Lawrence",
+    "team_b_short": "Columbia",
     "team_ids": [
       "108862",
       "171"
@@ -4109,9 +4230,11 @@
   {
     "game": "401911960",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Southern Miss Golden Eagles",
     "team_b": "Georgia State Panthers",
+    "team_a_short": "Southern Miss",
+    "team_b_short": "Georgia State",
     "team_ids": [
       "2572",
       "2247"
@@ -4140,9 +4263,11 @@
   {
     "game": "401911957",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Troy Trojans",
     "team_b": "App State Mountaineers",
+    "team_a_short": "Troy",
+    "team_b_short": "App State",
     "team_ids": [
       "2653",
       "2026"
@@ -4171,9 +4296,11 @@
   {
     "game": "401905212",
     "start": "2026-12-31T18:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Monmouth Hawks",
     "team_b": "Stony Brook Seawolves",
+    "team_a_short": "Monmouth",
+    "team_b_short": "Stony Brook",
     "team_ids": [
       "2405",
       "2619"
@@ -4202,9 +4329,11 @@
   {
     "game": "401929398",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Park University Gilbert Buccaneers",
     "team_b": "Omaha Mavericks",
+    "team_a_short": "Park University Gilbert",
+    "team_b_short": "Omaha",
     "team_ids": [
       "123350",
       "2437"
@@ -4231,9 +4360,11 @@
   {
     "game": "401929393",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Concordia (NE) Clippers",
     "team_b": "North Dakota State Bison",
+    "team_a_short": "Concordia (NE)",
+    "team_b_short": "North Dakota State",
     "team_ids": [
       "507",
       "2449"
@@ -4260,9 +4391,11 @@
   {
     "game": "401921113",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "North Alabama Lions",
     "team_b": "Bellarmine Knights",
+    "team_a_short": "North Alabama",
+    "team_b_short": "Bellarmine",
     "team_ids": [
       "2453",
       "91"
@@ -4291,9 +4424,11 @@
   {
     "game": "401917960",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Austin Peay Governors",
     "team_b": "Queens University Royals",
+    "team_a_short": "Austin Peay",
+    "team_b_short": "Queens University",
     "team_ids": [
       "2046",
       "2511"
@@ -4322,9 +4457,11 @@
   {
     "game": "401917947",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Florida Gulf Coast Eagles",
     "team_b": "Central Arkansas Bears",
+    "team_a_short": "Florida Gulf Coast",
+    "team_b_short": "Central Arkansas",
     "team_ids": [
       "526",
       "2110"
@@ -4353,9 +4490,11 @@
   {
     "game": "401911963",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UL Monroe Warhawks",
     "team_b": "Old Dominion Monarchs",
+    "team_a_short": "UL Monroe",
+    "team_b_short": "Old Dominion",
     "team_ids": [
       "2433",
       "295"
@@ -4384,9 +4523,11 @@
   {
     "game": "401911961",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Arkansas State Red Wolves",
     "team_b": "James Madison Dukes",
+    "team_a_short": "Arkansas State",
+    "team_b_short": "James Madison",
     "team_ids": [
       "2032",
       "256"
@@ -4415,9 +4556,11 @@
   {
     "game": "401905215",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Campbell Fighting Camels",
     "team_b": "UNC Wilmington Seahawks",
+    "team_a_short": "Campbell",
+    "team_b_short": "UNC Wilmington",
     "team_ids": [
       "2097",
       "350"
@@ -4446,9 +4589,11 @@
   {
     "game": "401905214",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "North Carolina A&T Aggies",
     "team_b": "Elon Phoenix",
+    "team_a_short": "North Carolina A&T",
+    "team_b_short": "Elon",
     "team_ids": [
       "2448",
       "2210"
@@ -4477,9 +4622,11 @@
   {
     "game": "401905213",
     "start": "2026-12-31T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Drexel Dragons",
     "team_b": "William & Mary Tribe",
+    "team_a_short": "Drexel",
+    "team_b_short": "William & Mary",
     "team_ids": [
       "2182",
       "2729"
@@ -4508,9 +4655,11 @@
   {
     "game": "401920885",
     "start": "2026-12-31T20:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Jacksonville Dolphins",
     "team_b": "UT Arlington Mavericks",
+    "team_a_short": "Jacksonville",
+    "team_b_short": "UT Arlington",
     "team_ids": [
       "294",
       "250"
@@ -4539,9 +4688,11 @@
   {
     "game": "401917911",
     "start": "2026-12-31T20:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "West Georgia Wolves",
     "team_b": "Lipscomb Bisons",
+    "team_a_short": "West Georgia",
+    "team_b_short": "Lipscomb",
     "team_ids": [
       "2698",
       "288"
@@ -4570,9 +4721,11 @@
   {
     "game": "401911959",
     "start": "2026-12-31T20:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Louisiana Ragin' Cajuns",
     "team_b": "Georgia Southern Eagles",
+    "team_a_short": "Louisiana",
+    "team_b_short": "Georgia Southern",
     "team_ids": [
       "309",
       "290"
@@ -4601,9 +4754,11 @@
   {
     "game": "401911958",
     "start": "2026-12-31T20:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Louisiana Tech Bulldogs",
     "team_b": "Coastal Carolina Chanticleers",
+    "team_a_short": "Louisiana Tech",
+    "team_b_short": "Coastal Carolina",
     "team_ids": [
       "2348",
       "324"
@@ -4632,9 +4787,11 @@
   {
     "game": "401905606",
     "start": "2026-12-31T20:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Missouri State Bears",
     "team_b": "Sam Houston Bearkats",
+    "team_a_short": "Missouri State",
+    "team_b_short": "Sam Houston",
     "team_ids": [
       "2623",
       "2534"
@@ -4663,9 +4820,11 @@
   {
     "game": "401922259",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Eastern Kentucky Colonels",
     "team_b": "West Florida Argonauts",
+    "team_a_short": "Eastern Kentucky",
+    "team_b_short": "West Florida",
     "team_ids": [
       "2198",
       "2697"
@@ -4692,9 +4851,11 @@
   {
     "game": "401917975",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "North Florida Ospreys",
     "team_b": "Abilene Christian Wildcats",
+    "team_a_short": "North Florida",
+    "team_b_short": "Abilene Christian",
     "team_ids": [
       "2454",
       "2000"
@@ -4723,9 +4884,11 @@
   {
     "game": "401917391",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Cal State Northridge Matadors",
     "team_b": "Sacramento State Hornets",
+    "team_a_short": "Cal State Northridge",
+    "team_b_short": "Sacramento State",
     "team_ids": [
       "2463",
       "16"
@@ -4754,9 +4917,11 @@
   {
     "game": "401917390",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Cal State Bakersfield Roadrunners",
     "team_b": "Utah Valley Wolverines",
+    "team_a_short": "Cal State Bakersfield",
+    "team_b_short": "Utah Valley",
     "team_ids": [
       "2934",
       "3084"
@@ -4785,9 +4950,11 @@
   {
     "game": "401913430",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northern Arizona Lumberjacks",
     "team_b": "Weber State Wildcats",
+    "team_a_short": "Northern Arizona",
+    "team_b_short": "Weber State",
     "team_ids": [
       "2464",
       "2692"
@@ -4816,9 +4983,11 @@
   {
     "game": "401913429",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Portland State Vikings",
     "team_b": "Montana State Bobcats",
+    "team_a_short": "Portland State",
+    "team_b_short": "Montana State",
     "team_ids": [
       "2502",
       "147"
@@ -4847,9 +5016,11 @@
   {
     "game": "401911962",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "South Alabama Jaguars",
     "team_b": "Marshall Thundering Herd",
+    "team_a_short": "South Alabama",
+    "team_b_short": "Marshall",
     "team_ids": [
       "6",
       "276"
@@ -4878,9 +5049,11 @@
   {
     "game": "401905603",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Florida International Panthers",
     "team_b": "New Mexico State Aggies",
+    "team_a_short": "Florida International",
+    "team_b_short": "New Mexico State",
     "team_ids": [
       "2229",
       "166"
@@ -4909,9 +5082,11 @@
   {
     "game": "401905211",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northeastern Huskies",
     "team_b": "Charleston Cougars",
+    "team_a_short": "Northeastern",
+    "team_b_short": "Charleston",
     "team_ids": [
       "111",
       "232"
@@ -4940,9 +5115,11 @@
   {
     "game": "401911547",
     "start": "2026-12-31T21:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Southeast Missouri State Redhawks",
     "team_b": "Eastern Illinois Panthers",
+    "team_a_short": "Southeast Missouri State",
+    "team_b_short": "Eastern Illinois",
     "team_ids": [
       "2546",
       "2197"
@@ -4971,9 +5148,11 @@
   {
     "game": "401929147",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Life Pacific Warriors",
     "team_b": "San Diego State Aztecs",
+    "team_a_short": "Life Pacific",
+    "team_b_short": "San Diego State",
     "team_ids": [
       "109670",
       "21"
@@ -5000,9 +5179,11 @@
   {
     "game": "401920582",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Marquette Golden Eagles",
     "team_b": "Creighton Bluejays",
+    "team_a_short": "Marquette",
+    "team_b_short": "Creighton",
     "team_ids": [
       "269",
       "156"
@@ -5031,9 +5212,11 @@
   {
     "game": "401917387",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UC San Diego Tritons",
     "team_b": "Cal State Fullerton Titans",
+    "team_a_short": "UC San Diego",
+    "team_b_short": "Cal State Fullerton",
     "team_ids": [
       "28",
       "2239"
@@ -5062,9 +5245,11 @@
   {
     "game": "401917386",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Cal Poly Mustangs",
     "team_b": "UC Riverside Highlanders",
+    "team_a_short": "Cal Poly",
+    "team_b_short": "UC Riverside",
     "team_ids": [
       "13",
       "27"
@@ -5093,9 +5278,11 @@
   {
     "game": "401913426",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Southern Utah Thunderbirds",
     "team_b": "Eastern Washington Eagles",
+    "team_a_short": "Southern Utah",
+    "team_b_short": "Eastern Washington",
     "team_ids": [
       "253",
       "331"
@@ -5124,9 +5311,11 @@
   {
     "game": "401905604",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Middle Tennessee Blue Raiders",
     "team_b": "Jacksonville State Gamecocks",
+    "team_a_short": "Middle Tennessee",
+    "team_b_short": "Jacksonville State",
     "team_ids": [
       "2393",
       "55"
@@ -5155,9 +5344,11 @@
   {
     "game": "401927752",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Charlotte 49ers",
     "team_b": "Florida Atlantic Owls",
+    "team_a_short": "Charlotte",
+    "team_b_short": "Florida Atlantic",
     "team_ids": [
       "2429",
       "2226"
@@ -5186,9 +5377,11 @@
   {
     "game": "401917388",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UC Irvine Anteaters",
     "team_b": "Long Beach State Beach",
+    "team_a_short": "UC Irvine",
+    "team_b_short": "Long Beach State",
     "team_ids": [
       "300",
       "299"
@@ -5217,9 +5410,11 @@
   {
     "game": "401913428",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Northern Colorado Bears",
     "team_b": "Montana Grizzlies",
+    "team_a_short": "Northern Colorado",
+    "team_b_short": "Montana",
     "team_ids": [
       "2458",
       "149"
@@ -5248,9 +5443,11 @@
   {
     "game": "401905605",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Western Kentucky Hilltoppers",
     "team_b": "Kennesaw State Owls",
+    "team_a_short": "Western Kentucky",
+    "team_b_short": "Kennesaw State",
     "team_ids": [
       "98",
       "338"
@@ -5279,9 +5476,11 @@
   {
     "game": "401920583",
     "start": "2027-01-01T00:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UConn Huskies",
     "team_b": "Butler Bulldogs",
+    "team_a_short": "UConn",
+    "team_b_short": "Butler",
     "team_ids": [
       "41",
       "2086"
@@ -5310,9 +5509,11 @@
   {
     "game": "401927753",
     "start": "2027-01-01T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "North Texas Mean Green",
     "team_b": "Wichita State Shockers",
+    "team_a_short": "North Texas",
+    "team_b_short": "Wichita State",
     "team_ids": [
       "249",
       "2724"
@@ -5341,9 +5542,11 @@
   {
     "game": "401924727",
     "start": "2027-01-01T01:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Cornell Big Red",
     "team_b": "Gonzaga Bulldogs",
+    "team_a_short": "Cornell",
+    "team_b_short": "Gonzaga",
     "team_ids": [
       "172",
       "2250"
@@ -5372,9 +5575,11 @@
   {
     "game": "401911711",
     "start": "2027-01-01T01:30Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Tennessee State Tigers",
     "team_b": "Southern Indiana Screaming Eagles",
+    "team_a_short": "Tennessee State",
+    "team_b_short": "Southern Indiana",
     "team_ids": [
       "2634",
       "88"
@@ -5403,9 +5608,11 @@
   {
     "game": "401917389",
     "start": "2027-01-01T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UC Santa Barbara Gauchos",
     "team_b": "California Baptist Lancers",
+    "team_a_short": "UC Santa Barbara",
+    "team_b_short": "California Baptist",
     "team_ids": [
       "2540",
       "2856"
@@ -5434,9 +5641,11 @@
   {
     "game": "401913427",
     "start": "2027-01-01T02:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Utah Tech Trailblazers",
     "team_b": "Idaho Vandals",
+    "team_a_short": "Utah Tech",
+    "team_b_short": "Idaho",
     "team_ids": [
       "3101",
       "70"
@@ -5465,9 +5674,11 @@
   {
     "game": "401924865",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Saint Peter's Peacocks",
     "team_b": "Quinnipiac Bobcats",
+    "team_a_short": "Saint Peter's",
+    "team_b_short": "Quinnipiac",
     "team_ids": [
       "2612",
       "2514"
@@ -5496,9 +5707,11 @@
   {
     "game": "401924849",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Niagara Purple Eagles",
     "team_b": "Sacred Heart Pioneers",
+    "team_a_short": "Niagara",
+    "team_b_short": "Sacred Heart",
     "team_ids": [
       "315",
       "2529"
@@ -5527,9 +5740,11 @@
   {
     "game": "401924783",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Merrimack Warriors",
     "team_b": "Manhattan Jaspers",
+    "team_a_short": "Merrimack",
+    "team_b_short": "Manhattan",
     "team_ids": [
       "2771",
       "2363"
@@ -5558,9 +5773,11 @@
   {
     "game": "401924034",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "UNC Asheville Bulldogs",
     "team_b": "South Carolina Upstate Spartans",
+    "team_a_short": "UNC Asheville",
+    "team_b_short": "South Carolina Upstate",
     "team_ids": [
       "2427",
       "2908"
@@ -5589,9 +5806,11 @@
   {
     "game": "401924032",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Gardner-Webb Runnin' Bulldogs",
     "team_b": "Winthrop Eagles",
+    "team_a_short": "Gardner-Webb",
+    "team_b_short": "Winthrop",
     "team_ids": [
       "2241",
       "2737"
@@ -5620,9 +5839,11 @@
   {
     "game": "401920284",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-29T19:30:59.840271+00:00",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
     "team_a": "Canisius Golden Griffins",
     "team_b": "Marist Red Foxes",
+    "team_a_short": "Canisius",
+    "team_b_short": "Marist",
     "team_ids": [
       "2099",
       "2368"
@@ -5647,5 +5868,135 @@
     },
     "away_proj": 58.39450808832007,
     "home_proj": 69.78975436936622
+  },
+  {
+    "game": "401921197",
+    "start": "2027-01-01T20:00Z",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
+    "team_a": "Iona Gaels",
+    "team_b": "Siena Saints",
+    "team_a_short": "Iona",
+    "team_b_short": "Siena",
+    "team_ids": [
+      "314",
+      "2561"
+    ],
+    "status": "active",
+    "score_a": 76.22625946722597,
+    "score_b": 87.31734537707133,
+    "pace": 70.56745031653986,
+    "side": "OVER",
+    "decision": "PASS",
+    "tier": "PASS",
+    "win_pct": null,
+    "edge": null,
+    "price": null,
+    "line": null,
+    "total": 163.5436048442973,
+    "reason": "No reported starter impacts; Market unavailable",
+    "injury_status": "OK",
+    "injury_impacts": {
+      "314": {},
+      "2561": {}
+    },
+    "away_proj": 76.22625946722597,
+    "home_proj": 87.31734537707133
+  },
+  {
+    "game": "401929294",
+    "start": "2027-01-01T21:00Z",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
+    "team_a": "Westminster (UT) Griffins",
+    "team_b": "Utah State Aggies",
+    "team_a_short": "Westminster (UT)",
+    "team_b_short": "Utah State",
+    "team_ids": [
+      "224",
+      "328"
+    ],
+    "status": "active",
+    "score_a": null,
+    "score_b": null,
+    "side": "OVER",
+    "decision": "PASS",
+    "tier": "PASS",
+    "win_pct": null,
+    "edge": null,
+    "price": null,
+    "line": null,
+    "reason": "No reported starter impacts; Missing model inputs",
+    "injury_status": "OK",
+    "injury_impacts": {
+      "224": {},
+      "328": {}
+    },
+    "away_proj": null,
+    "home_proj": null
+  },
+  {
+    "game": "401924033",
+    "start": "2027-01-01T21:00Z",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
+    "team_a": "Presbyterian Blue Hose",
+    "team_b": "Radford Highlanders",
+    "team_a_short": "Presbyterian",
+    "team_b_short": "Radford",
+    "team_ids": [
+      "2506",
+      "2515"
+    ],
+    "status": "active",
+    "score_a": 80.8605681882938,
+    "score_b": 78.4990843760547,
+    "pace": 67.64188862522622,
+    "side": "OVER",
+    "decision": "PASS",
+    "tier": "PASS",
+    "win_pct": null,
+    "edge": null,
+    "price": null,
+    "line": null,
+    "total": 159.3596525643485,
+    "reason": "No reported starter impacts; Market unavailable",
+    "injury_status": "OK",
+    "injury_impacts": {
+      "2506": {},
+      "2515": {}
+    },
+    "away_proj": 80.8605681882938,
+    "home_proj": 78.4990843760547
+  },
+  {
+    "game": "401922526",
+    "start": "2027-01-01T21:00Z",
+    "issued": "2026-12-29T21:49:06.093447+00:00",
+    "team_a": "Drake Bulldogs",
+    "team_b": "Murray State Racers",
+    "team_a_short": "Drake",
+    "team_b_short": "Murray State",
+    "team_ids": [
+      "2181",
+      "93"
+    ],
+    "status": "active",
+    "score_a": 69.30290181937447,
+    "score_b": 90.55020393607528,
+    "pace": 68.84668376409476,
+    "side": "OVER",
+    "decision": "PASS",
+    "tier": "PASS",
+    "win_pct": null,
+    "edge": null,
+    "price": null,
+    "line": null,
+    "total": 159.85310575544975,
+    "reason": "No reported starter impacts; Market unavailable",
+    "injury_status": "OK",
+    "injury_impacts": {
+      "2181": {},
+      "93": {}
+    },
+    "away_proj": 69.30290181937447,
+    "home_proj": 90.55020393607528
   }
 ]
