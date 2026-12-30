@@ -169,19 +169,49 @@ def compact_reason(row):
         parts = str(name).split()
         return "".join(part[0] + "." for part in parts[:-1]) + parts[-1] if parts else ""
 
-    label = "OUT: " + ", ".join(short_name(name) for name in names[:2]) if names else (
-        "Starter status unknown" if unknown else "Full rosters")
-    if len(names) > 2:
-        label += " and others"
-    if names and unknown:
-        label += "; status unknown"
-    return label
+    drivers = []
+    pace = row.get("pace")
+    score_a, score_b = row.get("score_a"), row.get("score_b")
+    if pace is not None and float(pace) > 0:
+        drivers.append(f"tempo {float(pace):.1f} poss")
+        if score_a is not None and score_b is not None:
+            drivers.append(
+                f"off {100 * float(score_a) / float(pace):.1f}/"
+                f"{100 * float(score_b) / float(pace):.1f} pts/100"
+            )
+    if row.get("total") is not None and row.get("main_total") is not None:
+        market_edge = float(row["total"]) - float(row["main_total"])
+        drivers.append(f"model {market_edge:+.1f} vs market")
+    if row.get("injury_status") != "OK":
+        injury = "ESPN report unavailable"
+    elif names:
+        injury = "ESPN OUT: " + ", ".join(short_name(name) for name in names[:2])
+        if len(names) > 2:
+            injury += " and others"
+        if unknown:
+            injury += "; status unknown"
+    elif unknown:
+        injury = "ESPN starter status unknown"
+    else:
+        injury = "ESPN: no reported starter impacts"
+    return "; ".join([*drivers, injury])
 
 
 def confidence_key(row):
     return (0 if row["tier"] == "TOP PRIORITY" else 1,
             -float(row.get("win_pct") or 0), -float(row.get("point_edge") or 0),
             timestamp(row["start"]), str(row["game"]))
+
+
+def cap_top_priority(rows, limit=4):
+    by_day = {}
+    for row in rows:
+        if row.get("decision") == "PLAY" and row.get("tier") == "TOP PRIORITY":
+            day = timestamp(row["start"]).astimezone(ET).date()
+            by_day.setdefault(day, []).append(row)
+    for top in by_day.values():
+        for row in sorted(top, key=confidence_key)[limit:]:
+            row["tier"] = "STRONG LEAN"
 
 
 def parlays(rows):
@@ -214,8 +244,8 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
     lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.",
               "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
-    header = ["| Rank | Start ET | Matchup | Pick / Odds | Decision | Reason |",
-              "|---:|---|---|---|---|---|"]
+    header = ["| Rank | Start ET | Matchup | Proj | Pick / Odds | Win % | Edge | Decision | Reason |",
+              "|---:|---|---|---:|---|---:|---|---|---|"]
     school_names = school_names or {}
 
     def matchup(r):
@@ -236,11 +266,17 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
             pick = f"Over {fmt(r.get('line'))}"
             if r.get("price") is not None:
                 pick += f" ({float(r['price']):+.0f}, {r.get('alternate_provider', '')})"
-            cells = [ranks[r["game"]], start, matchup(r), pick, r["tier"], compact_reason(r)]
+            edge = "—"
+            if r.get("point_edge") is not None and r.get("prob_edge", r.get("edge")) is not None:
+                edge = f"{float(r['point_edge']):+.1f} pts / {float(r.get('prob_edge', r.get('edge'))):+.1f}%"
+            win = "—" if r.get("win_pct") is None else f"{float(r['win_pct']):.1f}%"
+            cells = [ranks[r["game"]], start, matchup(r), fmt(r.get("total")), pick,
+                     win, edge, r["tier"], compact_reason(r)]
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
     active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
-              and r.get("decision") == "PLAY" and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN")
+              and r.get("decision") == "PLAY"
+              and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN", "LEAN")
               and timestamp(r["start"]) > now]
     ranks = {r["game"]: i for i, r in enumerate(sorted(active, key=confidence_key), 1)}
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() == today])
@@ -316,6 +352,7 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
         result["reason"] = injury_label + "; " + result["reason"]
         result.update(away_proj=result.get("score_a"), home_proj=result.get("score_b"))
         rows.append(result)
+    cap_top_priority(rows)
     return sorted(rows, key=lambda r: timestamp(r["start"]))
 
 
