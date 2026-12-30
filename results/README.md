@@ -23,7 +23,7 @@ Historical PLAY includes graded legacy selections; legacy PASS results are unava
 | 9 | 7:00 PM | La Salle @ Dayton | 146.9 | Over 141.5 (-154, draftkings) | 68.2% | +5.4 pts / +7.5% | LEAN | tempo 66.9 poss; off 97.0/122.6 pts/100; model +2.4 vs market; ESPN: no reported starter impacts |
 | 12 | 7:00 PM | Davidson @ Duquesne | 138.7 | Over 133.5 (-160, draftkings) | 67.4% | +5.2 pts / +5.8% | LEAN | tempo 65.5 poss; off 112.7/99.1 pts/100; model +2.2 vs market; ESPN: no reported starter impacts |
 | 8 | 7:00 PM | Wright State @ Cleveland State | 152.0 | Over 146.5 (-154, draftkings) | 68.4% | +5.5 pts / +7.7% | LEAN | tempo 68.0 poss; off 127.8/95.6 pts/100; model +2.5 vs market; ESPN: no reported starter impacts |
-| 6 | 7:30 PM | Tulane @ UAB | 153.5 | Over 147.5 (-145, draftkings) | 69.9% | +6.0 pts / +10.7% | STRONG LEAN | tempo 68.6 poss; off 113.8/109.9 pts/100; model +3.0 vs market; ESPN: no reported starter impacts |
+| 6 | 7:30 PM | Tulane @ UAB | 153.5 | Over 147.5 (-140, draftkings) | 69.9% | +6.0 pts / +11.6% | STRONG LEAN | tempo 68.6 poss; off 113.8/109.9 pts/100; model +3.0 vs market; ESPN: no reported starter impacts |
 | 13 | 8:00 PM | South Florida @ Tulsa | 158.7 | Over 153.5 (-154, draftkings) | 67.3% | +5.2 pts / +6.7% | LEAN | tempo 69.2 poss; off 109.0/120.2 pts/100; model +2.2 vs market; ESPN: no reported starter impacts |
 | 5 | 8:00 PM | VCU @ St. Bonaventure | 150.6 | Over 144.5 (-140, draftkings) | 70.3% | +6.1 pts / +12.0% | STRONG LEAN | tempo 66.6 poss; off 123.7/102.3 pts/100; model +3.1 vs market; ESPN: no reported starter impacts |
 | 4 | 9:00 PM | Morehead State @ UT Martin | 144.7 | Over 138.5 (-158, fanduel) | 70.4% | +6.2 pts / +9.2% | STRONG LEAN | tempo 66.5 poss; off 105.2/112.5 pts/100; model +3.2 vs market; ESPN: no reported starter impacts |
@@ -49,7 +49,7 @@ No qualifying upcoming CBB Over plays.
 |---|---|---|
 | Dec 30 1:00 PM | Chattanooga @ Western Carolina | Over 146.5 (-145, draftkings) |
 | Dec 30 7:00 PM | Wright State @ Cleveland State | Over 146.5 (-154, draftkings) |
-| Dec 30 7:30 PM | Tulane @ UAB | Over 147.5 (-145, draftkings) |
+| Dec 30 7:30 PM | Tulane @ UAB | Over 147.5 (-140, draftkings) |
 | Dec 30 8:00 PM | VCU @ St. Bonaventure | Over 144.5 (-140, draftkings) |
 
 ### Parlay 3
