@@ -69,10 +69,12 @@ def implied_probability(price):
 def grade(point_edge, win_pct, price):
     if price < -165:
         return "PASS"
-    if point_edge >= 5 and win_pct >= 62:
+    if point_edge >= 7 and win_pct >= 63:
         return "TOP PRIORITY"
-    if point_edge >= 5 and win_pct >= 58:
+    if point_edge >= 5.5 and win_pct >= 60:
         return "STRONG LEAN"
+    if point_edge >= 5 and win_pct >= 58:
+        return "LEAN"
     return "PASS"
 
 

@@ -95,11 +95,13 @@ def test_probability_and_smooth_spread_no_upper_downgrade():
 
 
 @pytest.mark.parametrize(("point_edge", "win_pct", "price", "expected"), [
-    (5, 62, -165, "TOP PRIORITY"),
-    (5.1, 61.99, -165, "STRONG LEAN"),
+    (7, 63, -165, "TOP PRIORITY"),
+    (6.999, 80, -165, "STRONG LEAN"),
+    (5.5, 60, -165, "STRONG LEAN"),
+    (5.499, 80, -165, "LEAN"),
+    (5, 58, -165, "LEAN"),
+    (5, 57.99, -165, "PASS"),
     (5, 62, -165.01, "PASS"),
-    (4.999, 62, -165, "PASS"),
-    (5, 58, -165, "STRONG LEAN"),
     (3.499, 80, -110, "PASS"),
     (3.5, 57.99, -110, "PASS"),
     (3.5, 58, -166, "PASS"),
@@ -285,6 +287,8 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
                     tier="TOP PRIORITY" if decision == "PLAY" else "PASS",
                     reason="No reported starter impacts; verbose projection",
                     pace=71.4, point_edge=5.4, prob_edge=11.2, edge=11.2,
+                    score_a=73, score_b=69, total=142, main_total=140,
+                    win_pct=64.1,
                     injury_status="OK", injury_impacts={},
                     line=140, price=-110, alternate_provider="book", **kwargs)
     early = row("early", "2026-12-29T22:00:00Z")
@@ -299,8 +303,11 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     assert "Dec 30 7:00 PM" in future_text
     assert text.count("Maine @ Brown") == 3
     assert "Black Bears" not in text and "verbose projection" not in text
-    assert "Full rosters" in text
-    assert all("<br" not in line.lower() and len(line.split("|")) == 8
+    assert "Full rosters" not in text
+    assert "| Proj | Pick / Odds | Win % | Edge | Decision | Reason |" in text
+    assert "5.4 pts / +11.2%" in text
+    assert "tempo 71.4 poss; off 102.2/96.6 pts/100; model +2.0 vs market" in text
+    assert all("<br" not in line.lower() and len(line.split("|")) == 11
                for line in text.splitlines() if "Maine @ Brown" in line)
     audit = slate.render_audit([late, passed, upcoming, early, started, at_tip])
     assert all(f"| {game} |" in audit for game in ("early", "late", "passed", "upcoming", "started", "at_tip"))
@@ -323,11 +330,23 @@ def test_compact_reason_only_labels_confirmed_out_starters():
              for p in ("a", "b")}
     impacts = espn_injuries.adjustments(records, roles)
     row = dict(injury_status="OK", injury_impacts=impacts, pace=72.1, point_edge=5.3, prob_edge=7.1)
-    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown"
+    assert slate.compact_reason(row) == "tempo 72.1 poss; ESPN OUT: J.Smith; status unknown"
     assert "Brown" not in slate.compact_reason(row)
     row["injury_impacts"] = {}
     row["injury_status"] = "UNAVAILABLE"
-    assert slate.compact_reason(row).startswith("Starter status unknown")
+    assert "ESPN report unavailable" in slate.compact_reason(row)
+
+
+def test_top_priority_cap_demotes_excess_plays():
+    rows = [dict(game=str(i), decision="PLAY", tier="TOP PRIORITY",
+                 win_pct=80-i, point_edge=8-i, start=f"2026-12-30T{i:02}:00:00Z")
+            for i in range(5)]
+    rows.append(dict(game="next-day", decision="PLAY", tier="TOP PRIORITY",
+                     win_pct=70, point_edge=7, start="2026-12-31T12:00:00Z"))
+    slate.cap_top_priority(rows)
+    assert [row["tier"] for row in rows[:5]].count("TOP PRIORITY") == 4
+    assert [row["tier"] for row in rows].count("STRONG LEAN") == 1
+    assert rows[-1]["tier"] == "TOP PRIORITY"
 
 
 def test_parlays_do_not_reuse_teams_or_games_and_ranks_remain_chronological():
