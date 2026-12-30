@@ -11,7 +11,10 @@ four factors. Missing recent data uses the season value. Expected possessions
 are the harmonic mean of the two blended tempos; each team's score is
 possessions times its matchup-adjusted points per possession. The four-factor
 multiplier uses the average of offensive and opposing defensive rates, relative
-to a fixed reference. Scores are anchored 75% to the model and 25% to the main
+to a fixed reference. For teams with weaker historical opponents, efficiencies
+regress toward league average by up to 50%, and the four-factor multiplier also
+regresses toward neutral. Missing opponent history applies no additional SOS
+regression. Scores are anchored 20% to the model and 80% to the main
 book total. The total is then reduced by 0.25 points per spread point above
 11.5. Injury impacts are applied to team scores before market anchoring.
 
@@ -24,18 +27,22 @@ steal gives the opponent a 1.5–3.0 point boost. Roles with no archived
 appearances and unavailable injury feeds are explicitly labeled unknown, not
 healthy. These impact coefficients are assumptions, not empirically calibrated.
 
-The requested line is the main total minus three. Only an exact matching
-alternate Over quote is used; unavailable quotes are PASS and have no inferred
-price or probability edge. Point edge is the projection minus the buy-down line
-in points. Win probability is the normal CDF of `(projection - line) / 11.5`;
+Only actual FanDuel or DraftKings alternate Over quotes 2.5–3.5 points below
+the matched main total at -165 or better are eligible. The best price is chosen,
+breaking ties toward the lower line. Missing, invalid, or more expensive quotes
+are PASS and have no inferred line, price, or probability edge. Point edge is
+the projection minus the offered line in points. Win probability is the normal
+CDF of `(projection - line) / 11.5`;
 probability edge is win probability minus the American-odds implied probability,
 in percentage points. The legacy `edge` field retains that probability edge.
 TOP PRIORITY requires point edge at least 5.0 and win probability at least 62%;
-STRONG LEAN requires point edge from 3.5 to below 5.0 and win probability at
+STRONG LEAN requires point edge at least 5.0 and win probability at
 least 58%. Both require American odds of -165 or better; otherwise the
 decision is PASS. There is no upper point-edge cap or spread veto.
 
-The mobile slate shows only upcoming unstarted PLAYs in chronological order;
+The mobile slate shows only upcoming unstarted PLAYs in chronological order,
+with confidence ranks based on tier, win probability, then point edge. Ranked
+parlays use these plays without reusing any game or team across tickets;
 the full audit and daily JSON contain every
 evaluated game. Injury labels distinguish confirmed OUT starters from doubtful
 or unknown status. History records evaluation

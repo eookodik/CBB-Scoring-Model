@@ -18,14 +18,25 @@ def project(ids, teams, league, sos, factors):
     """Return scores and harmonic possession estimate in the supplied team order."""
     ratings = []
     blended_factors = []
+    regressions = []
+    league_eff = (float(league["adj_oe"]) + float(league["adj_de"])) / 2
+    if not math.isfinite(league_eff) or league_eff <= 0:
+        raise ValueError("Invalid league efficiency")
     for tid in ids:
         team, factor = teams[tid], factors[tid]
         history = sos.hist.get(tid, [])
         season = [float(team[k]) for k in ("adj_oe", "adj_de", "adj_tempo")]
         if not all(math.isfinite(x) and x > 0 for x in season):
             raise ValueError(f"Invalid ratings for {tid}")
-        ratings.append([blend(v, history, key) for v, key in
-                        zip(season, ("adjoff", "adjdef", "pace"))])
+        opponents = [float(game["opponent_def"]) for game in history
+                     if game.get("opponent_def") is not None
+                     and math.isfinite(float(game["opponent_def"]))]
+        regression = min(.5, max(0., (mean(opponents) - sos.league) / 20)) if opponents else 0.
+        regressions.append(regression)
+        blended = [blend(v, history, key) for v, key in
+                   zip(season, ("adjoff", "adjdef", "pace"))]
+        ratings.append([league_eff + (v - league_eff) * (1 - regression)
+                        for v in blended[:2]] + blended[2:])
         values = {}
         for key, (off, allowed, recent_off, recent_allowed) in FACTORS.items():
             for name, column, recent in ((key, off, recent_off),
@@ -36,15 +47,13 @@ def project(ids, teams, league, sos, factors):
                 values[name] = blend(float(value), history, recent)
         blended_factors.append(values)
     pace = 2 * ratings[0][2] * ratings[1][2] / (ratings[0][2] + ratings[1][2])
-    league_eff = (float(league["adj_oe"]) + float(league["adj_de"])) / 2
-    if not math.isfinite(league_eff) or league_eff <= 0:
-        raise ValueError("Invalid league efficiency")
     baseline = scoring_potential(dict(efg=.50, tov=.18, orb=.30, ftr=.30))
     scores = []
     for i in range(2):
         matchup = {k: (blended_factors[i][k] + blended_factors[1-i]["opp_" + k]) / 2
                    for k in FACTORS}
         factor_ratio = scoring_potential(matchup) / baseline
+        factor_ratio = 1 + (factor_ratio - 1) * (1 - max(regressions))
         ppp = ratings[i][0] * ratings[1-i][1] / (100 * league_eff) * factor_ratio
         scores.append(pace * ppp)
     return scores[0], scores[1], pace
@@ -62,7 +71,7 @@ def grade(point_edge, win_pct, price):
         return "PASS"
     if point_edge >= 5 and win_pct >= 62:
         return "TOP PRIORITY"
-    if 3.5 <= point_edge < 5 and win_pct >= 58:
+    if point_edge >= 5 and win_pct >= 58:
         return "STRONG LEAN"
     return "PASS"
 
@@ -92,25 +101,29 @@ def evaluate(row, odds, injuries):
     market, spread = float(odds["main_total"]), abs(float(odds["spread"]))
     if not all(math.isfinite(x) for x in (market, spread)) or market <= 0:
         raise ValueError("Invalid market total or spread")
-    anchored = .75 * (a + b) + .25 * market - .25 * max(0, spread - 11.5)
+    anchored = .20 * (a + b) + .80 * market - .25 * max(0, spread - 11.5)
     if anchored <= 0:
         raise ValueError("Invalid anchored total")
     result.update(score_a=a*anchored/(a+b), score_b=b*anchored/(a+b),
                   total=anchored, main_total=market, spread=spread,
-                  line=market-3, market_provider=odds.get("provider"))
-    win = .5 * (1 + math.erf((anchored - (market-3)) / (11.5 * math.sqrt(2))))
-    result.update(win_pct=100 * win, point_edge=anchored - result["line"])
-    offer = odds.get("exact_alternate")
+                  market_provider=odds.get("provider"))
+    offer = odds.get("offered_alternate")
     if not offer:
-        result["reason"] = "Exact buy-down quote unavailable"
+        result["reason"] = "No valid offered alt line"
         return result
-    if float(offer["line"]) != market-3:
-        raise ValueError("Alternate quote does not match buy-down line")
-    price = float(offer["price"])
+    line, price = float(offer["line"]), float(offer["price"])
+    if (offer.get("provider") not in ("fanduel", "draftkings")
+            or not math.isfinite(line) or not math.isfinite(price)
+            or not 2.5 <= market-line <= 3.5
+            or not (price >= 100 or -165 <= price <= -100)):
+        result["reason"] = "No valid offered alt line"
+        return result
+    win = .5 * (1 + math.erf((anchored - line) / (11.5 * math.sqrt(2))))
+    result.update(line=line, win_pct=100 * win, point_edge=anchored-line)
     prob_edge = 100 * (win - implied_probability(price))
     tier = grade(result["point_edge"], result["win_pct"], price)
     result.update(price=price, edge=prob_edge, prob_edge=prob_edge, tier=tier,
                   decision="PLAY" if tier != "PASS" else "PASS",
-                  alternate_provider=offer["provider"])
+                  alternate_provider=offer["provider"], alternate_updated=offer.get("updated"))
     result["reason"] = f"{row['pace']:.1f} tempo; {anchored:.1f} projection"
     return result

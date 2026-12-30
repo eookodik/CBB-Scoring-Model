@@ -14,7 +14,7 @@ import continuous_model as model
 import continuous_slate as slate
 import espn_injuries
 from v16_fallback import SOS
-from v16_live_odds import fetch_exact_alternates
+from v16_live_odds import fetch_play_alternates
 
 
 def fixtures():
@@ -57,32 +57,49 @@ def test_blend_horizons_and_tempo_efficiency_interaction():
     assert sum(fast[:2]) > sum(slow[:2]) + 25
 
 
+def test_weak_opponent_history_regresses_inflated_projection():
+    sos, teams, factors, league = fixtures()
+    for tid in teams:
+        teams[tid]["adj_oe"] = 120
+        factors[tid]["efg_pct"] = factors[tid]["opp_efg_pct"] = .57
+        for game in sos.hist[tid]:
+            game.update(adjoff=120, efg=.57, opp_efg=.57, opponent_def=105)
+    strong = model.project(["1", "2"], teams, league, sos, factors)
+    for tid in teams:
+        for game in sos.hist[tid]:
+            game["opponent_def"] = 115
+    weak = model.project(["1", "2"], teams, league, sos, factors)
+    assert sum(weak[:2]) < sum(strong[:2])
+    assert weak[2] == strong[2]
+
+
 def test_probability_and_smooth_spread_no_upper_downgrade():
-    row = dict(team_ids=["1", "2"], score_a=80., score_b=80., pace=72.)
+    row = dict(team_ids=["1", "2"], score_a=90., score_b=90., pace=72.)
     odds = dict(main_total=140., spread=11.5,
-                exact_alternate=dict(line=137., price=-110, provider="draftkings"))
+                offered_alternate=dict(line=136.5, price=-110, provider="draftkings"))
     high = model.evaluate(row, odds, {})
     assert high["decision"] == "PLAY"
     assert high["tier"] == "TOP PRIORITY"
-    assert high["point_edge"] == pytest.approx(18)
+    assert high["point_edge"] == pytest.approx(11.5)
     assert high["prob_edge"] == pytest.approx(high["edge"])
-    assert high["win_pct"] == pytest.approx(100*.5*(1+math.erf((155-137)/(11.5*math.sqrt(2)))))
+    assert high["win_pct"] == pytest.approx(100*.5*(1+math.erf(11.5/(11.5*math.sqrt(2)))))
     for spread in (11.5, 12, 12.01, 20, 30):
         result = model.evaluate(row, dict(odds, spread=spread), {})
-        assert result["total"] == pytest.approx(155 - .25*max(0, spread-11.5))
+        assert result["total"] == pytest.approx(148 - .25*max(0, spread-11.5))
         assert result["decision"] == "PLAY"
-    unknown = model.evaluate(row, dict(odds, exact_alternate=None), {})
+    unknown = model.evaluate(row, dict(odds, offered_alternate=None), {})
     assert unknown["decision"] == "PASS"
     assert unknown["edge"] is None and unknown["price"] is None
-    assert unknown["point_edge"] == pytest.approx(18)
+    assert unknown["point_edge"] is None and unknown["line"] is None
+    assert unknown["reason"] == "No valid offered alt line"
 
 
 @pytest.mark.parametrize(("point_edge", "win_pct", "price", "expected"), [
     (5, 62, -165, "TOP PRIORITY"),
-    (5.1, 61.99, -165, "PASS"),
+    (5.1, 61.99, -165, "STRONG LEAN"),
     (5, 62, -165.01, "PASS"),
-    (4.999, 62, -165, "STRONG LEAN"),
-    (3.5, 58, -165, "STRONG LEAN"),
+    (4.999, 62, -165, "PASS"),
+    (5, 58, -165, "STRONG LEAN"),
     (3.499, 80, -110, "PASS"),
     (3.5, 57.99, -110, "PASS"),
     (3.5, 58, -166, "PASS"),
@@ -95,9 +112,9 @@ def test_point_edge_tier_thresholds(point_edge, win_pct, price, expected):
 def test_high_probability_edge_does_not_replace_point_edge():
     row = dict(team_ids=["1", "2"], score_a=69., score_b=69., pace=70.)
     odds = dict(main_total=140, spread=0,
-                exact_alternate=dict(line=137, price=1000, provider="fanduel"))
+                offered_alternate=dict(line=137, price=1000, provider="fanduel"))
     result = model.evaluate(row, odds, {})
-    assert result["point_edge"] == pytest.approx(1.5)
+    assert result["point_edge"] == pytest.approx(2.6)
     assert result["prob_edge"] > 40
     assert result["tier"] == result["decision"] == "PASS"
 
@@ -140,21 +157,48 @@ def test_starter_roles_use_pre_slate_games_only():
     assert espn_injuries.adjustments(records, roles)["1"]["own"] == pytest.approx(-4.41)
 
 
-def test_exact_alternates_use_both_books_and_exact_line():
+def test_offered_alternates_use_both_books_and_window():
     class Response(io.BytesIO):
-        pass
+        headers = {}
     event = {"id": "evt", "bookmakers": [
         {"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-            {"name": "Over", "point": 137.5, "price": -110}]}]},
+            {"name": "Over", "point": 137.5, "price": -165},
+            {"name": "Over", "point": 136.49, "price": 100}]}]},
         {"key": "draftkings", "markets": [{"key": "alternate_totals", "outcomes": [
             {"name": "Over", "point": 137, "price": -150}]}]}]}
     matched = {"g": {"event_id": "evt", "main_total": 140}}
     with patch.dict("os.environ", {"ODDS_API_KEY": "test"}), \
          patch("v16_live_odds.urllib.request.urlopen", return_value=Response(json.dumps(event).encode())) as req:
-        assert fetch_exact_alternates(matched)[0]["status"] == "OFFERED"
+        assert fetch_play_alternates(matched)[0]["status"] == "OFFERED"
     assert "bookmakers=fanduel%2Cdraftkings" in req.call_args.args[0]
-    assert matched["g"]["exact_alternate"]["provider"] == "draftkings"
-    assert matched["g"]["exact_alternate"]["line"] == 137
+    assert matched["g"]["offered_alternate"]["provider"] == "draftkings"
+    assert matched["g"]["offered_alternate"]["line"] == 137
+
+
+def test_alt_boundaries_price_and_fail_closed():
+    class Response(io.BytesIO):
+        headers = {}
+    def run(outcomes, event_id="evt"):
+        event = {"id": event_id, "bookmakers": [{"key": "draftkings", "markets": [
+            {"key": "alternate_totals", "outcomes": outcomes}]}]}
+        matched = {"g": dict(event_id="evt", main_total=140,
+                             offered_alternate=dict(line=137, price=-110, provider="fanduel"))}
+        with patch.dict("os.environ", {"ODDS_API_KEY": "test"}), \
+             patch("v16_live_odds.urllib.request.urlopen", return_value=Response(json.dumps(event).encode())):
+            audit = fetch_play_alternates(matched)
+        return matched["g"], audit[0]
+    for line in (136.5, 137.5):
+        odds, audit = run([dict(name="Over", point=line, price=-165)])
+        assert audit["status"] == "OFFERED"
+        assert odds["offered_alternate"]["line"] == line
+    for outcome in (dict(name="Over", point=136.49, price=-110),
+                    dict(name="Over", point=137.51, price=-110),
+                    dict(name="Over", point=137, price=-170),
+                    dict(name="Under", point=137, price=-110)):
+        odds, audit = run([outcome])
+        assert audit["status"] == "NO_ALT_LINE" and "offered_alternate" not in odds
+    odds, audit = run([dict(name="Over", point=137, price=-110)], "wrong")
+    assert audit["status"] == "FETCH_ERROR" and "offered_alternate" not in odds
 
 
 def event(game, start, status="STATUS_SCHEDULED", completed=False):
@@ -205,7 +249,7 @@ def test_main_exports_every_evaluated_game_and_settles_history():
             competitor["team"]["displayName"] += " Tigers"
     box = pd.DataFrame(columns=["date", "team", "game", "opponent"])
     odds = {"a": dict(main_total=130, spread=15,
-                      exact_alternate=dict(line=127, price=-110, provider="fanduel"))}
+                      offered_alternate=dict(line=127, price=-110, provider="fanduel"))}
     with tempfile.TemporaryDirectory() as directory, \
          patch.object(slate, "ROOT", Path(directory)), \
          patch.object(slate, "scoreboard", side_effect=lambda day: games if day == now.astimezone(slate.ET).date() else []), \
@@ -215,7 +259,7 @@ def test_main_exports_every_evaluated_game_and_settles_history():
          patch.object(slate.espn_injuries, "fetch", return_value=[]), \
          patch.object(slate, "fetch", return_value=([], {"status": "OK"})), \
          patch.object(slate, "match", return_value=(odds, [])), \
-         patch.object(slate, "fetch_exact_alternates", return_value=[]), \
+         patch.object(slate, "fetch_play_alternates", return_value=[]), \
          patch.object(slate, "SCHOOLS", Path(directory) / "schools.csv"):
         slate.SCHOOLS.write_text("id,name\n1,Away\n2,Home\n")
         slate.main()
@@ -255,8 +299,8 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     assert "Dec 30 7:00 PM" in future_text
     assert text.count("Maine @ Brown") == 3
     assert "Black Bears" not in text and "verbose projection" not in text
-    assert "Full rosters &#124; 71.4 tempo, +5.4 pts (+11.2% edge)" in text
-    assert all("<br" not in line.lower() and len(line.split("|")) == 7
+    assert "Full rosters" in text
+    assert all("<br" not in line.lower() and len(line.split("|")) == 8
                for line in text.splitlines() if "Maine @ Brown" in line)
     audit = slate.render_audit([late, passed, upcoming, early, started, at_tip])
     assert all(f"| {game} |" in audit for game in ("early", "late", "passed", "upcoming", "started", "at_tip"))
@@ -279,8 +323,29 @@ def test_compact_reason_only_labels_confirmed_out_starters():
              for p in ("a", "b")}
     impacts = espn_injuries.adjustments(records, roles)
     row = dict(injury_status="OK", injury_impacts=impacts, pace=72.1, point_edge=5.3, prob_edge=7.1)
-    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown | 72.1 tempo, +5.3 pts (+7.1% edge)"
+    assert slate.compact_reason(row) == "OUT: J.Smith; status unknown"
     assert "Brown" not in slate.compact_reason(row)
     row["injury_impacts"] = {}
     row["injury_status"] = "UNAVAILABLE"
     assert slate.compact_reason(row).startswith("Starter status unknown")
+
+
+def test_parlays_do_not_reuse_teams_or_games_and_ranks_remain_chronological():
+    now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
+    def row(game, ids, hour, win):
+        return dict(game=game, team_ids=ids, team_a="Away " + game, team_b="Home " + game,
+                    start=(now + timedelta(hours=hour)).isoformat(), status="active",
+                    decision="PLAY", tier="TOP PRIORITY", win_pct=win, point_edge=6,
+                    total=150, line=144, price=-150, alternate_provider="draftkings",
+                    injury_status="OK", injury_impacts={})
+    rows = [row("a", ["1", "2"], 3, 80), row("b", ["3", "4"], 1, 70),
+            row("c", ["5", "6"], 2, 75), row("d", ["1", "7"], 4, 65),
+            row("e", ["8", "9"], 5, 64), row("f", ["10", "11"], 6, 63)]
+    tickets = slate.parlays(rows)
+    legs = [leg for ticket in tickets for leg in ticket]
+    assert len(tickets) == 2 and len(legs) == 5
+    assert len({team for leg in legs for team in leg["team_ids"]}) == 2 * len(legs)
+    text = slate.render(rows, [], now.astimezone(slate.ET).date(), Path("/nonexistent"), now=now)
+    straight = text.split("## Upcoming")[0]
+    assert straight.index("| 3 | 5:00 PM | Away b") < straight.index("| 2 | 6:00 PM | Away c")
+    assert straight.index("| 2 | 6:00 PM | Away c") < straight.index("| 1 | 7:00 PM | Away a")
