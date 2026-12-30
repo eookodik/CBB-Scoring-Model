@@ -142,6 +142,53 @@ def fetch_exact_alternates(matched):
         except (OSError,ValueError,TypeError,KeyError) as error:
             audit.append(dict(game=game,status="FETCH_ERROR",type=type(error).__name__))
     return audit
+
+def fetch_play_alternates(matched):
+    """Fetch qualifying offered Over quotes for the published continuous model."""
+    key=os.getenv("ODDS_API_KEY")
+    audit=[]
+    for game,odds in matched.items():
+        odds.pop("offered_alternate",None)
+        if not key:
+            audit.append(dict(game=game,status="MISSING_SECRET"))
+            continue
+        event_id=odds.get("event_id")
+        if not isinstance(event_id,str) or not event_id.strip():
+            audit.append(dict(game=game,status="INVALID_EVENT_ID"))
+            continue
+        params=urllib.parse.urlencode(dict(apiKey=key,regions="us",bookmakers="fanduel,draftkings",markets="alternate_totals",oddsFormat="american"))
+        url=f"https://api.the-odds-api.com/v4/sports/basketball_ncaab/events/{urllib.parse.quote(event_id,safe='')}/odds?{params}"
+        try:
+            with urllib.request.urlopen(url,timeout=40) as response:
+                payload=json.load(response)
+                credits=response.headers.get("x-requests-remaining")
+            if not isinstance(payload,dict) or payload.get("id")!=event_id:
+                raise ValueError("event response does not match request")
+            offers=[]
+            main=float(odds["main_total"])
+            for book in payload.get("bookmakers") or []:
+                if not isinstance(book,dict) or book.get("key") not in ("fanduel","draftkings"):continue
+                for market in book.get("markets") or []:
+                    if not isinstance(market,dict) or market.get("key")!="alternate_totals":continue
+                    for outcome in market.get("outcomes") or []:
+                        if not isinstance(outcome,dict) or outcome.get("name")!="Over":continue
+                        try:
+                            line=float(outcome["point"]);price=float(outcome["price"])
+                        except (KeyError,ValueError,TypeError):
+                            continue
+                        if (math.isfinite(main) and math.isfinite(line) and math.isfinite(price)
+                                and 2.5<=main-line<=3.5 and (price>=100 or -165<=price<=-100)):
+                            offers.append(dict(line=line,price=price,provider=book["key"],updated=market.get("last_update")))
+            if offers:
+                odds["offered_alternate"]=max(offers,key=lambda x:(x["price"],-x["line"]))
+            audit.append(dict(game=game,status="OFFERED" if offers else "NO_ALT_LINE",
+                              event_id=event_id,credits_remaining=credits))
+        except urllib.error.HTTPError as error:
+            audit.append(dict(game=game,status="HTTP_ERROR",code=error.code))
+        except (OSError,ValueError,TypeError,KeyError) as error:
+            audit.append(dict(game=game,status="FETCH_ERROR",type=type(error).__name__))
+    return audit
+
 def market(event):
     for provider in ("fanduel","draftkings"):
         for book in event.get("bookmakers",[]):

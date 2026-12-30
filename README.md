@@ -14,7 +14,7 @@ published slate. `results/README.md` shows only qualifying plays;
 `results/full_audit.md` and `results/daily_slate.json` include every evaluated game and
 `results/history_log.csv` records evaluation snapshots. Run
 `python continuous_slate.py` with `ODDS_API_KEY` set to refresh them. ESPN
-injuries and exact FanDuel/DraftKings alternate quotes are structured feeds;
+injuries and offered FanDuel/DraftKings alternate quotes are structured feeds;
 missing quotes do not acquire a synthetic price. V16 and V17 remain research
 and historical comparison code, not the published model.
 

@@ -14,7 +14,7 @@ import pandas as pd
 import continuous_model
 import espn_injuries
 from v16_fallback import SOS
-from v16_live_odds import fetch, fetch_exact_alternates, match
+from v16_live_odds import fetch, fetch_play_alternates, match
 
 ET = ZoneInfo("America/New_York")
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates="
@@ -169,15 +169,39 @@ def compact_reason(row):
         parts = str(name).split()
         return "".join(part[0] + "." for part in parts[:-1]) + parts[-1] if parts else ""
 
-    label = "OUT: " + ",".join(short_name(name) for name in names) if names else (
+    label = "OUT: " + ", ".join(short_name(name) for name in names[:2]) if names else (
         "Starter status unknown" if unknown else "Full rosters")
+    if len(names) > 2:
+        label += " and others"
     if names and unknown:
         label += "; status unknown"
-    pace = fmt(row.get("pace"))
-    point_edge = f"{float(row['point_edge']):+.1f} pts" if row.get("point_edge") is not None else "— pts"
-    prob_edge = row.get("prob_edge", row.get("edge"))
-    probability = f"{float(prob_edge):+.1f}% edge" if prob_edge is not None else "—% edge"
-    return f"{label} | {pace} tempo, {point_edge} ({probability})"
+    return label
+
+
+def confidence_key(row):
+    return (0 if row["tier"] == "TOP PRIORITY" else 1,
+            -float(row.get("win_pct") or 0), -float(row.get("point_edge") or 0),
+            timestamp(row["start"]), str(row["game"]))
+
+
+def parlays(rows):
+    """Build ranked, globally non-overlapping tickets from actionable plays."""
+    selected, games, teams = [], set(), set()
+    for row in sorted(rows, key=confidence_key):
+        ids = set(map(str, row.get("team_ids", [])))
+        if len(ids) != 2 or row["game"] in games or ids & teams:
+            continue
+        selected.append(row)
+        games.add(row["game"])
+        teams.update(ids)
+    tickets = []
+    while len(selected) >= 2:
+        size = min(4, len(selected))
+        if len(selected) - size == 1:
+            size -= 1
+        tickets.append(selected[:size])
+        selected = selected[size:]
+    return tickets
 
 
 def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), school_names=None, *, now=None):
@@ -190,9 +214,15 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
     lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.",
               "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
-    header = ["| Start ET | Matchup | Pick / Odds | Tier | Reason |",
-              "|---|---|---|---|---|"]
+    header = ["| Rank | Start ET | Matchup | Pick / Odds | Decision | Reason |",
+              "|---:|---|---|---|---|---|"]
     school_names = school_names or {}
+
+    def matchup(r):
+        ids = r.get("team_ids", ["", ""])
+        away = school_names.get(str(ids[0])) or r.get("team_a_short") or r["team_a"]
+        home = school_names.get(str(ids[1])) or r.get("team_b_short") or r["team_b"]
+        return away + " @ " + home
 
     def table(group, upcoming=False):
         if not group:
@@ -206,18 +236,28 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
             pick = f"Over {fmt(r.get('line'))}"
             if r.get("price") is not None:
                 pick += f" ({float(r['price']):+.0f}, {r.get('alternate_provider', '')})"
-            ids = r.get("team_ids", ["", ""])
-            away = school_names.get(str(ids[0])) or r.get("team_a_short") or r["team_a"]
-            home = school_names.get(str(ids[1])) or r.get("team_b_short") or r["team_b"]
-            cells = [start, away + " @ " + home, pick, r["tier"], compact_reason(r)]
+            cells = [ranks[r["game"]], start, matchup(r), pick, r["tier"], compact_reason(r)]
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
     active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
               and r.get("decision") == "PLAY" and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN")
               and timestamp(r["start"]) > now]
+    ranks = {r["game"]: i for i, r in enumerate(sorted(active, key=confidence_key), 1)}
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() == today])
     lines += ["", "## Upcoming CBB Slate (Next 72 Hours)", ""]
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() > today], upcoming=True)
+    lines += ["", "## Ranked zero-overlap parlays", ""]
+    tickets = parlays(active)
+    if not tickets:
+        lines.append("No qualifying zero-overlap parlays.")
+    for index, ticket in enumerate(tickets, 1):
+        lines += [f"### Parlay {index}", "", "| Start ET | Matchup | Pick / Odds |",
+                  "|---|---|---|"]
+        for r in sorted(ticket, key=lambda x: timestamp(x["start"])):
+            start = timestamp(r["start"]).astimezone(ET).strftime("%b %d %I:%M %p").replace(" 0", " ")
+            pick = f"Over {fmt(r['line'])} ({float(r['price']):+.0f}, {r['alternate_provider']})"
+            lines.append("| " + " | ".join(clean(x) for x in (start, matchup(r), pick)) + " |")
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 
@@ -310,7 +350,7 @@ def main():
     match_rows = [game_row(e, now) for e in slate_events if timestamp(e["date"]) > now]
     live, usage = fetch()
     matched, match_audit = match(match_rows, live)
-    alt_audit = fetch_exact_alternates(matched)
+    alt_audit = fetch_play_alternates(matched)
     print(json.dumps({"odds": usage, "injuries": injury_status, "matches": match_audit, "alternates": alt_audit}))
     prior_path = ROOT / "daily_slate.json"
     prior = json.loads(prior_path.read_text()) if prior_path.exists() else []
