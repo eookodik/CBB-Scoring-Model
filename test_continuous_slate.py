@@ -18,7 +18,8 @@ from v16_live_odds import fetch_play_alternates
 
 
 def fixtures():
-    history = dict(adjoff=110., adjdef=105., pace=70., efg=.50, opp_efg=.50,
+    history = dict(off=110., deff=105., adjoff=110., adjdef=105., opponent_def=105.,
+                   pace=70., efg=.50, opp_efg=.50,
                    tov=.18, opp_tov=.18, orb_rate=.30, opp_orb_rate=.30,
                    ftr=.30, opp_ftr=.30)
     sos = SOS(pd.DataFrame(columns=["date", "game"]), "2026-12-29")
@@ -381,14 +382,153 @@ def test_sos_ranking_uses_current_torvik_values():
     assert ranked["sos_rank"].isna().tolist() == [False, False, False, True, True]
 
 
-def test_missing_sos_is_unscored_and_json_safe():
+def test_missing_sos_uses_neutral_rank_and_is_scored():
     now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
     sos, teams, factors, league = fixtures()
     teams["1"]["sos_rank"] = float("nan")
+    quote = dict(main_total=140, spread=0,
+                 offered_alternate=dict(line=137, price=-110, provider="fanduel"))
     rows = slate.build_slate([event("g", now + timedelta(hours=1))], [], now,
-                             teams, league, sos, factors, {}, {}, "OK")
-    assert rows[0]["decision"] == "PASS" and rows[0]["composite_score"] is None
+                             teams, league, sos, factors, {"g": quote}, {}, "OK")
+    assert rows[0]["sos_rank"] == 150
+    assert rows[0]["composite_score"] is not None
+    assert "1: neutral Torvik SOS rank 180" in rows[0]["fallbacks"]
+    assert any("ESPN box-score" in entry for entry in rows[0]["fallbacks"])
     json.dumps(rows, allow_nan=False)
+
+
+@pytest.mark.parametrize(("name", "candidate"), [
+    ("North Carolina St.", "NC State"), ("N.C. State", "North Carolina State"),
+    ("UNC Greensboro", "North Carolina Greensboro"),
+    ("UConn", "Connecticut"), ("Ole Miss", "Mississippi"),
+    ("UMass", "Massachusetts"), ("Pitt", "Pittsburgh"),
+    ("Miami FL", "Miami"), ("Saint Mary's", "St. Marys"),
+    ("Pittsburg", "Pittsburgh"),
+])
+def test_torvik_name_resolution(name, candidate):
+    assert slate.resolve_team(name, {"1": [candidate], "2": ["Unrelated"]}) == "1"
+
+
+def test_torvik_resolution_rejects_ambiguous_names_and_preserves_ids():
+    assert slate.resolve_team("Miami", {"1": ["Miami"], "2": ["Miami"]}) is None
+    assert slate.resolve_team("Miami FL", {"1": ["Miami"], "2": ["Miami (OH)"]}) == "1"
+    assert slate.resolve_team("Miami OH", {"1": ["Miami"], "2": ["Miami (OH)"]}) == "2"
+    frame = pd.DataFrame([dict(team="Pitt", team_id=None),
+                          dict(team="UConn", team_id="2"),
+                          dict(team="Connecticut", team_id=None)])
+    result = slate.index_ratings(frame, {"1": ["Pittsburgh"], "2": ["Connecticut"]})
+    assert set(result) == {"1", "2"}
+    assert result["2"]["team"] == "UConn"
+    duplicates = pd.DataFrame([dict(team="Pitt", team_id=None),
+                               dict(team="Pittsburgh", team_id=None)])
+    assert slate.index_ratings(duplicates, {"1": ["Pittsburgh"]}) == {}
+
+
+def test_ratings_resolves_unmatched_sos_and_factor_rows():
+    today = datetime(2026, 12, 29).date()
+    ratings = pd.DataFrame([dict(team="Pitt" if i == 0 else f"Team {i}",
+                                 team_id=None if i == 0 else str(i),
+                                 date="2026-12-28", sos=.8 if i == 0 else .5,
+                                 adj_oe=110., adj_de=105., adj_tempo=70.)
+                            for i in range(300)])
+    factors = pd.DataFrame([dict(team="Pittsburgh" if i == 0 else f"Team {i}",
+                                 team_id=None if i == 0 else str(i),
+                                 as_of_date="2026-12-28", efg_pct=.5)
+                            for i in range(300)])
+
+    class Connection:
+        def execute(self, query, *args):
+            self.query = query
+            return self
+
+        def df(self):
+            return ratings.copy() if "torvik_ratings_daily" in self.query else factors.copy()
+
+    with patch.object(slate.duckdb, "connect", return_value=Connection()):
+        teams, league, four_factors = slate.ratings(today, {"999": ["Pittsburgh"]})
+    assert teams["999"]["sos_rank"] == 1
+    assert teams["999"]["adj_oe"] == 110
+    assert four_factors["999"]["efg_pct"] == .5
+    assert league["adj_oe"] == 110
+
+
+def test_feed_fallback_without_box_history_uses_league_averages():
+    now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
+    sos = SOS(pd.DataFrame(columns=["date", "game"]), now.date())
+    row = slate.build_slate([event("g", now + timedelta(hours=1))], [], now,
+                            {}, {}, sos, {}, {}, {}, "OK")[0]
+    assert row["score_a"] == pytest.approx(69 * 105 / 100)
+    assert row["score_b"] == pytest.approx(69 * 105 / 100)
+    assert row["sos_rank"] == 180
+    assert row["power_share"] == .5
+    assert len([item for item in row["fallbacks"] if "no ESPN box-score history" in item]) == 2
+    assert row["reason"].endswith("Market unavailable")
+
+
+@pytest.mark.parametrize("missing", ["team", "factor", "invalid_factor", "feed"])
+def test_missing_torvik_projection_uses_espn_and_market(missing):
+    now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
+    sos, teams, factors, league = fixtures()
+    for history in sos.hist.values():
+        for game in history:
+            game.update(off=130., adjoff=130., pace=80.)
+    if missing == "team":
+        del teams["1"]
+    elif missing == "factor":
+        del factors["1"]
+    elif missing == "invalid_factor":
+        factors["1"]["efg_pct"] = None
+    else:
+        teams, factors, league = {}, {}, {}
+    quote = dict(main_total=140, spread=0,
+                 offered_alternate=dict(line=136.5, price=500, provider="fanduel"))
+    rows = slate.build_slate([event("g", now + timedelta(hours=1))], [], now,
+                             teams, league, sos, factors, {"g": quote}, {}, "OK",
+                             {"1": "atlantic-coast-conference", "2": "big-ten-conference"},
+                             "TimeoutError: timed out" if missing == "feed" else None)
+    row = rows[0]
+    assert row["composite_score"] is not None
+    u, v = (sos.project_team(tid) for tid in ("1", "2"))
+    pace = 2 * u[2] * v[2] / (u[2] + v[2])
+    raw = pace * (u[0] * v[1] + v[0] * u[1]) / (100 * sos.league)
+    assert row["total"] == pytest.approx(.1 * raw + .9 * 140 - 4
+                                          + .4 * row["power_share"]
+                                          + model.sos_adjustment(row["sos_rank"]))
+    assert any("ESPN box-score" in entry for entry in row["fallbacks"])
+    assert "ESPN box-score" in slate.render_audit(rows)
+    assert row["decision"] == "PLAY"
+    assert "Away @ Home" in slate.render(rows, [], now.astimezone(slate.ET).date(),
+                                        Path("/nonexistent"), now=now)
+    json.dumps(rows, allow_nan=False)
+
+
+def test_main_publishes_when_torvik_times_out():
+    now = datetime.now(timezone.utc)
+    sos, _, _, _ = fixtures()
+    for history in sos.hist.values():
+        for entry in history:
+            entry.update(off=130., adjoff=130., pace=80.)
+    game = event("g", now + timedelta(hours=1))
+    quote = dict(main_total=140, spread=0,
+                 offered_alternate=dict(line=136.5, price=500, provider="fanduel"))
+    box = pd.DataFrame(columns=["date", "team", "game", "opponent"])
+    with tempfile.TemporaryDirectory() as directory, \
+         patch.object(slate, "ROOT", Path(directory)), \
+         patch.object(slate, "SCHOOLS", Path(directory) / "schools.csv"), \
+         patch.object(slate, "scoreboard", side_effect=lambda day: [game] if day == now.astimezone(slate.ET).date() else []), \
+         patch.object(slate, "ratings", side_effect=TimeoutError("timed out")), \
+         patch.object(slate.pd, "read_csv", return_value=box), \
+         patch.object(slate, "SOS", return_value=sos), \
+         patch.object(slate.espn_injuries, "fetch", return_value=[]), \
+         patch.object(slate, "fetch", return_value=([], {})), \
+         patch.object(slate, "match", return_value=({"g": quote}, [])), \
+         patch.object(slate, "fetch_play_alternates", return_value=[]):
+        slate.SCHOOLS.write_text("id,name,conference\n1,Away,atlantic-coast-conference\n2,Home,big-ten-conference\n")
+        slate.main()
+        rows = json.loads((Path(directory) / "daily_slate.json").read_text())
+        assert rows[0]["composite_score"] is not None
+        assert "TimeoutError: timed out" in (Path(directory) / "full_audit.md").read_text()
+        assert "Away @ Home" in (Path(directory) / "README.md").read_text()
 
 
 def test_market_steam_requires_earlier_same_book_snapshot():

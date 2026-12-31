@@ -24,6 +24,15 @@ SEC, BE or P12. It is also reduced by 0.25 points per spread point above
 are heuristic adjustments in response to the reported seven-day drift; that
 drift and the adjustments have not been independently validated here.
 
+Torvik names are matched to ESPN school names using normalized aliases and
+conservative fuzzy matching; ambiguous names are not guessed. If a Torvik
+rating, SOS rank or four-factor row is unavailable or invalid, the matchup projection
+uses the archived ESPN box-score efficiency and pace model instead, with league
+averages for teams without history. Missing SOS ranks use 180. Missing Torvik
+conferences use the ESPN school conference, or a neutral 0.5 power share per
+team when unknown. Feed errors and each fallback are recorded in the full audit
+and daily JSON. The same market anchor applies to fallback projections.
+
 ESPN Out and Doubtful entries are matched by team and athlete ID to prior
 archived box scores. A starter is someone who started at least half of their
 available appearances in the last ten archived team games. A starter averaging
@@ -35,8 +44,8 @@ healthy. These impact coefficients are assumptions, not empirically calibrated.
 
 Only actual FanDuel or DraftKings alternate Over quotes 2.5–3.5 points below
 the matched main total are eligible. The best price is chosen, breaking ties
-toward the lower line. Missing or invalid inputs are unscored and shown as
-PASS pending verification; no line, price, SOS or probability is fabricated.
+toward the lower line. Missing or invalid market inputs remain PASS pending
+verification; no line or price is fabricated.
 Point edge is
 the projection minus the offered line in points. Win probability is the normal
 CDF of `(projection - line) / 11.5`;
@@ -61,7 +70,7 @@ bounded between 0 and 1. `clamp` below means clamp to [0, 1]:
 Scores >=75 are PLAY (TOP PRIORITY), >=65 PLAY (STRONG LEAN), >=58 PLAY
 (LEAN), and below 58 PASS. Continuous penalties replace price, steam and
 spread vetoes; there is no cap on the number of TOP PRIORITY plays. Missing
-market, rating, SOS or conference data cannot produce a scored play.
+market or alternate quote data cannot produce a scored play.
 
 The mobile slate shows only upcoming unstarted PLAYs in chronological order,
 with confidence ranks based on composite score, win probability, then point edge. Ranked
