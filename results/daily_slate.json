@@ -548,7 +548,7 @@
   {
     "game": "401905606",
     "start": "2026-12-31T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Missouri State Bears",
     "team_b": "Sam Houston Bearkats",
     "team_a_short": "Missouri State",
@@ -564,7 +564,7 @@
     "sos_rank": 182.75,
     "offense": 102.63995,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -579,9 +579,9 @@
     "main_total": 145.5,
     "spread": 13.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "fanduel",
-    "alternate_updated": "2026-12-31T20:13:37Z",
+    "alternate_updated": "2026-12-31T20:23:22Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
@@ -600,7 +600,7 @@
   {
     "game": "401922259",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Eastern Kentucky Colonels",
     "team_b": "West Florida Argonauts",
     "team_a_short": "Eastern Kentucky",
@@ -636,7 +636,7 @@
   {
     "game": "401917975",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Florida Ospreys",
     "team_b": "Abilene Christian Wildcats",
     "team_a_short": "North Florida",
@@ -652,7 +652,7 @@
     "sos_rank": 276.0,
     "offense": 104.3078,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -667,9 +667,9 @@
     "main_total": 162.5,
     "spread": 6.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:18Z",
+    "alternate_updated": "2026-12-31T20:23:02Z",
     "score_components": {
       "edge": 0.08965322534610606,
       "win_probability": 0.03365333041383504,
@@ -688,7 +688,7 @@
   {
     "game": "401917391",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal State Northridge Matadors",
     "team_b": "Sacramento State Hornets",
     "team_a_short": "Cal State Northridge",
@@ -728,7 +728,7 @@
   {
     "game": "401917390",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal State Bakersfield Roadrunners",
     "team_b": "Utah Valley Wolverines",
     "team_a_short": "Cal State Bakersfield",
@@ -768,7 +768,7 @@
   {
     "game": "401913430",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northern Arizona Lumberjacks",
     "team_b": "Weber State Wildcats",
     "team_a_short": "Northern Arizona",
@@ -784,7 +784,7 @@
     "sos_rank": 87.5,
     "offense": 106.22935,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -799,9 +799,9 @@
     "main_total": 152.5,
     "spread": 4.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:03Z",
+    "alternate_updated": "2026-12-31T20:23:35Z",
     "score_components": {
       "edge": 0.30046431604828855,
       "win_probability": 0.24230693612811202,
@@ -820,7 +820,7 @@
   {
     "game": "401913429",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Portland State Vikings",
     "team_b": "Montana State Bobcats",
     "team_a_short": "Portland State",
@@ -836,7 +836,7 @@
     "sos_rank": 172.25,
     "offense": 109.1763,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -851,9 +851,9 @@
     "main_total": 151.5,
     "spread": 7.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:12Z",
+    "alternate_updated": "2026-12-31T20:23:05Z",
     "score_components": {
       "edge": 0.1496059182562391,
       "win_probability": 0.09292447841977654,
@@ -872,7 +872,7 @@
   {
     "game": "401911962",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "South Alabama Jaguars",
     "team_b": "Marshall Thundering Herd",
     "team_a_short": "South Alabama",
@@ -888,7 +888,7 @@
     "sos_rank": 267.5,
     "offense": 104.99369999999999,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -903,9 +903,9 @@
     "main_total": 147.5,
     "spread": 8.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:11Z",
+    "alternate_updated": "2026-12-31T20:23:32Z",
     "score_components": {
       "edge": 0.006653134664711046,
       "win_probability": 0.0,
@@ -924,7 +924,7 @@
   {
     "game": "401905603",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Florida International Panthers",
     "team_b": "New Mexico State Aggies",
     "team_a_short": "Florida International",
@@ -964,7 +964,7 @@
   {
     "game": "401905211",
     "start": "2026-12-31T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northeastern Huskies",
     "team_b": "Charleston Cougars",
     "team_a_short": "Northeastern",
@@ -980,7 +980,7 @@
     "sos_rank": 134.5,
     "offense": 109.27225,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -995,9 +995,9 @@
     "main_total": 163.5,
     "spread": 7.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:13Z",
+    "alternate_updated": "2026-12-31T20:23:08Z",
     "score_components": {
       "edge": 0.15128335281778788,
       "win_probability": 0.09458554297659864,
@@ -1016,7 +1016,7 @@
   {
     "game": "401911547",
     "start": "2026-12-31T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southeast Missouri State Redhawks",
     "team_b": "Eastern Illinois Panthers",
     "team_a_short": "Southeast Missouri State",
@@ -1056,7 +1056,7 @@
   {
     "game": "401929147",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Life Pacific Warriors",
     "team_b": "San Diego State Aztecs",
     "team_a_short": "Life Pacific",
@@ -1092,7 +1092,7 @@
   {
     "game": "401920582",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Marquette Golden Eagles",
     "team_b": "Creighton Bluejays",
     "team_a_short": "Marquette",
@@ -1102,49 +1102,49 @@
       "156"
     ],
     "status": "active",
-    "score_a": 78.93926973448077,
-    "score_b": 64.48548286012698,
+    "score_a": 79.43461897842782,
+    "score_b": 64.89013361617992,
     "pace": 68.76584700839804,
     "sos_rank": 31.0,
     "offense": 117.69395,
     "power_share": 1.0,
-    "steam": null,
+    "steam": 1.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 49.73896384961864,
-    "edge": -10.890957410223884,
-    "point_edge": -0.07524740539227537,
-    "prob_edge": -10.890957410223884,
+    "win_pct": 49.39207918524034,
+    "edge": -11.237842074602183,
+    "point_edge": -0.17524740539226968,
+    "prob_edge": -11.237842074602183,
     "price": -154.0,
-    "line": 143.5,
-    "composite_score": 34.867685916964994,
-    "total": 143.42475259460772,
-    "main_total": 146.5,
+    "line": 144.5,
+    "composite_score": 34.7386611566948,
+    "total": 144.32475259460773,
+    "main_total": 147.5,
     "spread": 2.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:14Z",
+    "alternate_updated": "2026-12-31T20:23:30Z",
     "score_components": {
-      "edge": 0.19247525946077246,
-      "win_probability": 0.1353989671319612,
+      "edge": 0.18247525946077303,
+      "win_probability": 0.1254879767211526,
       "quality": 0.7549513740180928,
-      "market": 0.3914862204724408
+      "market": 0.4227362204724408
     },
-    "reason": "No reported starter impacts; 68.8 tempo; 143.4 projection",
+    "reason": "No reported starter impacts; 68.8 tempo; 144.3 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "269": {},
       "156": {}
     },
-    "away_proj": 78.93926973448077,
-    "home_proj": 64.48548286012698
+    "away_proj": 79.43461897842782,
+    "home_proj": 64.89013361617992
   },
   {
     "game": "401917387",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC San Diego Tritons",
     "team_b": "Cal State Fullerton Titans",
     "team_a_short": "UC San Diego",
@@ -1184,7 +1184,7 @@
   {
     "game": "401917386",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal Poly Mustangs",
     "team_b": "UC Riverside Highlanders",
     "team_a_short": "Cal Poly",
@@ -1200,7 +1200,7 @@
     "sos_rank": 86.25,
     "offense": 105.37365,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1215,9 +1215,9 @@
     "main_total": 161.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:07Z",
+    "alternate_updated": "2026-12-31T20:23:35Z",
     "score_components": {
       "edge": 0.14442210506022093,
       "win_probability": 0.08779194035941751,
@@ -1236,7 +1236,7 @@
   {
     "game": "401913426",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Utah Thunderbirds",
     "team_b": "Eastern Washington Eagles",
     "team_a_short": "Southern Utah",
@@ -1252,29 +1252,29 @@
     "sos_rank": 119.0,
     "offense": 102.68865,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
     "win_pct": 49.26489858125159,
-    "edge": -12.273562957209949,
+    "edge": -15.020815704462699,
     "point_edge": -0.21191398261166228,
-    "prob_edge": -12.273562957209949,
-    "price": -160.0,
+    "prob_edge": -15.020815704462699,
+    "price": -180.0,
     "line": 145.5,
-    "composite_score": 25.927263672030364,
+    "composite_score": 24.961432628074316,
     "total": 145.28808601738834,
     "main_total": 148.5,
     "spread": 5.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:07Z",
+    "alternate_updated": "2026-12-31T20:23:00Z",
     "score_components": {
       "edge": 0.17880860173883378,
       "win_probability": 0.12185424517861694,
       "quality": 0.4427888746528458,
-      "market": 0.37019230769230754
+      "market": 0.30580357142857123
     },
     "reason": "No reported starter impacts; 70.0 tempo; 145.3 projection",
     "injury_status": "OK",
@@ -1288,7 +1288,7 @@
   {
     "game": "401905604",
     "start": "2026-12-31T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Middle Tennessee Blue Raiders",
     "team_b": "Jacksonville State Gamecocks",
     "team_a_short": "Middle Tennessee",
@@ -1304,7 +1304,7 @@
     "sos_rank": 220.5,
     "offense": 107.9091,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1319,9 +1319,9 @@
     "main_total": 138.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "fanduel",
-    "alternate_updated": "2026-12-31T20:13:52Z",
+    "alternate_updated": "2026-12-31T20:22:49Z",
     "score_components": {
       "edge": 0.24214454702620572,
       "win_probability": 0.18461982359044893,
@@ -1340,7 +1340,7 @@
   {
     "game": "401927752",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Charlotte 49ers",
     "team_b": "Florida Atlantic Owls",
     "team_a_short": "Charlotte",
@@ -1356,7 +1356,7 @@
     "sos_rank": 198.0,
     "offense": 112.3946,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1371,9 +1371,9 @@
     "main_total": 151.5,
     "spread": 2.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:13:58Z",
+    "alternate_updated": "2026-12-31T20:23:24Z",
     "score_components": {
       "edge": 0.24798327462952727,
       "win_probability": 0.19040249467792164,
@@ -1392,7 +1392,7 @@
   {
     "game": "401917388",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC Irvine Anteaters",
     "team_b": "Long Beach State Beach",
     "team_a_short": "UC Irvine",
@@ -1432,7 +1432,7 @@
   {
     "game": "401913428",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northern Colorado Bears",
     "team_b": "Montana Grizzlies",
     "team_a_short": "Northern Colorado",
@@ -1472,7 +1472,7 @@
   {
     "game": "401905605",
     "start": "2026-12-31T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Western Kentucky Hilltoppers",
     "team_b": "Kennesaw State Owls",
     "team_a_short": "Western Kentucky",
@@ -1482,49 +1482,49 @@
       "338"
     ],
     "status": "active",
-    "score_a": 78.497561758379,
-    "score_b": 75.10423014314941,
+    "score_a": 78.03762047313779,
+    "score_b": 74.66417142839062,
     "pace": 73.24456247531634,
     "sos_rank": 257.5,
     "offense": 108.065,
     "power_share": 0.0,
-    "steam": null,
+    "steam": -1.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 43.44477588839945,
-    "edge": -15.738897580988304,
-    "point_edge": -1.8982080984715992,
-    "prob_edge": -15.738897580988304,
+    "win_pct": 43.78722986707214,
+    "edge": -15.396443602315612,
+    "point_edge": -1.798208098471605,
+    "prob_edge": -15.396443602315612,
     "price": -145.0,
-    "line": 155.5,
-    "composite_score": 17.22383489510114,
-    "total": 153.6017919015284,
-    "main_total": 158.5,
+    "line": 154.5,
+    "composite_score": 17.105084895101125,
+    "total": 152.7017919015284,
+    "main_total": 157.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:26Z",
+    "alternate_updated": "2026-12-31T20:23:26Z",
     "score_components": {
-      "edge": 0.010179190152840079,
+      "edge": 0.02017919015283951,
       "win_probability": 0.0,
       "quality": 0.419472937753335,
-      "market": 0.4253826530612244
+      "market": 0.3941326530612244
     },
-    "reason": "No reported starter impacts; 73.2 tempo; 153.6 projection",
+    "reason": "No reported starter impacts; 73.2 tempo; 152.7 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "98": {},
       "338": {}
     },
-    "away_proj": 78.497561758379,
-    "home_proj": 75.10423014314941
+    "away_proj": 78.03762047313779,
+    "home_proj": 74.66417142839062
   },
   {
     "game": "401920583",
     "start": "2027-01-01T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UConn Huskies",
     "team_b": "Butler Bulldogs",
     "team_a_short": "UConn",
@@ -1540,7 +1540,7 @@
     "sos_rank": 47.0,
     "offense": 117.62615,
     "power_share": 1.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1555,9 +1555,9 @@
     "main_total": 144.5,
     "spread": 8.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:13:55Z",
+    "alternate_updated": "2026-12-31T20:22:58Z",
     "score_components": {
       "edge": 0.3359036546437267,
       "win_probability": 0.2772466550268567,
@@ -1576,7 +1576,7 @@
   {
     "game": "401927753",
     "start": "2027-01-01T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Texas Mean Green",
     "team_b": "Wichita State Shockers",
     "team_a_short": "North Texas",
@@ -1592,7 +1592,7 @@
     "sos_rank": 204.5,
     "offense": 110.03604999999999,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1607,9 +1607,9 @@
     "main_total": 145.5,
     "spread": 9.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:13Z",
+    "alternate_updated": "2026-12-31T20:23:10Z",
     "score_components": {
       "edge": 0.07058987724344376,
       "win_probability": 0.014861078418030615,
@@ -1628,7 +1628,7 @@
   {
     "game": "401924727",
     "start": "2027-01-01T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cornell Big Red",
     "team_b": "Gonzaga Bulldogs",
     "team_a_short": "Cornell",
@@ -1644,7 +1644,7 @@
     "sos_rank": 167.0,
     "offense": 113.8039,
     "power_share": 0.5,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1659,9 +1659,9 @@
     "main_total": 167.5,
     "spread": 32.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:26Z",
+    "alternate_updated": "2026-12-31T20:23:26Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
@@ -1680,7 +1680,7 @@
   {
     "game": "401911711",
     "start": "2027-01-01T01:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Tennessee State Tigers",
     "team_b": "Southern Indiana Screaming Eagles",
     "team_a_short": "Tennessee State",
@@ -1696,7 +1696,7 @@
     "sos_rank": 305.5,
     "offense": 100.59795,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1711,9 +1711,9 @@
     "main_total": 149.5,
     "spread": 8.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:13:10Z",
+    "alternate_updated": "2026-12-31T20:23:11Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
@@ -1732,7 +1732,7 @@
   {
     "game": "401917389",
     "start": "2027-01-01T02:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC Santa Barbara Gauchos",
     "team_b": "California Baptist Lancers",
     "team_a_short": "UC Santa Barbara",
@@ -1772,7 +1772,7 @@
   {
     "game": "401913427",
     "start": "2027-01-01T02:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Utah Tech Trailblazers",
     "team_b": "Idaho Vandals",
     "team_a_short": "Utah Tech",
@@ -1788,7 +1788,7 @@
     "sos_rank": 218.5,
     "offense": 106.0359,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1803,9 +1803,9 @@
     "main_total": 154.5,
     "spread": 5.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2026-12-31T20:14:01Z",
+    "alternate_updated": "2026-12-31T20:22:56Z",
     "score_components": {
       "edge": 0.11658842604052495,
       "win_probability": 0.060255280894269805,
@@ -1824,7 +1824,7 @@
   {
     "game": "401924865",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Saint Peter's Peacocks",
     "team_b": "Quinnipiac Bobcats",
     "team_a_short": "Saint Peter's",
@@ -1840,7 +1840,7 @@
     "sos_rank": 268.25,
     "offense": 97.34735,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1855,7 +1855,7 @@
     "main_total": 133.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1868,7 +1868,7 @@
   {
     "game": "401924849",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Niagara Purple Eagles",
     "team_b": "Sacred Heart Pioneers",
     "team_a_short": "Niagara",
@@ -1884,7 +1884,7 @@
     "sos_rank": 303.75,
     "offense": 103.32480000000001,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1899,7 +1899,7 @@
     "main_total": 153.5,
     "spread": 4.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1912,7 +1912,7 @@
   {
     "game": "401924783",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Merrimack Warriors",
     "team_b": "Manhattan Jaspers",
     "team_a_short": "Merrimack",
@@ -1928,7 +1928,7 @@
     "sos_rank": 265.0,
     "offense": 102.64465000000001,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -1943,7 +1943,7 @@
     "main_total": 135.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1956,7 +1956,7 @@
   {
     "game": "401924034",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UNC Asheville Bulldogs",
     "team_b": "South Carolina Upstate Spartans",
     "team_a_short": "UNC Asheville",
@@ -1996,7 +1996,7 @@
   {
     "game": "401924032",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Gardner-Webb Runnin' Bulldogs",
     "team_b": "Winthrop Eagles",
     "team_a_short": "Gardner-Webb",
@@ -2036,7 +2036,7 @@
   {
     "game": "401920284",
     "start": "2027-01-01T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Canisius Golden Griffins",
     "team_b": "Marist Red Foxes",
     "team_a_short": "Canisius",
@@ -2052,7 +2052,7 @@
     "sos_rank": 262.5,
     "offense": 96.06075,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -2067,7 +2067,7 @@
     "main_total": 132.5,
     "spread": 10.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -2080,7 +2080,7 @@
   {
     "game": "401921197",
     "start": "2027-01-01T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Iona Gaels",
     "team_b": "Siena Saints",
     "team_a_short": "Iona",
@@ -2096,7 +2096,7 @@
     "sos_rank": 199.5,
     "offense": 105.90684999999999,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -2111,7 +2111,7 @@
     "main_total": 162.5,
     "spread": 7.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -2124,7 +2124,7 @@
   {
     "game": "401929294",
     "start": "2027-01-01T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Westminster (UT) Griffins",
     "team_b": "Utah State Aggies",
     "team_a_short": "Westminster (UT)",
@@ -2160,7 +2160,7 @@
   {
     "game": "401924033",
     "start": "2027-01-01T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Presbyterian Blue Hose",
     "team_b": "Radford Highlanders",
     "team_a_short": "Presbyterian",
@@ -2200,7 +2200,7 @@
   {
     "game": "401922526",
     "start": "2027-01-01T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Drake Bulldogs",
     "team_b": "Murray State Racers",
     "team_a_short": "Drake",
@@ -2216,7 +2216,7 @@
     "sos_rank": 214.75,
     "offense": 112.359,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -2231,7 +2231,7 @@
     "main_total": 152.5,
     "spread": 15.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -2244,7 +2244,7 @@
   {
     "game": "401924031",
     "start": "2027-01-01T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Charleston Southern Buccaneers",
     "team_b": "Longwood Lancers",
     "team_a_short": "Charleston Southern",
@@ -2284,7 +2284,7 @@
   {
     "game": "401922527",
     "start": "2027-01-01T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UIC Flames",
     "team_b": "Belmont Bruins",
     "team_a_short": "UIC",
@@ -2300,7 +2300,7 @@
     "sos_rank": 246.0,
     "offense": 106.91645,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -2315,7 +2315,7 @@
     "main_total": 136.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -2328,7 +2328,7 @@
   {
     "game": "401924768",
     "start": "2027-01-02T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Fairfield Stags",
     "team_b": "Rider Broncs",
     "team_a_short": "Fairfield",
@@ -2344,7 +2344,7 @@
     "sos_rank": 280.0,
     "offense": 98.52815,
     "power_share": 0.0,
-    "steam": null,
+    "steam": 0.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -2359,7 +2359,7 @@
     "main_total": 140.5,
     "spread": 9.5,
     "market_provider": "fanduel",
-    "market_updated": "2026-12-31T20:13:51Z",
+    "market_updated": "2026-12-31T20:22:44Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -2372,7 +2372,7 @@
   {
     "game": "401922769",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Arizona Wildcats",
     "team_b": "Iowa State Cyclones",
     "team_a_short": "Arizona",
@@ -2412,7 +2412,7 @@
   {
     "game": "401922774",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Texas Tech Red Raiders",
     "team_b": "Cincinnati Bearcats",
     "team_a_short": "Texas Tech",
@@ -2452,7 +2452,7 @@
   {
     "game": "401922772",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Kansas State Wildcats",
     "team_b": "Baylor Bears",
     "team_a_short": "Kansas State",
@@ -2492,7 +2492,7 @@
   {
     "game": "401921898",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Rutgers Scarlet Knights",
     "team_b": "Purdue Boilermakers",
     "team_a_short": "Rutgers",
@@ -2532,7 +2532,7 @@
   {
     "game": "401921893",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Ohio State Buckeyes",
     "team_b": "Iowa Hawkeyes",
     "team_a_short": "Ohio State",
@@ -2572,7 +2572,7 @@
   {
     "game": "401920585",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Seton Hall Pirates",
     "team_b": "Xavier Musketeers",
     "team_a_short": "Seton Hall",
@@ -2612,7 +2612,7 @@
   {
     "game": "401918105",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Georgia Tech Yellow Jackets",
     "team_b": "Syracuse Orange",
     "team_a_short": "Georgia Tech",
@@ -2652,7 +2652,7 @@
   {
     "game": "401913273",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "New Hampshire Wildcats",
     "team_b": "UMass Lowell River Hawks",
     "team_a_short": "New Hampshire",
@@ -2692,7 +2692,7 @@
   {
     "game": "401905219",
     "start": "2027-01-02T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Towson Tigers",
     "team_b": "Campbell Fighting Camels",
     "team_a_short": "Towson",
@@ -2732,7 +2732,7 @@
   {
     "game": "401927217",
     "start": "2027-01-02T17:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Duquesne Dukes",
     "team_b": "VCU Rams",
     "team_a_short": "Duquesne",
@@ -2772,7 +2772,7 @@
   {
     "game": "401902308",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Georgia Bulldogs",
     "team_b": "Ole Miss Rebels",
     "team_a_short": "Georgia",
@@ -2812,7 +2812,7 @@
   {
     "game": "401920781",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Colgate Raiders",
     "team_b": "Lafayette Leopards",
     "team_a_short": "Colgate",
@@ -2852,7 +2852,7 @@
   {
     "game": "401919835",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Mercyhurst Lakers",
     "team_b": "New Haven Chargers",
     "team_a_short": "Mercyhurst",
@@ -2892,7 +2892,7 @@
   {
     "game": "401918104",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Clemson Tigers",
     "team_b": "NC State Wolfpack",
     "team_a_short": "Clemson",
@@ -2932,7 +2932,7 @@
   {
     "game": "401913274",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "NJIT Highlanders",
     "team_b": "UMBC Retrievers",
     "team_a_short": "NJIT",
@@ -2972,7 +2972,7 @@
   {
     "game": "401911967",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Louisiana Ragin' Cajuns",
     "team_b": "Georgia State Panthers",
     "team_a_short": "Louisiana",
@@ -3012,7 +3012,7 @@
   {
     "game": "401911965",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UL Monroe Warhawks",
     "team_b": "Coastal Carolina Chanticleers",
     "team_a_short": "UL Monroe",
@@ -3052,7 +3052,7 @@
   {
     "game": "401911964",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "South Alabama Jaguars",
     "team_b": "App State Mountaineers",
     "team_a_short": "South Alabama",
@@ -3092,7 +3092,7 @@
   {
     "game": "401911843",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "VMI Keydets",
     "team_b": "Western Carolina Catamounts",
     "team_a_short": "VMI",
@@ -3132,7 +3132,7 @@
   {
     "game": "401911839",
     "start": "2027-01-02T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Chattanooga Mocs",
     "team_b": "The Citadel Bulldogs",
     "team_a_short": "Chattanooga",
@@ -3172,7 +3172,7 @@
   {
     "game": "401922776",
     "start": "2027-01-02T18:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "West Virginia Mountaineers",
     "team_b": "Kansas Jayhawks",
     "team_a_short": "West Virginia",
@@ -3212,7 +3212,7 @@
   {
     "game": "401921782",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "USC Trojans",
     "team_b": "Indiana Hoosiers",
     "team_a_short": "USC",
@@ -3252,7 +3252,7 @@
   {
     "game": "401918103",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Miami Hurricanes",
     "team_b": "Pittsburgh Panthers",
     "team_a_short": "Miami",
@@ -3292,7 +3292,7 @@
   {
     "game": "401927638",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UTSA Roadrunners",
     "team_b": "Temple Owls",
     "team_a_short": "UTSA",
@@ -3332,7 +3332,7 @@
   {
     "game": "401927637",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "East Carolina Pirates",
     "team_b": "UAB Blazers",
     "team_a_short": "East Carolina",
@@ -3372,7 +3372,7 @@
   {
     "game": "401925904",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Carolina Central Eagles",
     "team_b": "Norfolk State Spartans",
     "team_a_short": "North Carolina Central",
@@ -3412,7 +3412,7 @@
   {
     "game": "401923405",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Boston University Terriers",
     "team_b": "Lehigh Mountain Hawks",
     "team_a_short": "Boston University",
@@ -3452,7 +3452,7 @@
   {
     "game": "401922528",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Evansville Purple Aces",
     "team_b": "Northern Iowa Panthers",
     "team_a_short": "Evansville",
@@ -3492,7 +3492,7 @@
   {
     "game": "401922246",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UT Arlington Mavericks",
     "team_b": "Stetson Hatters",
     "team_a_short": "UT Arlington",
@@ -3532,7 +3532,7 @@
   {
     "game": "401922238",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Eastern Kentucky Colonels",
     "team_b": "Queens University Royals",
     "team_a_short": "Eastern Kentucky",
@@ -3572,7 +3572,7 @@
   {
     "game": "401921897",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Oregon Ducks",
     "team_b": "Penn State Nittany Lions",
     "team_a_short": "Oregon",
@@ -3612,7 +3612,7 @@
   {
     "game": "401921895",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Washington Huskies",
     "team_b": "Michigan Wolverines",
     "team_a_short": "Washington",
@@ -3652,7 +3652,7 @@
   {
     "game": "401921292",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Holy Cross Crusaders",
     "team_b": "American University Eagles",
     "team_a_short": "Holy Cross",
@@ -3692,7 +3692,7 @@
   {
     "game": "401921249",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Bucknell Bison",
     "team_b": "Navy Midshipmen",
     "team_a_short": "Bucknell",
@@ -3732,7 +3732,7 @@
   {
     "game": "401920584",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Providence Friars",
     "team_b": "DePaul Blue Demons",
     "team_a_short": "Providence",
@@ -3772,7 +3772,7 @@
   {
     "game": "401919856",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Wagner Seahawks",
     "team_b": "Stonehill Skyhawks",
     "team_a_short": "Wagner",
@@ -3812,7 +3812,7 @@
   {
     "game": "401919793",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Le Moyne Dolphins",
     "team_b": "Long Island University Sharks",
     "team_a_short": "Le Moyne",
@@ -3852,7 +3852,7 @@
   {
     "game": "401919596",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Central Connecticut Blue Devils",
     "team_b": "Chicago State Cougars",
     "team_a_short": "Central Connecticut",
@@ -3892,7 +3892,7 @@
   {
     "game": "401917961",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Austin Peay Governors",
     "team_b": "West Florida Argonauts",
     "team_a_short": "Austin Peay",
@@ -3928,7 +3928,7 @@
   {
     "game": "401917912",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "West Georgia Wolves",
     "team_b": "Bellarmine Knights",
     "team_a_short": "West Georgia",
@@ -3968,7 +3968,7 @@
   {
     "game": "401913272",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Vermont Catamounts",
     "team_b": "Binghamton Bearcats",
     "team_a_short": "Vermont",
@@ -4008,7 +4008,7 @@
   {
     "game": "401911970",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Louisiana Tech Bulldogs",
     "team_b": "Old Dominion Monarchs",
     "team_a_short": "Louisiana Tech",
@@ -4048,7 +4048,7 @@
   {
     "game": "401911968",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Troy Trojans",
     "team_b": "James Madison Dukes",
     "team_a_short": "Troy",
@@ -4088,7 +4088,7 @@
   {
     "game": "401911842",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Wofford Terriers",
     "team_b": "UNC Greensboro Spartans",
     "team_a_short": "Wofford",
@@ -4128,7 +4128,7 @@
   {
     "game": "401911073",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Ohio Bobcats",
     "team_b": "Bowling Green Falcons",
     "team_a_short": "Ohio",
@@ -4168,7 +4168,7 @@
   {
     "game": "401911072",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Western Michigan Broncos",
     "team_b": "Akron Zips",
     "team_a_short": "Western Michigan",
@@ -4208,7 +4208,7 @@
   {
     "game": "401911071",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Eastern Michigan Eagles",
     "team_b": "Miami (OH) RedHawks",
     "team_a_short": "Eastern Michigan",
@@ -4248,7 +4248,7 @@
   {
     "game": "401911070",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Buffalo Bulls",
     "team_b": "Kent State Golden Flashes",
     "team_a_short": "Buffalo",
@@ -4288,7 +4288,7 @@
   {
     "game": "401911069",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Ball State Cardinals",
     "team_b": "Massachusetts Minutemen",
     "team_a_short": "Ball State",
@@ -4328,7 +4328,7 @@
   {
     "game": "401905610",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Middle Tennessee Blue Raiders",
     "team_b": "Kennesaw State Owls",
     "team_a_short": "Middle Tennessee",
@@ -4368,7 +4368,7 @@
   {
     "game": "401905221",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Elon Phoenix",
     "team_b": "William & Mary Tribe",
     "team_a_short": "Elon",
@@ -4408,7 +4408,7 @@
   {
     "game": "401905218",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Drexel Dragons",
     "team_b": "Hampton Pirates",
     "team_a_short": "Drexel",
@@ -4448,7 +4448,7 @@
   {
     "game": "401905217",
     "start": "2027-01-02T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Stony Brook Seawolves",
     "team_b": "Hofstra Pride",
     "team_a_short": "Stony Brook",
@@ -4488,7 +4488,7 @@
   {
     "game": "401918100",
     "start": "2027-01-02T19:15Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "California Golden Bears",
     "team_b": "Duke Blue Devils",
     "team_a_short": "California",
@@ -4528,7 +4528,7 @@
   {
     "game": "401927216",
     "start": "2027-01-02T19:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Dayton Flyers",
     "team_b": "Davidson Wildcats",
     "team_a_short": "Dayton",
@@ -4568,7 +4568,7 @@
   {
     "game": "401925668",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Mississippi Valley State Delta Devils",
     "team_b": "Alabama State Hornets",
     "team_a_short": "Mississippi Valley State",
@@ -4608,7 +4608,7 @@
   {
     "game": "401922530",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Illinois Salukis",
     "team_b": "Valparaiso Beacons",
     "team_a_short": "Southern Illinois",
@@ -4648,7 +4648,7 @@
   {
     "game": "401921018",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Spurgeon Knights",
     "team_b": "Kansas City Roos",
     "team_a_short": "Spurgeon",
@@ -4684,7 +4684,7 @@
   {
     "game": "401920855",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "St. Olaf Oles",
     "team_b": "St. Thomas Tommies",
     "team_a_short": "St. Olaf",
@@ -4720,7 +4720,7 @@
   {
     "game": "401911966",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Miss Golden Eagles",
     "team_b": "Georgia Southern Eagles",
     "team_a_short": "Southern Miss",
@@ -4760,7 +4760,7 @@
   {
     "game": "401911074",
     "start": "2027-01-02T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Toledo Rockets",
     "team_b": "Central Michigan Chippewas",
     "team_a_short": "Toledo",
@@ -4800,7 +4800,7 @@
   {
     "game": "401902304",
     "start": "2027-01-02T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "South Carolina Gamecocks",
     "team_b": "LSU Tigers",
     "team_a_short": "South Carolina",
@@ -4840,7 +4840,7 @@
   {
     "game": "401925719",
     "start": "2027-01-02T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Bethune-Cookman Wildcats",
     "team_b": "Florida A&M Rattlers",
     "team_a_short": "Bethune-Cookman",
@@ -4880,7 +4880,7 @@
   {
     "game": "401920971",
     "start": "2027-01-02T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Asbury Eagles",
     "team_b": "Morehead State Eagles",
     "team_a_short": "Asbury",
@@ -4916,7 +4916,7 @@
   {
     "game": "401918106",
     "start": "2027-01-02T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Virginia Tech Hokies",
     "team_b": "Wake Forest Demon Deacons",
     "team_a_short": "Virginia Tech",
@@ -4956,7 +4956,7 @@
   {
     "game": "401905608",
     "start": "2027-01-02T20:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Florida International Panthers",
     "team_b": "Sam Houston Bearkats",
     "team_a_short": "Florida International",
@@ -4996,7 +4996,7 @@
   {
     "game": "401921896",
     "start": "2027-01-02T20:45Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Michigan State Spartans",
     "team_b": "Nebraska Cornhuskers",
     "team_a_short": "Michigan State",
@@ -5036,7 +5036,7 @@
   {
     "game": "401902306",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Kentucky Wildcats",
     "team_b": "Oklahoma Sooners",
     "team_a_short": "Kentucky",
@@ -5076,7 +5076,7 @@
   {
     "game": "401927222",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "St. Bonaventure Bonnies",
     "team_b": "Saint Louis Billikens",
     "team_a_short": "St. Bonaventure",
@@ -5116,7 +5116,7 @@
   {
     "game": "401927221",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Saint Joseph's Hawks",
     "team_b": "George Washington Revolutionaries",
     "team_a_short": "Saint Joseph's",
@@ -5156,7 +5156,7 @@
   {
     "game": "401927218",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Fordham Rams",
     "team_b": "La Salle Explorers",
     "team_a_short": "Fordham",
@@ -5196,7 +5196,7 @@
   {
     "game": "401925845",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Maryland Eastern Shore Hawks",
     "team_b": "Morgan State Bears",
     "team_a_short": "Maryland Eastern Shore",
@@ -5236,7 +5236,7 @@
   {
     "game": "401922775",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Utah Utes",
     "team_b": "UCF Knights",
     "team_a_short": "Utah",
@@ -5276,7 +5276,7 @@
   {
     "game": "401921042",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Jackson State Tigers",
     "team_b": "Alcorn State Braves",
     "team_a_short": "Jackson State",
@@ -5316,7 +5316,7 @@
   {
     "game": "401918107",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Carolina Tar Heels",
     "team_b": "Boston College Eagles",
     "team_a_short": "North Carolina",
@@ -5356,7 +5356,7 @@
   {
     "game": "401917397",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal State Northridge Matadors",
     "team_b": "Utah Valley Wolverines",
     "team_a_short": "Cal State Northridge",
@@ -5396,7 +5396,7 @@
   {
     "game": "401917395",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC Santa Barbara Gauchos",
     "team_b": "UC Riverside Highlanders",
     "team_a_short": "UC Santa Barbara",
@@ -5436,7 +5436,7 @@
   {
     "game": "401913434",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Portland State Vikings",
     "team_b": "Montana Grizzlies",
     "team_a_short": "Portland State",
@@ -5476,7 +5476,7 @@
   {
     "game": "401913271",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Maine Black Bears",
     "team_b": "Bryant Bulldogs",
     "team_a_short": "Maine",
@@ -5516,7 +5516,7 @@
   {
     "game": "401911969",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Arkansas State Red Wolves",
     "team_b": "Marshall Thundering Herd",
     "team_a_short": "Arkansas State",
@@ -5556,7 +5556,7 @@
   {
     "game": "401911841",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Tennessee Tech Golden Eagles",
     "team_b": "Furman Paladins",
     "team_a_short": "Tennessee Tech",
@@ -5596,7 +5596,7 @@
   {
     "game": "401905611",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Missouri State Bears",
     "team_b": "New Mexico State Aggies",
     "team_a_short": "Missouri State",
@@ -5636,7 +5636,7 @@
   {
     "game": "401905220",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Carolina A&T Aggies",
     "team_b": "Charleston Cougars",
     "team_a_short": "North Carolina A&T",
@@ -5676,7 +5676,7 @@
   {
     "game": "401902303",
     "start": "2027-01-02T21:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Missouri Tigers",
     "team_b": "Arkansas Razorbacks",
     "team_a_short": "Missouri",
@@ -5716,7 +5716,7 @@
   {
     "game": "401927219",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "George Mason Patriots",
     "team_b": "Rhode Island Rams",
     "team_a_short": "George Mason",
@@ -5756,7 +5756,7 @@
   {
     "game": "401925929",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "South Carolina State Bulldogs",
     "team_b": "Howard Bison",
     "team_a_short": "South Carolina State",
@@ -5796,7 +5796,7 @@
   {
     "game": "401925054",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "LSU New Orleans Privateers",
     "team_b": "Northwestern State Demons",
     "team_a_short": "LSU New Orleans",
@@ -5836,7 +5836,7 @@
   {
     "game": "401924959",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Incarnate Word Cardinals",
     "team_b": "Houston Christian Huskies",
     "team_a_short": "Incarnate Word",
@@ -5876,7 +5876,7 @@
   {
     "game": "401911699",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Indiana Screaming Eagles",
     "team_b": "Southeast Missouri State Redhawks",
     "team_a_short": "Southern Indiana",
@@ -5916,7 +5916,7 @@
   {
     "game": "401911689",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "SIU Edwardsville Cougars",
     "team_b": "Western Illinois Leathernecks",
     "team_a_short": "SIU Edwardsville",
@@ -5956,7 +5956,7 @@
   {
     "game": "401911564",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UT Martin Skyhawks",
     "team_b": "Lindenwood Lions",
     "team_a_short": "UT Martin",
@@ -5996,7 +5996,7 @@
   {
     "game": "401911548",
     "start": "2027-01-02T21:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Tennessee State Tigers",
     "team_b": "Eastern Illinois Panthers",
     "team_a_short": "Tennessee State",
@@ -6036,7 +6036,7 @@
   {
     "game": "401929408",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Ozark Christian Ambassadors",
     "team_b": "South Dakota Coyotes",
     "team_a_short": "Ozark Christian",
@@ -6072,7 +6072,7 @@
   {
     "game": "401928364",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Jaguars",
     "team_b": "Texas Southern Tigers",
     "team_a_short": "Southern",
@@ -6112,7 +6112,7 @@
   {
     "game": "401925645",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Arkansas-Pine Bluff Golden Lions",
     "team_b": "Alabama A&M Bulldogs",
     "team_a_short": "Arkansas-Pine Bluff",
@@ -6152,7 +6152,7 @@
   {
     "game": "401925636",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Delaware State Hornets",
     "team_b": "Coppin State Eagles",
     "team_a_short": "Delaware State",
@@ -6192,7 +6192,7 @@
   {
     "game": "401922529",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Indiana State Sycamores",
     "team_b": "Illinois State Redbirds",
     "team_a_short": "Indiana State",
@@ -6232,7 +6232,7 @@
   {
     "game": "401922229",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Florida Ospreys",
     "team_b": "Tarleton State Texans",
     "team_a_short": "North Florida",
@@ -6272,7 +6272,7 @@
   {
     "game": "401921272",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Army Black Knights",
     "team_b": "Loyola Maryland Greyhounds",
     "team_a_short": "Army",
@@ -6312,7 +6312,7 @@
   {
     "game": "401920715",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Alabama Lions",
     "team_b": "Lipscomb Bisons",
     "team_a_short": "North Alabama",
@@ -6352,7 +6352,7 @@
   {
     "game": "401913432",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Southern Utah Thunderbirds",
     "team_b": "Idaho Vandals",
     "team_a_short": "Southern Utah",
@@ -6392,7 +6392,7 @@
   {
     "game": "401913431",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Utah Tech Trailblazers",
     "team_b": "Eastern Washington Eagles",
     "team_a_short": "Utah Tech",
@@ -6432,7 +6432,7 @@
   {
     "game": "401911840",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "East Tennessee State Buccaneers",
     "team_b": "Samford Bulldogs",
     "team_a_short": "East Tennessee State",
@@ -6472,7 +6472,7 @@
   {
     "game": "401911422",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Hawai'i Rainbow Warriors",
     "team_b": "San Jos\u00e9 State Spartans",
     "team_a_short": "Hawai'i",
@@ -6512,7 +6512,7 @@
   {
     "game": "401905609",
     "start": "2027-01-02T22:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Western Kentucky Hilltoppers",
     "team_b": "Jacksonville State Gamecocks",
     "team_a_short": "Western Kentucky",
@@ -6552,7 +6552,7 @@
   {
     "game": "401929436",
     "start": "2027-01-02T22:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Dakota Wesleyan Tigers",
     "team_b": "South Dakota State Jackrabbits",
     "team_a_short": "Dakota Wesleyan",
@@ -6588,7 +6588,7 @@
   {
     "game": "401926122",
     "start": "2027-01-02T22:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Grambling Tigers",
     "team_b": "Prairie View A&M Panthers",
     "team_a_short": "Grambling",
@@ -6628,7 +6628,7 @@
   {
     "game": "401925103",
     "start": "2027-01-02T22:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Texas A&M-Corpus Christi Islanders",
     "team_b": "UT Rio Grande Valley Vaqueros",
     "team_a_short": "Texas A&M-Corpus Christi",
@@ -6668,7 +6668,7 @@
   {
     "game": "401920824",
     "start": "2027-01-02T22:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "SE Louisiana Lions",
     "team_b": "Stephen F. Austin Lumberjacks",
     "team_a_short": "SE Louisiana",
@@ -6708,7 +6708,7 @@
   {
     "game": "401902310",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Florida Gators",
     "team_b": "Texas Longhorns",
     "team_a_short": "Florida",
@@ -6748,7 +6748,7 @@
   {
     "game": "401918102",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "SMU Mustangs",
     "team_b": "Virginia Cavaliers",
     "team_a_short": "SMU",
@@ -6788,7 +6788,7 @@
   {
     "game": "401921894",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UCLA Bruins",
     "team_b": "Maryland Terrapins",
     "team_a_short": "UCLA",
@@ -6828,7 +6828,7 @@
   {
     "game": "401927220",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Loyola Chicago Ramblers",
     "team_b": "Richmond Spiders",
     "team_a_short": "Loyola Chicago",
@@ -6868,7 +6868,7 @@
   {
     "game": "401920988",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Nicholls Colonels",
     "team_b": "East Texas A&M Lions",
     "team_a_short": "Nicholls",
@@ -6908,7 +6908,7 @@
   {
     "game": "401918101",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Stanford Cardinal",
     "team_b": "Louisville Cardinals",
     "team_a_short": "Stanford",
@@ -6948,7 +6948,7 @@
   {
     "game": "401913433",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northern Arizona Lumberjacks",
     "team_b": "Idaho State Bengals",
     "team_a_short": "Northern Arizona",
@@ -6988,7 +6988,7 @@
   {
     "game": "401905607",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Delaware Blue Hens",
     "team_b": "Liberty Flames",
     "team_a_short": "Delaware",
@@ -7028,7 +7028,7 @@
   {
     "game": "401902305",
     "start": "2027-01-02T23:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Alabama Crimson Tide",
     "team_b": "Mississippi State Bulldogs",
     "team_a_short": "Alabama",
@@ -7068,7 +7068,7 @@
   {
     "game": "401929178",
     "start": "2027-01-02T23:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "CSU Pueblo Thunderwolves",
     "team_b": "Colorado State Rams",
     "team_a_short": "CSU Pueblo",
@@ -7104,7 +7104,7 @@
   {
     "game": "401917976",
     "start": "2027-01-03T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Jacksonville Dolphins",
     "team_b": "Abilene Christian Wildcats",
     "team_a_short": "Jacksonville",
@@ -7144,7 +7144,7 @@
   {
     "game": "401917599",
     "start": "2027-01-03T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Denver Pioneers",
     "team_b": "San Francisco Dons",
     "team_a_short": "Denver",
@@ -7184,7 +7184,7 @@
   {
     "game": "401917597",
     "start": "2027-01-03T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Santa Clara Broncos",
     "team_b": "Pacific Tigers",
     "team_a_short": "Santa Clara",
@@ -7224,7 +7224,7 @@
   {
     "game": "401917394",
     "start": "2027-01-03T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC Irvine Anteaters",
     "team_b": "Cal State Fullerton Titans",
     "team_a_short": "UC Irvine",
@@ -7264,7 +7264,7 @@
   {
     "game": "401905216",
     "start": "2027-01-03T00:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northeastern Huskies",
     "team_b": "UNC Wilmington Seahawks",
     "team_a_short": "Northeastern",
@@ -7304,7 +7304,7 @@
   {
     "game": "401921836",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Illinois Fighting Illini",
     "team_b": "Wisconsin Badgers",
     "team_a_short": "Illinois",
@@ -7344,7 +7344,7 @@
   {
     "game": "401922773",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "TCU Horned Frogs",
     "team_b": "Houston Cougars",
     "team_a_short": "TCU",
@@ -7384,7 +7384,7 @@
   {
     "game": "401902309",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Vanderbilt Commodores",
     "team_b": "Tennessee Volunteers",
     "team_a_short": "Vanderbilt",
@@ -7424,7 +7424,7 @@
   {
     "game": "401929403",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Oklahoma Panhandle PANHANDLE ST",
     "team_b": "Oral Roberts Golden Eagles",
     "team_a_short": "Oklahoma Panhandle",
@@ -7460,7 +7460,7 @@
   {
     "game": "401925020",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Lamar Cardinals",
     "team_b": "McNeese Cowboys",
     "team_a_short": "Lamar",
@@ -7500,7 +7500,7 @@
   {
     "game": "401924917",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "North Dakota Fighting Hawks",
     "team_b": "UNLV Rebels",
     "team_a_short": "North Dakota",
@@ -7540,7 +7540,7 @@
   {
     "game": "401922771",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Colorado Buffaloes",
     "team_b": "Oklahoma State Cowboys",
     "team_a_short": "Colorado",
@@ -7580,7 +7580,7 @@
   {
     "game": "401922217",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Florida Gulf Coast Eagles",
     "team_b": "Little Rock Trojans",
     "team_a_short": "Florida Gulf Coast",
@@ -7620,7 +7620,7 @@
   {
     "game": "401917598",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Pepperdine Waves",
     "team_b": "Portland Pilots",
     "team_a_short": "Pepperdine",
@@ -7660,7 +7660,7 @@
   {
     "game": "401917393",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal Poly Mustangs",
     "team_b": "California Baptist Lancers",
     "team_a_short": "Cal Poly",
@@ -7700,7 +7700,7 @@
   {
     "game": "401913435",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northern Colorado Bears",
     "team_b": "Montana State Bobcats",
     "team_a_short": "Northern Colorado",
@@ -7740,7 +7740,7 @@
   {
     "game": "401911537",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "New Mexico Lobos",
     "team_b": "UTEP Miners",
     "team_a_short": "New Mexico",
@@ -7780,7 +7780,7 @@
   {
     "game": "401911403",
     "start": "2027-01-03T01:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Grand Canyon Lopes",
     "team_b": "UC Davis Aggies",
     "team_a_short": "Grand Canyon",
@@ -7820,7 +7820,7 @@
   {
     "game": "401911438",
     "start": "2027-01-03T01:15Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Nevada Wolf Pack",
     "team_b": "Wyoming Cowboys",
     "team_a_short": "Nevada",
@@ -7860,7 +7860,7 @@
   {
     "game": "401902307",
     "start": "2027-01-03T01:30Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Auburn Tigers",
     "team_b": "Texas A&M Aggies",
     "team_a_short": "Auburn",
@@ -7900,7 +7900,7 @@
   {
     "game": "401917396",
     "start": "2027-01-03T02:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UC San Diego Tritons",
     "team_b": "Long Beach State Beach",
     "team_a_short": "UC San Diego",
@@ -7940,7 +7940,7 @@
   {
     "game": "401922770",
     "start": "2027-01-03T03:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "BYU Cougars",
     "team_b": "Arizona State Sun Devils",
     "team_a_short": "BYU",
@@ -7980,7 +7980,7 @@
   {
     "game": "401917596",
     "start": "2027-01-03T03:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Loyola Marymount Lions",
     "team_b": "Seattle U Redhawks",
     "team_a_short": "Loyola Marymount",
@@ -8020,7 +8020,7 @@
   {
     "game": "401917595",
     "start": "2027-01-03T03:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "San Diego Toreros",
     "team_b": "Saint Mary's Gaels",
     "team_a_short": "San Diego",
@@ -8060,7 +8060,7 @@
   {
     "game": "401917392",
     "start": "2027-01-03T03:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cal State Bakersfield Roadrunners",
     "team_b": "Sacramento State Hornets",
     "team_a_short": "Cal State Bakersfield",
@@ -8100,7 +8100,7 @@
   {
     "game": "401920588",
     "start": "2027-01-03T17:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Villanova Wildcats",
     "team_b": "Georgetown Hoyas",
     "team_a_short": "Villanova",
@@ -8140,7 +8140,7 @@
   {
     "game": "401927641",
     "start": "2027-01-03T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Memphis Tigers",
     "team_b": "South Florida Bulls",
     "team_a_short": "Memphis",
@@ -8180,7 +8180,7 @@
   {
     "game": "401924814",
     "start": "2027-01-03T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Quinnipiac Bobcats",
     "team_b": "Merrimack Warriors",
     "team_a_short": "Quinnipiac",
@@ -8220,7 +8220,7 @@
   {
     "game": "401921198",
     "start": "2027-01-03T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Fairfield Stags",
     "team_b": "Iona Gaels",
     "team_a_short": "Fairfield",
@@ -8260,7 +8260,7 @@
   {
     "game": "401919220",
     "start": "2027-01-03T18:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Green Bay Phoenix",
     "team_b": "Detroit Mercy Titans",
     "team_a_short": "Green Bay",
@@ -8300,7 +8300,7 @@
   {
     "game": "401920586",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "UConn Huskies",
     "team_b": "Creighton Bluejays",
     "team_a_short": "UConn",
@@ -8340,7 +8340,7 @@
   {
     "game": "401927640",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Florida Atlantic Owls",
     "team_b": "Tulsa Golden Hurricane",
     "team_a_short": "Florida Atlantic",
@@ -8380,7 +8380,7 @@
   {
     "game": "401924871",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Rider Broncs",
     "team_b": "Saint Peter's Peacocks",
     "team_a_short": "Rider",
@@ -8420,7 +8420,7 @@
   {
     "game": "401924799",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Niagara Purple Eagles",
     "team_b": "Marist Red Foxes",
     "team_a_short": "Niagara",
@@ -8460,7 +8460,7 @@
   {
     "game": "401924038",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Winthrop Eagles",
     "team_b": "UNC Asheville Bulldogs",
     "team_a_short": "Winthrop",
@@ -8500,7 +8500,7 @@
   {
     "game": "401924036",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "South Carolina Upstate Spartans",
     "team_b": "High Point Panthers",
     "team_a_short": "South Carolina Upstate",
@@ -8540,7 +8540,7 @@
   {
     "game": "401920930",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Manhattan Jaspers",
     "team_b": "Mount St. Mary's Mountaineers",
     "team_a_short": "Manhattan",
@@ -8580,7 +8580,7 @@
   {
     "game": "401920285",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Canisius Golden Griffins",
     "team_b": "Sacred Heart Pioneers",
     "team_a_short": "Canisius",
@@ -8620,7 +8620,7 @@
   {
     "game": "401919224",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Cleveland State Vikings",
     "team_b": "Northern Kentucky Norse",
     "team_a_short": "Cleveland State",
@@ -8660,7 +8660,7 @@
   {
     "game": "401919223",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Purdue Fort Wayne Mastodons",
     "team_b": "Wright State Raiders",
     "team_a_short": "Purdue Fort Wayne",
@@ -8700,7 +8700,7 @@
   {
     "game": "401919222",
     "start": "2027-01-03T19:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Northern Illinois Huskies",
     "team_b": "Robert Morris Colonials",
     "team_a_short": "Northern Illinois",
@@ -8740,7 +8740,7 @@
   {
     "game": "401927639",
     "start": "2027-01-03T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Wichita State Shockers",
     "team_b": "Charlotte 49ers",
     "team_a_short": "Wichita State",
@@ -8780,7 +8780,7 @@
   {
     "game": "401924037",
     "start": "2027-01-03T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Presbyterian Blue Hose",
     "team_b": "Longwood Lancers",
     "team_a_short": "Presbyterian",
@@ -8820,7 +8820,7 @@
   {
     "game": "401919225",
     "start": "2027-01-03T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Youngstown State Penguins",
     "team_b": "IU Indianapolis Jaguars",
     "team_a_short": "Youngstown State",
@@ -8860,7 +8860,7 @@
   {
     "game": "401919221",
     "start": "2027-01-03T20:00Z",
-    "issued": "2026-12-31T20:14:22.136940+00:00",
+    "issued": "2026-12-31T20:23:32.091072+00:00",
     "team_a": "Milwaukee Panthers",
     "team_b": "Oakland Golden Grizzlies",
     "team_a_short": "Milwaukee",
