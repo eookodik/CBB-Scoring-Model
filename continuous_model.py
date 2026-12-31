@@ -66,23 +66,44 @@ def implied_probability(price):
     return 100 / (price + 100) if price > 0 else -price / (-price + 100)
 
 
-def grade(point_edge, win_pct, price):
-    if price < -165:
-        return "PASS"
-    if point_edge >= 7 and win_pct >= 63:
+def clamp(value, low=0., high=1.):
+    return max(low, min(high, value))
+
+
+def grade(score):
+    if score >= 75:
         return "TOP PRIORITY"
-    if point_edge >= 5.5 and win_pct >= 60:
+    if score >= 65:
         return "STRONG LEAN"
-    if point_edge >= 5 and win_pct >= 58:
+    if score >= 58:
         return "LEAN"
     return "PASS"
+
+
+def sos_adjustment(rank):
+    """A smooth, bounded adjustment around the 120th-ranked schedule."""
+    return clamp((120 - rank) / 120, -1.5, .75)
+
+
+def composite(point_edge, win_pct, pace, offense, sos_rank, power_share, price, spread, steam):
+    """Return weighted score and its normalized, auditable components."""
+    edge = clamp((point_edge + 2) / 10)
+    win = clamp((win_pct - 45) / 35)
+    quality = (.25 * clamp((pace - 62) / 16)
+               + .3 * clamp((offense - 95) / 30)
+               + .35 * clamp((380 - sos_rank) / 379) + .1 * power_share)
+    value = clamp((.72 - implied_probability(price)) / .32)
+    movement = .5 if steam is None else clamp(.5 + steam / 8)
+    market = clamp(.75 * value + .25 * movement - .01 * max(0, spread - 11.5))
+    components = dict(edge=edge, win_probability=win, quality=quality, market=market)
+    return 100 * (.35 * edge + .25 * win + .25 * quality + .15 * market), components
 
 
 def evaluate(row, odds, injuries):
     """Apply injuries, market anchor, spread curve and point/probability grading."""
     result = dict(row, side="OVER", decision="PASS", tier="PASS",
                   win_pct=None, edge=None, point_edge=None, prob_edge=None,
-                  price=None, line=None)
+                  price=None, line=None, composite_score=None)
     if result.get("status") in ("cancelled", "postponed"):
         result["reason"] = "Game " + result["status"]
         return result
@@ -103,12 +124,21 @@ def evaluate(row, odds, injuries):
     market, spread = float(odds["main_total"]), abs(float(odds["spread"]))
     if not all(math.isfinite(x) for x in (market, spread)) or market <= 0:
         raise ValueError("Invalid market total or spread")
-    anchored = .20 * (a + b) + .80 * market - .25 * max(0, spread - 11.5)
+    sos_rank = row.get("sos_rank")
+    if sos_rank is None or not math.isfinite(float(sos_rank)) or float(sos_rank) < 1:
+        result["reason"] = "Missing Torvik SOS"
+        return result
+    power_share = row.get("power_share")
+    if power_share is None or not 0 <= float(power_share) <= 1:
+        result["reason"] = "Missing Torvik conference"
+        return result
+    anchored = (.10 * (a + b) + .90 * market - 4.0 + .4 * float(power_share)
+                + sos_adjustment(float(sos_rank)) - .25 * max(0, spread - 11.5))
     if anchored <= 0:
         raise ValueError("Invalid anchored total")
     result.update(score_a=a*anchored/(a+b), score_b=b*anchored/(a+b),
                   total=anchored, main_total=market, spread=spread,
-                  market_provider=odds.get("provider"))
+                  market_provider=odds.get("provider"), market_updated=odds.get("market_updated"))
     offer = odds.get("offered_alternate")
     if not offer:
         result["reason"] = "No valid offered alt line"
@@ -117,15 +147,19 @@ def evaluate(row, odds, injuries):
     if (offer.get("provider") not in ("fanduel", "draftkings")
             or not math.isfinite(line) or not math.isfinite(price)
             or not 2.5 <= market-line <= 3.5
-            or not (price >= 100 or -165 <= price <= -100)):
+            or not (price >= 100 or price <= -100)):
         result["reason"] = "No valid offered alt line"
         return result
     win = .5 * (1 + math.erf((anchored - line) / (11.5 * math.sqrt(2))))
     result.update(line=line, win_pct=100 * win, point_edge=anchored-line)
     prob_edge = 100 * (win - implied_probability(price))
-    tier = grade(result["point_edge"], result["win_pct"], price)
+    score, components = composite(result["point_edge"], result["win_pct"], float(row["pace"]),
+                                  float(row["offense"]), float(sos_rank), float(power_share), price, spread,
+                                  row.get("steam"))
+    tier = grade(score)
     result.update(price=price, edge=prob_edge, prob_edge=prob_edge, tier=tier,
                   decision="PLAY" if tier != "PASS" else "PASS",
-                  alternate_provider=offer["provider"], alternate_updated=offer.get("updated"))
+                  alternate_provider=offer["provider"], alternate_updated=offer.get("updated"),
+                  composite_score=score, score_components=components)
     result["reason"] = f"{row['pace']:.1f} tempo; {anchored:.1f} projection"
     return result

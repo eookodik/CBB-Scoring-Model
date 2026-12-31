@@ -1,6 +1,7 @@
 """Publish the continuous CBB slate from structured data feeds."""
 import csv
 import json
+import math
 import re
 import sys
 import urllib.request
@@ -21,7 +22,9 @@ SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-coll
 ROOT = Path("results")
 SCHOOLS = Path("model/schools.csv")
 HISTORY_FIELDS = ("game", "start", "issued", "team_a", "team_b", "side", "line",
-                  "price", "total", "edge", "win_pct", "tier", "decision", "final_total", "result")
+                  "price", "total", "edge", "win_pct", "tier", "decision", "final_total", "result",
+                  "composite_score", "sos_rank", "steam")
+POWER_CONFERENCES = {"ACC", "B10", "B12", "SEC", "BE", "P12"}
 
 
 def timestamp(value):
@@ -46,6 +49,14 @@ def event_status(event):
     if status.get("completed") or status.get("state") == "post":
         return "final"
     return "active"
+
+
+def rank_schedules(frame):
+    frame = frame.copy()
+    frame["sos"] = pd.to_numeric(frame["sos"], errors="coerce")
+    frame.loc[~frame["sos"].between(0, 1, inclusive="right"), "sos"] = float("nan")
+    frame["sos_rank"] = frame["sos"].rank(ascending=False, method="average")
+    return frame
 
 
 def ratings(today):
@@ -74,6 +85,7 @@ def ratings(today):
                 or frame.team_id.astype(str).duplicated().any()
                 or (pd.Timestamp(today) - frame[date_column].max()).days > 3):
             raise ValueError(f"Stale, incomplete or duplicated {date_column} snapshot")
+    r = rank_schedules(r)
     league = r[["adj_oe", "adj_de", "adj_tempo"]].mean()
     return (r.set_index(r.team_id.astype(str)).to_dict("index"), league,
             f.set_index(f.team_id.astype(str)).to_dict("index"))
@@ -169,49 +181,27 @@ def compact_reason(row):
         parts = str(name).split()
         return "".join(part[0] + "." for part in parts[:-1]) + parts[-1] if parts else ""
 
-    drivers = []
-    pace = row.get("pace")
-    score_a, score_b = row.get("score_a"), row.get("score_b")
-    if pace is not None and float(pace) > 0:
-        drivers.append(f"tempo {float(pace):.1f} poss")
-        if score_a is not None and score_b is not None:
-            drivers.append(
-                f"off {100 * float(score_a) / float(pace):.1f}/"
-                f"{100 * float(score_b) / float(pace):.1f} pts/100"
-            )
-    if row.get("total") is not None and row.get("main_total") is not None:
-        market_edge = float(row["total"]) - float(row["main_total"])
-        drivers.append(f"model {market_edge:+.1f} vs market")
     if row.get("injury_status") != "OK":
-        injury = "ESPN report unavailable"
+        injury = "injuries unknown"
     elif names:
-        injury = "ESPN OUT: " + ", ".join(short_name(name) for name in names[:2])
+        injury = "OUT " + ", ".join(short_name(name) for name in names[:2])
         if len(names) > 2:
-            injury += " and others"
+            injury += " +"
         if unknown:
-            injury += "; status unknown"
+            injury += "; unknown"
     elif unknown:
-        injury = "ESPN starter status unknown"
+        injury = "injuries unknown"
     else:
-        injury = "ESPN: no reported starter impacts"
-    return "; ".join([*drivers, injury])
+        injury = "no starter impacts"
+    steam = row.get("steam")
+    movement = "steam n/a" if steam is None else f"steam {float(steam):+.1f}"
+    return f"SOS {fmt(row.get('sos_rank'), 0)}; {movement}; {injury}"
 
 
 def confidence_key(row):
-    return (0 if row["tier"] == "TOP PRIORITY" else 1,
+    return (-float(row.get("composite_score") or 0),
             -float(row.get("win_pct") or 0), -float(row.get("point_edge") or 0),
             timestamp(row["start"]), str(row["game"]))
-
-
-def cap_top_priority(rows, limit=4):
-    by_day = {}
-    for row in rows:
-        if row.get("decision") == "PLAY" and row.get("tier") == "TOP PRIORITY":
-            day = timestamp(row["start"]).astimezone(ET).date()
-            by_day.setdefault(day, []).append(row)
-    for top in by_day.values():
-        for row in sorted(top, key=confidence_key)[limit:]:
-            row["tier"] = "STRONG LEAN"
 
 
 def parlays(rows):
@@ -244,8 +234,12 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
     lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.",
               "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
-    header = ["| Rank | Start ET | Matchup | Proj | Pick / Odds | Win % | Edge | Decision | Reason |",
-              "|---:|---|---|---:|---|---:|---|---|---|"]
+    unscored = sum(1 for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
+                   and timestamp(r["start"]) > now and r.get("composite_score") is None)
+    if unscored:
+        lines += [f"{unscored} upcoming games could not be scored; see the full audit for missing inputs.", ""]
+    header = ["| Rank | Start ET | Matchup | Main | Buy-Down / Odds | Proj | Eff/Pace | Win % | Edge | Score | Decision | Reason |",
+              "|---:|---|---|---:|---|---:|---|---:|---|---:|---|---|"]
     school_names = school_names or {}
 
     def matchup(r):
@@ -265,13 +259,17 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
             start = start.replace(" 0", " ")
             pick = f"Over {fmt(r.get('line'))}"
             if r.get("price") is not None:
-                pick += f" ({float(r['price']):+.0f}, {r.get('alternate_provider', '')})"
+                book = {"fanduel": "FD", "draftkings": "DK"}.get(
+                    r.get("alternate_provider"), r.get("alternate_provider", ""))
+                pick += f" ({float(r['price']):+.0f} {book})"
             edge = "—"
             if r.get("point_edge") is not None and r.get("prob_edge", r.get("edge")) is not None:
                 edge = f"{float(r['point_edge']):+.1f} pts / {float(r.get('prob_edge', r.get('edge'))):+.1f}%"
             win = "—" if r.get("win_pct") is None else f"{float(r['win_pct']):.1f}%"
-            cells = [ranks[r["game"]], start, matchup(r), fmt(r.get("total")), pick,
-                     win, edge, r["tier"], compact_reason(r)]
+            efficiency = f"{fmt(r.get('offense'))}/{fmt(r.get('pace'))}"
+            cells = [ranks[r["game"]], start, matchup(r), fmt(r.get("main_total")), pick,
+                     fmt(r.get("total")), efficiency, win, edge, fmt(r.get("composite_score"), 1),
+                     f"PLAY ({r['tier']})", compact_reason(r)]
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
     active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
@@ -299,7 +297,8 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
 
 def render_audit(rows):
     fields = ("game", "start", "issued", "team_a", "team_b", "status", "score_a", "score_b",
-              "pace", "total", "line", "price", "alternate_provider", "point_edge", "prob_edge", "edge", "win_pct",
+              "pace", "offense", "sos_rank", "steam", "total", "line", "price", "alternate_provider", "point_edge", "prob_edge", "edge", "win_pct",
+              "composite_score", "score_components",
               "tier", "decision", "reason", "injury_status", "injury_impacts")
     lines = ["# Full CBB Slate Audit", "", "Every evaluated game; detailed records are in [daily_slate.json](daily_slate.json).", "",
              "| " + " | ".join(fields) + " |", "| " + " | ".join("---" for _ in fields) + " |"]
@@ -336,11 +335,30 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
             continue
         try:
             a, b, pace = continuous_model.project(row["team_ids"], teams, league, sos, factors)
-            row.update(score_a=a, score_b=b, pace=pace)
+            ranks = [float(teams[tid]["sos_rank"]) for tid in row["team_ids"]]
+            if not all(math.isfinite(rank) and rank >= 1 for rank in ranks):
+                raise ValueError("Missing Torvik SOS")
+            conferences = [teams[tid]["conf"] for tid in row["team_ids"]]
+            if not all(isinstance(conf, str) and conf.strip() for conf in conferences):
+                raise ValueError("Missing Torvik conference")
+            row.update(score_a=a, score_b=b, pace=pace, sos_rank=sum(ranks) / 2,
+                       offense=sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2,
+                       power_share=sum(conf in POWER_CONFERENCES for conf in conferences) / 2)
         except (KeyError, ValueError, TypeError) as error:
             print(f"WARNING: model unavailable for {row['game']}: {error}", file=sys.stderr)
-            row.update(score_a=None, score_b=None)
-        result = continuous_model.evaluate(row, odds.get(row["game"]), injuries)
+            row.update(score_a=None, score_b=None, model_error=str(error))
+        current = odds.get(row["game"])
+        previous = old.get(row["game"], {})
+        row["steam"] = None
+        if (current and current.get("market_updated") and previous.get("market_updated")
+                and previous.get("market_provider") == current.get("provider")
+                and previous.get("main_total") is not None
+                and timestamp(previous["issued"]) < now
+                and timestamp(previous["market_updated"]) < timestamp(current["market_updated"])):
+            row["steam"] = float(current["main_total"]) - float(previous["main_total"])
+        result = continuous_model.evaluate(row, current, injuries)
+        if row.get("model_error"):
+            result["reason"] = "Model unavailable: " + row["model_error"]
         result["injury_status"] = injury_status
         details = [injuries.get(tid, {}) for tid in row["team_ids"]]
         result["injury_impacts"] = dict(zip(row["team_ids"], details))
@@ -352,7 +370,6 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
         result["reason"] = injury_label + "; " + result["reason"]
         result.update(away_proj=result.get("score_a"), home_proj=result.get("score_b"))
         rows.append(result)
-    cap_top_priority(rows)
     return sorted(rows, key=lambda r: timestamp(r["start"]))
 
 

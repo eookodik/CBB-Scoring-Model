@@ -17,6 +17,9 @@ published slate. `results/README.md` shows only qualifying plays;
 injuries and offered FanDuel/DraftKings alternate quotes are structured feeds;
 missing quotes do not acquire a synthetic price. V16 and V17 remain research
 and historical comparison code, not the published model.
+The composite scoring and calibration are heuristics, not a verified correction
+of the reported seven-day drift. The next successful live run publishes their
+results; existing archived slates retain their original model and quotes.
 
 Run `python grade_cbb.py` with full Git history to fetch ESPN scores and update
 the deduplicated ledger and performance report. Use `--offline` to grade using
