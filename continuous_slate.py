@@ -6,6 +6,7 @@ import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -25,6 +26,62 @@ HISTORY_FIELDS = ("game", "start", "issued", "team_a", "team_b", "side", "line",
                   "price", "total", "edge", "win_pct", "tier", "decision", "final_total", "result",
                   "composite_score", "sos_rank", "steam")
 POWER_CONFERENCES = {"ACC", "B10", "B12", "SEC", "BE", "P12"}
+CONFERENCES = {"atlantic-coast-conference": "ACC", "big-ten-conference": "B10",
+               "big-12-conference": "B12", "southeastern-conference": "SEC",
+               "big-east-conference": "BE", "pac-12-conference": "P12"}
+NAME_ALIASES = {
+    "uconn": "connecticut", "unc": "north carolina", "nc": "north carolina",
+    "ole miss": "mississippi", "umass": "massachusetts", "pitt": "pittsburgh",
+    "miami fl": "miami florida", "miami florida": "miami florida",
+    "miami oh": "miami ohio", "miami ohio": "miami ohio", "miami": "miami florida",
+    "lsu": "louisiana state", "usc": "southern california",
+}
+
+
+def team_name(name):
+    name = str(name).lower().replace("'", "").replace("’", "")
+    name = re.sub(r"\bn\.\s*c\.", "nc", name)
+    name = re.sub(r"[^a-z0-9]+", " ", name).strip()
+    for alias, canonical in sorted(NAME_ALIASES.items(), key=lambda item: -len(item[0])):
+        if name == alias or name.startswith(alias + " "):
+            name = canonical + name[len(alias):]
+            break
+    return " ".join("st" if part in ("saint", "state") else part for part in name.split())
+
+
+def resolve_team(name, candidates):
+    """Resolve only a unique, high-confidence school name, never a conflicting match."""
+    target = team_name(name)
+    if not target:
+        return None
+    scores = {}
+    for tid, names in candidates.items():
+        scores[tid] = max((SequenceMatcher(None, target, team_name(n)).ratio()
+                           for n in names if team_name(n)), default=0)
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    if not ranked or ranked[0][1] < .92:
+        return None
+    if len(ranked) > 1 and ranked[0][1] - ranked[1][1] < .05:
+        return None
+    return ranked[0][0]
+
+
+def index_ratings(frame, candidates):
+    """Retain trusted IDs and resolve otherwise unmatched Torvik names."""
+    frame = frame.copy()
+    used = set(frame.loc[frame.team_id.notna(), "team_id"].astype(str))
+    proposals = {}
+    for index, row in frame[frame.team_id.isna()].iterrows():
+        tid = resolve_team(row["team"], candidates)
+        if tid and tid not in used:
+            proposals.setdefault(tid, []).append(index)
+    for tid, indexes in proposals.items():
+        if len(indexes) == 1:
+            frame.at[indexes[0], "team_id"] = tid
+    frame = frame[frame.team_id.notna()]
+    if frame.team_id.astype(str).duplicated().any():
+        raise ValueError("Duplicated Torvik team IDs")
+    return frame.set_index(frame.team_id.astype(str)).to_dict("index")
 
 
 def timestamp(value):
@@ -59,16 +116,16 @@ def rank_schedules(frame):
     return frame
 
 
-def ratings(today):
+def ratings(today, candidates=None):
     season = today.year + (today.month >= 7)
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs")
     con.execute("ATTACH 'https://basketball-data.billmill.org/ncaam/ncaam.duckdb' AS ext (READ_ONLY)")
     r = con.execute("""SELECT d.*, t.team_id FROM ext.torvik_ratings_daily d
-        JOIN ext.team_seasons t ON d.season=t.season AND d.team=t.torvik_team
+        LEFT JOIN ext.team_seasons t ON d.season=t.season AND d.team=t.torvik_team
         WHERE d.season=?""", [season]).df()
     f = con.execute("""SELECT f.*, t.team_id FROM ext.torvik_four_factors f
-        JOIN ext.team_seasons t ON f.season=t.season AND f.team=t.torvik_team
+        LEFT JOIN ext.team_seasons t ON f.season=t.season AND f.team=t.torvik_team
         WHERE f.season=?""", [season]).df()
     r["date"] = pd.to_datetime(r["date"])
     r = r[r["date"] < pd.Timestamp(today)]
@@ -81,14 +138,12 @@ def ratings(today):
         raise ValueError("No current Torvik four-factor snapshot")
     f = f[f["as_of_date"] == f["as_of_date"].max()]
     for frame, date_column in ((r, "date"), (f, "as_of_date")):
-        if (len(frame) < 300 or frame.team_id.isna().any()
-                or frame.team_id.astype(str).duplicated().any()
+        if (len(frame) < 300
                 or (pd.Timestamp(today) - frame[date_column].max()).days > 3):
             raise ValueError(f"Stale, incomplete or duplicated {date_column} snapshot")
     r = rank_schedules(r)
     league = r[["adj_oe", "adj_de", "adj_tempo"]].mean()
-    return (r.set_index(r.team_id.astype(str)).to_dict("index"), league,
-            f.set_index(f.team_id.astype(str)).to_dict("index"))
+    return index_ratings(r, candidates or {}), league, index_ratings(f, candidates or {})
 
 
 def game_row(event, now):
@@ -299,7 +354,7 @@ def render_audit(rows):
     fields = ("game", "start", "issued", "team_a", "team_b", "status", "score_a", "score_b",
               "pace", "offense", "sos_rank", "steam", "total", "line", "price", "alternate_provider", "point_edge", "prob_edge", "edge", "win_pct",
               "composite_score", "score_components",
-              "tier", "decision", "reason", "injury_status", "injury_impacts")
+              "tier", "decision", "reason", "fallbacks", "injury_status", "injury_impacts")
     lines = ["# Full CBB Slate Audit", "", "Every evaluated game; detailed records are in [daily_slate.json](daily_slate.json).", "",
              "| " + " | ".join(fields) + " |", "| " + " | ".join("---" for _ in fields) + " |"]
     for row in sorted(rows, key=lambda r: timestamp(r["start"])):
@@ -309,7 +364,8 @@ def render_audit(rows):
     return "\n".join(lines) + "\n"
 
 
-def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries, injury_status):
+def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries, injury_status,
+                school_conferences=None, ratings_error=None):
     old = {str(r["game"]): r for r in prior}
     rows = []
     for event in events:
@@ -333,20 +389,53 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
             result["reason"] = "Started; no pregame forecast"
             rows.append(result)
             continue
+        fallbacks = []
+        if ratings_error:
+            fallbacks.append("Torvik feed unavailable: " + ratings_error)
         try:
+            for tid in row["team_ids"]:
+                rank = float(teams[tid]["sos_rank"])
+                if not math.isfinite(rank) or rank < 1:
+                    raise ValueError(f"Missing Torvik SOS for {tid}")
             a, b, pace = continuous_model.project(row["team_ids"], teams, league, sos, factors)
-            ranks = [float(teams[tid]["sos_rank"]) for tid in row["team_ids"]]
-            if not all(math.isfinite(rank) and rank >= 1 for rank in ranks):
-                raise ValueError("Missing Torvik SOS")
-            conferences = [teams[tid]["conf"] for tid in row["team_ids"]]
-            if not all(isinstance(conf, str) and conf.strip() for conf in conferences):
-                raise ValueError("Missing Torvik conference")
-            row.update(score_a=a, score_b=b, pace=pace, sos_rank=sum(ranks) / 2,
-                       offense=sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2,
-                       power_share=sum(conf in POWER_CONFERENCES for conf in conferences) / 2)
-        except (KeyError, ValueError, TypeError) as error:
-            print(f"WARNING: model unavailable for {row['game']}: {error}", file=sys.stderr)
-            row.update(score_a=None, score_b=None, model_error=str(error))
+            offense = sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2
+        except (KeyError, ValueError, TypeError, OverflowError) as error:
+            fallbacks.append(f"ESPN box-score efficiency/pace projection: {error}")
+            projections = [sos.project_team(tid) for tid in row["team_ids"]]
+            for tid in row["team_ids"]:
+                if not sos.hist.get(tid):
+                    fallbacks.append(f"{tid}: no ESPN box-score history; league averages")
+            u, v = projections
+            pace = 2 * u[2] * v[2] / (u[2] + v[2])
+            a = pace * u[0] * v[1] / (100 * sos.league)
+            b = pace * v[0] * u[1] / (100 * sos.league)
+            offense = (u[0] + v[0]) / 2
+        ranks, power = [], []
+        for tid in row["team_ids"]:
+            team = teams.get(tid, {})
+            try:
+                rank = float(team.get("sos_rank"))
+                if not math.isfinite(rank) or rank < 1:
+                    raise ValueError("invalid rank")
+            except (TypeError, ValueError):
+                rank = 180.0
+                fallbacks.append(f"{tid}: neutral Torvik SOS rank 180")
+            ranks.append(rank)
+            conf = team.get("conf")
+            if not isinstance(conf, str) or not conf.strip():
+                school_conf = (school_conferences or {}).get(tid)
+                if school_conf:
+                    conf = CONFERENCES.get(school_conf, school_conf)
+                    fallbacks.append(f"{tid}: ESPN conference")
+                else:
+                    power.append(.5)
+                    fallbacks.append(f"{tid}: neutral conference share")
+                    continue
+            power.append(float(conf in POWER_CONFERENCES))
+        row.update(score_a=a, score_b=b, pace=pace, sos_rank=sum(ranks) / 2,
+                   offense=offense, power_share=sum(power) / 2, fallbacks=fallbacks)
+        if fallbacks:
+            print(f"WARNING: game {row['game']} fallback: {'; '.join(fallbacks)}", file=sys.stderr)
         current = odds.get(row["game"])
         previous = old.get(row["game"], {})
         row["steam"] = None
@@ -357,8 +446,6 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
                 and timestamp(previous["market_updated"]) < timestamp(current["market_updated"])):
             row["steam"] = float(current["main_total"]) - float(previous["main_total"])
         result = continuous_model.evaluate(row, current, injuries)
-        if row.get("model_error"):
-            result["reason"] = "Model unavailable: " + row["model_error"]
         result["injury_status"] = injury_status
         details = [injuries.get(tid, {}) for tid in row["team_ids"]]
         result["injury_impacts"] = dict(zip(row["team_ids"], details))
@@ -385,7 +472,22 @@ def main():
              timestamp(r["start"]).astimezone(ET).date() < today}
     events = {str(e["id"]): e for day in sorted(days) for e in scoreboard(day)}
     settle(history, events)
-    teams, league, factors = ratings(today)
+    with SCHOOLS.open(newline="") as f:
+        schools = {row["id"]: row for row in csv.DictReader(f)}
+    candidates = {tid: [school["name"]] for tid, school in schools.items()}
+    for event in events.values():
+        for competitor in event["competitions"][0]["competitors"]:
+            team = competitor["team"]
+            names = candidates.setdefault(str(team["id"]), [])
+            names.extend(team[key] for key in ("location", "shortDisplayName", "displayName")
+                         if team.get(key))
+    ratings_error = None
+    try:
+        teams, league, factors = ratings(today, candidates)
+    except (duckdb.Error, OSError, ValueError, KeyError) as error:
+        ratings_error = f"{type(error).__name__}: {error}"
+        print(f"WARNING: Torvik ratings unavailable: {ratings_error}", file=sys.stderr)
+        teams, league, factors = {}, {}, {}
     box = pd.read_csv("model/team_box.csv", dtype={"team": str, "game": str, "opponent": str})
     last_box_date = pd.to_datetime(box["date"]).max()
     if pd.isna(last_box_date) or (pd.Timestamp(today) - last_box_date).days > 3:
@@ -408,9 +510,10 @@ def main():
     print(json.dumps({"odds": usage, "injuries": injury_status, "matches": match_audit, "alternates": alt_audit}))
     prior_path = ROOT / "daily_slate.json"
     prior = json.loads(prior_path.read_text()) if prior_path.exists() else []
-    rows = build_slate(slate_events, prior, now, teams, league, sos, factors, matched, impacts, injury_status)
-    with SCHOOLS.open(newline="") as f:
-        school_names = {row["id"]: row["name"] for row in csv.DictReader(f)}
+    rows = build_slate(slate_events, prior, now, teams, league, sos, factors, matched, impacts,
+                       injury_status, {tid: school.get("conference") for tid, school in schools.items()},
+                       ratings_error)
+    school_names = {tid: school["name"] for tid, school in schools.items()}
     write_history(history_path, history, rows)
     (ROOT / "daily_slate.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
     (ROOT / "README.md").write_text(render(rows, history, today, school_names=school_names, now=now))
