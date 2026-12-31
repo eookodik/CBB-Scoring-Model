@@ -289,6 +289,7 @@ id,name,conference
 2856,California Baptist,big-west-conference
 166,New Mexico State,conference-usa
 232,Charleston,coastal-athletic-association
+2630,UT Martin,ohio-valley-conference
 93,Murray State,missouri-valley-conference
 2710,Western Illinois,ohio-valley-conference
 231,Furman,southern-conference
@@ -312,7 +313,6 @@ id,name,conference
 2628,TCU,big-12-conference
 2483,Oregon,big-ten-conference
 2617,Stephen F. Austin,southland-conference
-2630,UT Martin,ohio-valley-conference
 2083,Bucknell,patriot-league
 258,Virginia,atlantic-coast-conference
 2016,Alcorn State,southwestern-athletic-conference
