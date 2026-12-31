@@ -177,7 +177,7 @@ def fetch_play_alternates(matched):
                         except (KeyError,ValueError,TypeError):
                             continue
                         if (math.isfinite(main) and math.isfinite(line) and math.isfinite(price)
-                                and 2.5<=main-line<=3.5 and (price>=100 or -165<=price<=-100)):
+                                and 2.5<=main-line<=3.5 and (price>=100 or price<=-100)):
                             offers.append(dict(line=line,price=price,provider=book["key"],updated=market.get("last_update")))
             if offers:
                 odds["offered_alternate"]=max(offers,key=lambda x:(x["price"],-x["line"]))

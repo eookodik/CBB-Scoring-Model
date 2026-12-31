@@ -2,6 +2,10 @@
 
 Repository: `eookodik/CBB-Scoring-Model`. These instructions apply only to college basketball, not NBA, NHL or NFL.
 
+The V16 rules and reporting format below describe the legacy V16 model, not
+the published continuous slate. For the current model, use [docs/RULES.md](docs/RULES.md)
+and the latest successfully published [results/README.md](results/README.md).
+
 ## Daily request triggers
 
 When the user says “Today's NCAAB picks”, “College basketball picks”, or “CBB slate”, immediately read [results/README.md](results/README.md) and the linked dated run, checking the date in America/New_York and odds audit. Show today's published V16 STRONG LEAN and LEAN Overs and published parlays. Do not rebuild, reset, retrain or modify V16 merely to answer a daily picks request. Keep V15 as independent primary forecast/cross-check. Do not substitute stale results or fabricate missing markets.

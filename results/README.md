@@ -1,5 +1,9 @@
 # CBB Slate
 
+**Previous-model snapshot:** This report predates the composite-score upgrade.
+Do not treat it as a current composite-model slate; the next successful live
+feed run will replace it.
+
 ## PLAY vs. PASS Performance Scorecard
 
 | Decision | Wins | Losses | Pushes |
