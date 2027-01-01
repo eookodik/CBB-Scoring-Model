@@ -124,14 +124,22 @@ def evaluate(row, odds, injuries):
     market, spread = float(odds["main_total"]), abs(float(odds["spread"]))
     if not all(math.isfinite(x) for x in (market, spread)) or market <= 0:
         raise ValueError("Invalid market total or spread")
-    sos_rank = row.get("sos_rank")
-    if sos_rank is None or not math.isfinite(float(sos_rank)) or float(sos_rank) < 1:
-        result["reason"] = "Missing Torvik SOS"
-        return result
-    power_share = row.get("power_share")
-    if power_share is None or not 0 <= float(power_share) <= 1:
-        result["reason"] = "Missing Torvik conference"
-        return result
+    # Missing Torvik inputs degrade to neutral D1 values instead of dropping the game.
+    try:
+        sos_rank = float(row.get("sos_rank"))
+        if not math.isfinite(sos_rank) or sos_rank < 1:
+            raise ValueError
+    except (TypeError, ValueError):
+        sos_rank = 180.0
+    try:
+        power_share = float(row.get("power_share"))
+        if not 0 <= power_share <= 1:
+            raise ValueError
+    except (TypeError, ValueError):
+        power_share = .5
+    pace, offense = row.get("pace"), row.get("offense")
+    row = dict(row, pace=pace if pace is not None and math.isfinite(float(pace)) else 69.0,
+               offense=offense if offense is not None and math.isfinite(float(offense)) else 105.0)
     anchored = (.10 * (a + b) + .90 * market - 4.0 + .4 * float(power_share)
                 + sos_adjustment(float(sos_rank)) - .25 * max(0, spread - 11.5))
     if anchored <= 0:
