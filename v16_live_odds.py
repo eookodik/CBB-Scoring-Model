@@ -180,7 +180,8 @@ def fetch_play_alternates(matched):
                                 and 2.5<=main-line<=3.5 and (price>=100 or price<=-100)):
                             offers.append(dict(line=line,price=price,provider=book["key"],updated=market.get("last_update")))
             if offers:
-                odds["offered_alternate"]=max(offers,key=lambda x:(x["price"],-x["line"]))
+                odds["offered_alternate"]=max(offers,key=lambda x:(
+                    x["provider"]=="draftkings", x["line"]==main-3, x["price"],-x["line"]))
             audit.append(dict(game=game,status="OFFERED" if offers else "NO_ALT_LINE",
                               event_id=event_id,credits_remaining=credits))
         except urllib.error.HTTPError as error:
@@ -190,7 +191,7 @@ def fetch_play_alternates(matched):
     return audit
 
 def market(event):
-    for provider in ("fanduel","draftkings"):
+    for provider in ("draftkings","fanduel"):
         for book in event.get("bookmakers",[]):
             if book.get("key")!=provider:continue
             m={x["key"]:x for x in book.get("markets",[])}

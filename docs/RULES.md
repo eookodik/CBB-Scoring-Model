@@ -17,22 +17,33 @@ regresses toward neutral. Missing opponent history applies no additional SOS
 regression. Torvik's current SOS values are ranked descending among the
 previous-day Division I snapshot (ties receive their average rank). The
 matchup rank is the mean of both team ranks. The total is 10% model and 90%
-main book total, minus 4.0 points, plus `clamp((120 - SOS rank) / 120,
+main book total, plus `clamp((120 - SOS rank) / 120,
 -1.5, 0.75)` and 0.4 points times the fraction of teams in ACC, B10, B12,
 SEC, BE or P12. It is also reduced by 0.25 points per spread point above
 11.5. Injury impacts are applied before market anchoring. These coefficients
-are heuristic adjustments in response to the reported seven-day drift; that
-drift and the adjustments have not been independently validated here.
+are heuristic adjustments and have not been independently validated here.
+The former fixed 4.0-point subtraction has been removed; it systematically
+pulled even market-neutral projections below the main total.
 
+Live Torvik ratings come from the current season-ending year's
+`https://barttorvik.com/{season}_team_results.csv` (`adjoe`, `adjde`, `adjt`).
+Invalid or incomplete live responses are logged and the dated mirror is tried.
 Torvik names are matched to ESPN school names using normalized aliases and
 conservative fuzzy matching; ambiguous names are not guessed. If a Torvik
 rating or four-factor row is unavailable or invalid, the matchup projection
-uses the archived ESPN box-score efficiency and pace model instead, with league
-averages for teams without history. Missing SOS ranks use 180 without replacing
+retains valid Torvik efficiency and tempo even without four factors, blending
+with current-season ESPN box-score history. Without Torvik ratings, it uses
+ESPN offensive/defensive efficiency and pace instead. ESPN-only projections
+are 90% market and 10% ESPN, without Torvik SOS/conference/spread adjustments.
+Teams without either usable ratings or history anchor directly to the live
+market total; absent a market they remain unscored. Unknown efficiency/pace
+receives no quality credit instead of static 105.0/69.0 ratings.
+Missing SOS ranks use 180 without replacing
 otherwise valid Torvik efficiencies. Missing Torvik
 conferences use the ESPN school conference, or a neutral 0.5 power share per
 team when unknown. Feed errors and each fallback are recorded in the full audit
-and daily JSON. The same market anchor applies to fallback projections.
+and daily JSON. ESPN history is restricted to the current season and pre-report
+dates; the workflow rebuilds it from archived ESPN summaries before publication.
 
 ESPN Out and Doubtful entries are matched by team and athlete ID to prior
 archived box scores. A starter is someone who started at least half of their
@@ -43,10 +54,13 @@ steal gives the opponent a 1.5–3.0 point boost. Roles with no archived
 appearances and unavailable injury feeds are explicitly labeled unknown, not
 healthy. These impact coefficients are assumptions, not empirically calibrated.
 
-Only actual FanDuel or DraftKings alternate Over quotes 2.5–3.5 points below
-the matched main total are eligible. The best price is chosen, breaking ties
-toward the lower line. Missing or invalid market inputs remain PASS pending
-verification; no line or price is fabricated.
+DraftKings main totals are preferred, with FanDuel as fallback. DraftKings
+alternate quotes are preferred, then exact main-minus-three quotes and best
+price. Actual quotes 2.5–3.5 points below the main total are eligible.
+When a matched DraftKings main has no qualifying alternate quote, evaluate
+`main_total - 3.0` at an explicitly **assumed -165** price, not a verified quote.
+Actual returned prices supersede that assumption. Assumptions are flagged in
+the tables, parlays, audit and JSON. Missing main markets remain PASS.
 Point edge is
 the projection minus the offered line in points. Win probability is the normal
 CDF of `(projection - line) / 11.5`;
@@ -71,8 +85,11 @@ bounded between 0 and 1. `clamp` below means clamp to [0, 1]:
 Scores >=75 are PLAY (TOP PRIORITY), >=65 PLAY (STRONG LEAN), >=58 PLAY
 (LEAN), and below 58 PASS. Continuous penalties replace price, steam and
 spread vetoes; there is no cap on the number of TOP PRIORITY plays. Missing
-market or alternate quote data cannot produce a scored play.
+main market data cannot produce a scored play.
 
+Every mobile slate game table, including PASS games and parlays, is restricted
+to the report date in America/New_York. Tomorrow's and 72-hour lookahead games
+remain only in the audit and daily JSON.
 The mobile slate shows only upcoming unstarted PLAYs in chronological order,
 with confidence ranks based on composite score, win probability, then point edge. Ranked
 parlays use these plays without reusing any game or team across tickets;

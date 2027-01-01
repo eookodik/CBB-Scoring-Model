@@ -1,5 +1,6 @@
 """Publish the continuous CBB slate from structured data feeds."""
 import csv
+import io
 import json
 import math
 import re
@@ -131,7 +132,41 @@ def rank_schedules(frame):
     return frame
 
 
+def live_ratings(today, candidates):
+    """Load Torvik's season-ending-year CSV, not a potentially lagging mirror."""
+    season = today.year + (today.month >= 7)
+    request = urllib.request.Request(
+        f"https://barttorvik.com/{season}_team_results.csv",
+        headers={"User-Agent": "CBB-Scoring-Model"})
+    with urllib.request.urlopen(request, timeout=40) as response:
+        frame = pd.read_csv(io.StringIO(response.read().decode("utf-8-sig")))
+    frame = frame.rename(columns={"adjoe": "adj_oe", "adjde": "adj_de", "adjt": "adj_tempo"})
+    required = ["team", "adj_oe", "adj_de", "adj_tempo", "sos"]
+    if not set(required).issubset(frame.columns) or len(frame) < 300:
+        raise ValueError("Incomplete live Torvik season CSV")
+    for key in required[1:]:
+        frame[key] = pd.to_numeric(frame[key], errors="raise")
+    for key in ("adj_oe", "adj_de", "adj_tempo"):
+        if not frame[key].map(lambda v: math.isfinite(v) and v > 0).all():
+            raise ValueError(f"Invalid live Torvik {key}")
+    frame["team_id"] = None
+    frame["ratings_source"] = f"barttorvik.com/{season}_team_results.csv"
+    frame = rank_schedules(frame)
+    teams = index_ratings(frame, candidates)
+    if len(teams) < 300:
+        raise ValueError("Incomplete live Torvik team-name mapping")
+    return teams, frame[["adj_oe", "adj_de", "adj_tempo"]].mean(), {}
+
+
 def ratings(today, candidates=None):
+    try:
+        return live_ratings(today, candidates or {})
+    except (OSError, ValueError, KeyError) as error:
+        print(f"WARNING: live Torvik unavailable; checking dated mirror: {error}", file=sys.stderr)
+    return archived_ratings(today, candidates)
+
+
+def archived_ratings(today, candidates=None):
     season = today.year + (today.month >= 7)
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs")
@@ -298,7 +333,8 @@ def parlays(rows):
 def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), school_names=None, *, now=None):
     now = now if now is not None else datetime.now(timezone.utc)
     counts = scorecard(history, legacy_path)
-    lines = ["# CBB Slate", "", "## PLAY vs. PASS Performance Scorecard", "",
+    lines = ["# CBB Slate", "", f"Report date: {today.isoformat()} (America/New_York).", "",
+             "## PLAY vs. PASS Performance Scorecard", "",
              "| Decision | Wins | Losses | Pushes |", "|---|---:|---:|---:|"]
     for decision, c in counts.items():
         lines.append(f"| {decision} | {c['WIN']} | {c['LOSS']} | {c['PUSH']} |")
@@ -306,7 +342,8 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
               "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
     upcoming_rows = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
-                     and timestamp(r["start"]) > now]
+                     and timestamp(r["start"]) > now
+                     and timestamp(r["start"]).astimezone(ET).date() == today]
     unscored = sum(1 for r in upcoming_rows if r.get("total") is None)
     if unscored:
         lines += [f"{unscored} upcoming games could not be scored; see the full audit for missing inputs.", ""]
@@ -325,20 +362,21 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
         home = school_names.get(str(ids[1])) or r.get("team_b_short") or r["team_b"]
         return away + " @ " + home
 
-    def table(group, upcoming=False):
+    def table(group):
         if not group:
-            return ["No qualifying upcoming CBB Over plays." if upcoming else
-                    "No qualifying CBB Over plays on today's slate."]
+            return ["No qualifying CBB Over plays on today's slate."]
         result = header.copy()
         for r in sorted(group, key=lambda x: timestamp(x["start"])):
             local = timestamp(r["start"]).astimezone(ET)
-            start = local.strftime("%b %d " if upcoming else "") + local.strftime("%I:%M %p").lstrip("0")
+            start = local.strftime("%I:%M %p").lstrip("0")
             start = start.replace(" 0", " ")
             pick = f"Over {fmt(r.get('line'))}"
             if r.get("price") is not None:
                 book = {"fanduel": "FD", "draftkings": "DK"}.get(
                     r.get("alternate_provider"), r.get("alternate_provider", ""))
                 pick += f" ({float(r['price']):+.0f} {book})"
+                if r.get("alternate_price_assumed"):
+                    pick += " [assumed price]"
             edge = "—"
             if r.get("point_edge") is not None and r.get("prob_edge", r.get("edge")) is not None:
                 edge = f"{float(r['point_edge']):+.1f} pts / {float(r.get('prob_edge', r.get('edge'))):+.1f}%"
@@ -349,14 +387,12 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
                      f"PLAY ({r['tier']})", compact_reason(r)]
             result.append("| " + " | ".join(clean(x) for x in cells) + " |")
         return result
-    active = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
+    active = [r for r in upcoming_rows if r.get("status") not in ("final", "cancelled", "postponed")
               and r.get("decision") == "PLAY"
               and r.get("tier") in ("TOP PRIORITY", "STRONG LEAN", "LEAN")
               and timestamp(r["start"]) > now]
     ranks = {r["game"]: i for i, r in enumerate(sorted(active, key=confidence_key), 1)}
     lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() == today])
-    lines += ["", "## Upcoming CBB Slate (Next 72 Hours)", ""]
-    lines += table([r for r in active if timestamp(r["start"]).astimezone(ET).date() > today], upcoming=True)
     lines += ["", "## Ranked zero-overlap parlays", ""]
     tickets = parlays(active)
     if not tickets:
@@ -367,6 +403,8 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
         for r in sorted(ticket, key=lambda x: timestamp(x["start"])):
             start = timestamp(r["start"]).astimezone(ET).strftime("%b %d %I:%M %p").replace(" 0", " ")
             pick = f"Over {fmt(r['line'])} ({float(r['price']):+.0f}, {r['alternate_provider']})"
+            if r.get("alternate_price_assumed"):
+                pick += " [assumed price]"
             lines.append("| " + " | ".join(clean(x) for x in (start, matchup(r), pick)) + " |")
         lines.append("")
     passes = [r for r in upcoming_rows
@@ -378,8 +416,10 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
         for r in sorted(passes, key=lambda x: timestamp(x["start"])):
             start = timestamp(r["start"]).astimezone(ET).strftime("%b %d %I:%M %p").replace(" 0", " ")
             gap = f"{float(r['total']) - float(r['main_total']):+.1f}" if r.get("total") is not None else "—"
-            reason = ("no qualifying buy-down line" if r.get("line") is None
+            reason = (r.get("reason", "no qualifying buy-down line") if r.get("line") is None
                       else "score below play threshold")
+            if r.get("alternate_price_assumed"):
+                reason += "; DK -165 price assumed"
             cells = (start, matchup(r), fmt(r["main_total"]), fmt(r.get("total")), gap,
                      fmt(r.get("composite_score")), "PASS", reason)
             lines.append("| " + " | ".join(clean(x) for x in cells) + " |")
@@ -389,7 +429,7 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
 def render_audit(rows):
     fields = ("game", "start", "issued", "team_a", "team_b", "status", "score_a", "score_b",
               "pace", "offense", "sos_rank", "steam", "total", "line", "price", "alternate_provider", "point_edge", "prob_edge", "edge", "win_pct",
-              "composite_score", "score_components",
+              "composite_score", "score_components", "projection_source", "alternate_price_assumed",
               "tier", "decision", "reason", "fallbacks", "injury_status", "injury_impacts")
     lines = ["# Full CBB Slate Audit", "", "Every evaluated game; detailed records are in [daily_slate.json](daily_slate.json).", "",
              "| " + " | ".join(fields) + " |", "| " + " | ".join("---" for _ in fields) + " |"]
@@ -426,22 +466,48 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
             rows.append(result)
             continue
         fallbacks = []
+        current = odds.get(row["game"])
+        projection_source = "Torvik"
         if ratings_error:
             fallbacks.append("Torvik feed unavailable: " + ratings_error)
         try:
             a, b, pace = continuous_model.project(row["team_ids"], teams, league, sos, factors)
             offense = sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2
         except (KeyError, ValueError, TypeError, OverflowError, ZeroDivisionError, AttributeError) as error:
+            projection_source = "ESPN"
             fallbacks.append(f"ESPN box-score efficiency/pace projection: {error}")
-            projections = [sos.project_team(tid) for tid in row["team_ids"]]
+            projections = []
+            valid_ratings = []
             for tid in row["team_ids"]:
-                if not sos.hist.get(tid):
-                    fallbacks.append(f"{tid}: no ESPN box-score history; league averages")
+                team = teams.get(tid, {})
+                season = [team.get(k) for k in ("adj_oe", "adj_de", "adj_tempo")]
+                valid = all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0
+                            for v in season)
+                valid_ratings.append(valid)
+                projections.append(sos.project_team(tid, season if valid else None))
+                if not sos.hist.get(tid) and not valid:
+                    fallbacks.append(f"{tid}: no ESPN box-score history")
             u, v = projections
             pace = 2 * u[2] * v[2] / (u[2] + v[2])
-            a = pace * u[0] * v[1] / (100 * sos.league)
-            b = pace * v[0] * u[1] / (100 * sos.league)
+            has_ratings = all(valid_ratings)
+            efficiency = ((float(league["adj_oe"]) + float(league["adj_de"])) / 2
+                          if has_ratings else sos.league)
+            a = pace * u[0] * v[1] / (100 * efficiency)
+            b = pace * v[0] * u[1] / (100 * efficiency)
             offense = (u[0] + v[0]) / 2
+            if has_ratings:
+                projection_source = "Torvik+ESPN"
+                row["ratings_sources"] = [teams[tid].get("ratings_source", "dated Torvik mirror")
+                                          for tid in row["team_ids"]]
+            if not has_ratings and any(not sos.hist.get(tid) for tid in row["team_ids"]):
+                projection_source = "market"
+                if current:
+                    a = b = float(current["main_total"]) / 2
+                    pace = sos.tempo if sos.prior else None
+                    offense = 100 * (a + b) / (2 * pace) if pace else None
+                    fallbacks.append("Missing team history: live market total anchor")
+                else:
+                    a = b = pace = offense = None
         ranks, power = [], []
         for tid in row["team_ids"]:
             team = teams.get(tid, {})
@@ -465,10 +531,10 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
                     continue
             power.append(float(conf in POWER_CONFERENCES))
         row.update(score_a=a, score_b=b, pace=pace, sos_rank=sum(ranks) / 2,
-                   offense=offense, power_share=sum(power) / 2, fallbacks=fallbacks)
+                   offense=offense, power_share=sum(power) / 2, fallbacks=fallbacks,
+                   projection_source=projection_source)
         if fallbacks:
             print(f"WARNING: game {row['game']} fallback: {'; '.join(fallbacks)}", file=sys.stderr)
-        current = odds.get(row["game"])
         previous = old.get(row["game"], {})
         row["steam"] = None
         if (current and current.get("market_updated") and previous.get("market_updated")
@@ -521,6 +587,8 @@ def main():
         print(f"WARNING: Torvik ratings unavailable: {ratings_error}", file=sys.stderr)
         teams, league, factors = {}, {}, {}
     box = pd.read_csv("model/team_box.csv", dtype={"team": str, "game": str, "opponent": str})
+    season_start = f"{today.year if today.month >= 7 else today.year - 1}-07-01"
+    box = box[(box["date"] >= season_start) & (box["date"] < today.isoformat())]
     last_box_date = pd.to_datetime(box["date"]).max()
     if pd.isna(last_box_date) or (pd.Timestamp(today) - last_box_date).days > 3:
         print(f"WARNING: archived box scores are stale (latest: {last_box_date})", file=sys.stderr)

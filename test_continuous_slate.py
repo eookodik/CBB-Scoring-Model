@@ -15,6 +15,7 @@ import continuous_slate as slate
 import espn_injuries
 from v16_fallback import SOS
 from v16_live_odds import fetch_play_alternates
+from v16_live_odds import market
 
 
 def fixtures():
@@ -31,6 +32,81 @@ def fixtures():
                        oreb_pct=.3, opp_oreb_pct=.3, ft_rate=.3, opp_ft_rate=.3)
                for i in ("1", "2")}
     return sos, ratings, factors, dict(adj_oe=105., adj_de=105.)
+
+
+def test_live_torvik_season_csv_loads_real_ratings():
+    class Response(io.BytesIO):
+        pass
+    text = "team,adjoe,adjde,adjt,sos\n" + "\n".join(
+        f"Team {i},118.2,97.4,73.1,0.6" for i in range(300))
+    candidates = {str(i): [f"Team {i}"] for i in range(300)}
+    with patch.object(slate.urllib.request, "urlopen", return_value=Response(text.encode())) as request:
+        teams, league, factors = slate.live_ratings(datetime(2027, 1, 1).date(), candidates)
+    assert request.call_args.args[0].full_url.endswith("/2027_team_results.csv")
+    assert len(teams) == 300
+    assert teams["1"]["adj_oe"] == 118.2
+    assert teams["1"]["adj_de"] == 97.4
+    assert teams["1"]["adj_tempo"] == 73.1
+    assert league["adj_oe"] == pytest.approx(118.2)
+
+
+def test_live_torvik_failure_uses_dated_mirror(capsys):
+    expected = ({}, {}, {})
+    with patch.object(slate, "live_ratings", side_effect=OSError("feed offline")), \
+         patch.object(slate, "archived_ratings", return_value=expected) as mirror:
+        assert slate.ratings(datetime(2027, 1, 1).date(), {"1": ["Home"]}) == expected
+    mirror.assert_called_once()
+    assert "feed offline" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("raw_total", [130., 150., 170.])
+def test_espn_fallback_has_no_systematic_downward_market_bias(raw_total):
+    row = dict(team_ids=["1", "2"], score_a=raw_total/2, score_b=raw_total/2,
+               pace=72., offense=110., projection_source="ESPN",
+               sos_rank=180., power_share=0.)
+    odds = dict(main_total=150., spread=20., provider="draftkings")
+    result = model.evaluate(row, odds, {})
+    assert result["total"] == pytest.approx(150 + .1*(raw_total-150))
+    assert result["line"] == 147 and result["alternate_price_assumed"] is True
+
+
+def test_draftkings_market_preferred_and_assumed_buy_down_is_flagged():
+    books = [{"key": book, "markets": [
+        {"key": "totals", "outcomes": [dict(name="Over", point=total),
+                                      dict(name="Under", point=total)]},
+        {"key": "spreads", "outcomes": [dict(name="A", point=-3), dict(name="B", point=3)]}
+    ]} for book, total in (("fanduel", 145), ("draftkings", 150))]
+    odds = market(dict(id="g", bookmakers=books))
+    assert odds["provider"] == "draftkings" and odds["main_total"] == 150
+    now = datetime(2027, 1, 1, 17, tzinfo=timezone.utc)
+    sos = SOS(pd.DataFrame(columns=["date", "game"]), now.date())
+    row = slate.build_slate([event("g", now + timedelta(hours=2))], [], now,
+                            {}, {}, sos, {}, {"g": odds}, {}, "OK")[0]
+    assert row["total"] == 150
+    assert row["line"] == 147 and row["price"] == -165
+    assert row["alternate_price_assumed"] is True
+    assert row["composite_score"] is not None
+    assert row["pace"] is None and row["offense"] is None
+    assert "assumed" in slate.render([row], [], now.date(), Path("/nonexistent"), now=now)
+    quoted = model.evaluate(row, dict(odds, offered_alternate=dict(
+        line=147, price=-175, provider="draftkings")), {})
+    assert quoted["price"] == -175 and quoted["alternate_price_assumed"] is False
+
+
+def test_report_filters_passes_and_plays_at_et_midnight():
+    now = datetime(2027, 1, 1, 17, tzinfo=timezone.utc)
+    def row(game, start, decision):
+        return dict(game=game, start=start, team_a=game, team_b="Home", team_ids=[game, "2"],
+                    status="active", decision=decision, tier="LEAN", total=150,
+                    main_total=150, line=147, price=-165, alternate_provider="draftkings",
+                    injury_status="OK")
+    rows = [row("today-pass", "2027-01-02T04:59:00Z", "PASS"),
+            row("tomorrow-pass", "2027-01-02T05:00:00Z", "PASS"),
+            row("tomorrow-play", "2027-01-02T06:00:00Z", "PLAY")]
+    text = slate.render(rows, [], now.date(), Path("/nonexistent"), now=now)
+    assert "today-pass" in text
+    assert "tomorrow-pass" not in text and "tomorrow-play" not in text
+    assert "72 Hours" not in text
 
 
 def test_blend_horizons_and_tempo_efficiency_interaction():
@@ -81,14 +157,14 @@ def test_probability_and_smooth_spread_no_upper_downgrade():
     odds = dict(main_total=140., spread=11.5,
                 offered_alternate=dict(line=136.5, price=-110, provider="draftkings"))
     high = model.evaluate(row, odds, {})
-    assert high["total"] == pytest.approx(140.)
-    assert high["point_edge"] == pytest.approx(3.5)
+    assert high["total"] == pytest.approx(144.)
+    assert high["point_edge"] == pytest.approx(7.5)
     assert high["prob_edge"] == pytest.approx(high["edge"])
-    assert high["win_pct"] == pytest.approx(100*.5*(1+math.erf(3.5/(11.5*math.sqrt(2)))))
+    assert high["win_pct"] == pytest.approx(100*.5*(1+math.erf(7.5/(11.5*math.sqrt(2)))))
     scores = []
     for spread in (11.5, 12, 12.01, 20, 30):
         result = model.evaluate(row, dict(odds, spread=spread), {})
-        assert result["total"] == pytest.approx(140 - .25*max(0, spread-11.5))
+        assert result["total"] == pytest.approx(144 - .25*max(0, spread-11.5))
         scores.append(result["composite_score"])
     assert scores == sorted(scores, reverse=True)
     unknown = model.evaluate(row, dict(odds, offered_alternate=None), {})
@@ -133,15 +209,15 @@ def test_sos_projection_and_composite_are_continuous():
     assert neutral["total"] == pytest.approx(model.evaluate(dict(row, sos_rank=180), odds, {})["total"])
 
 
-def test_four_point_calibration_and_score_sensitivity():
+def test_no_fixed_downward_offset_and_score_sensitivity():
     row = dict(team_ids=["1", "2"], score_a=75., score_b=75., pace=70.,
                offense=110., sos_rank=120., power_share=0.)
     odds = dict(main_total=150, spread=0,
                 offered_alternate=dict(line=147, price=-110, provider="fanduel"))
     baseline = model.evaluate(row, odds, {})
-    assert baseline["total"] == pytest.approx(146.)
-    assert baseline["point_edge"] == pytest.approx(-1.)
-    assert baseline["score_a"] + baseline["score_b"] == pytest.approx(146.)
+    assert baseline["total"] == pytest.approx(150.)
+    assert baseline["point_edge"] == pytest.approx(3.)
+    assert baseline["score_a"] + baseline["score_b"] == pytest.approx(150.)
     better = model.evaluate(dict(row, score_a=90, pace=75, offense=120, steam=2), odds, {})
     assert better["composite_score"] > baseline["composite_score"]
     assert 0 <= baseline["composite_score"] <= 100
@@ -203,7 +279,7 @@ def test_offered_alternates_use_both_books_and_window():
         headers = {}
     event = {"id": "evt", "bookmakers": [
         {"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-            {"name": "Over", "point": 137.5, "price": -165},
+            {"name": "Over", "point": 137.5, "price": 200},
             {"name": "Over", "point": 136.49, "price": 100}]}]},
         {"key": "draftkings", "markets": [{"key": "alternate_totals", "outcomes": [
             {"name": "Over", "point": 137, "price": -150}]}]}]}
@@ -265,16 +341,17 @@ def test_started_final_upcoming_reporting_and_history():
     assert rows[0]["reason"] == "preserved"
     assert rows[1]["decision"] == "PASS"
     text = slate.render(rows, [], now.astimezone(slate.ET).date(), Path("/nonexistent"), now=now)
-    assert text.index("PLAY vs. PASS") < text.index("Today's Over") < text.index("Upcoming CBB")
+    assert text.index("PLAY vs. PASS") < text.index("Today's Over")
+    assert "Upcoming CBB" not in text
     assert "Away @ Home" not in text
     assert "| started |" in slate.render_audit(rows)
-    assert "No qualifying upcoming CBB Over plays." in text
+    assert "No qualifying CBB Over plays on today's slate." in text
     assert "could not be scored" not in text
-    assert "1 upcoming games have no sportsbook total yet" in text
+    assert "upcoming games have no sportsbook total yet" not in text
     priced = slate.render([dict(rows[1], main_total=140)], [], now.astimezone(slate.ET).date(),
                           Path("/nonexistent"), now=now)
     assert "no sportsbook total" not in priced
-    assert "| Away @ Home | 140.0 |" in priced and "| PASS | no qualifying buy-down line |" in priced
+    assert "Away @ Home" not in priced
     assert all(len(line.split("|")) == 7 for line in text.splitlines() if "Away @ Home" in line)
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "history.csv"
@@ -344,11 +421,11 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     started = row("started", "2026-12-29T20:59:00Z")
     at_tip = row("at_tip", now.isoformat())
     text = slate.render([late, passed, upcoming, early, started, at_tip], [], today, Path("/nonexistent"), now=now)
-    today_text, future_text = text.split("## Upcoming CBB Slate (Next 72 Hours)")
-    assert today_text.index("5:00 PM") < today_text.index("7:00 PM")
-    assert "Dec 30 7:00 PM" in future_text
+    assert text.index("5:00 PM") < text.index("7:00 PM")
+    assert "Dec 30 7:00 PM" not in text
+    assert "Upcoming CBB Slate" not in text
     text, pass_text = text.split("## PASS Games With a Market Total")
-    assert text.count("Maine @ Brown") == 3
+    assert text.count("Maine @ Brown") == 2
     assert pass_text.count("Maine @ Brown") == 1
     assert "Black Bears" not in text and "verbose projection" not in text
     assert "Full rosters" not in text
@@ -362,7 +439,7 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     assert "verbose projection" in audit and "| PASS |" in audit
     empty = slate.render([passed, upcoming], [], today, Path("/nonexistent"), now=now)
     assert "No qualifying CBB Over plays on today's slate." in empty
-    assert empty.count("Maine @ Brown") == 2
+    assert empty.count("Maine @ Brown") == 1
     early["team_a_short"] = "Maine<br>Black\nBears"
     sanitized = slate.render([early], [], today, Path("/nonexistent"), now=now)
     assert "Maine Black Bears @ Brown" in sanitized
@@ -480,24 +557,24 @@ def test_ratings_resolves_unmatched_sos_and_factor_rows():
             return ratings.copy() if "torvik_ratings_daily" in self.query else factors.copy()
 
     with patch.object(slate.duckdb, "connect", return_value=Connection()):
-        teams, league, four_factors = slate.ratings(today, {"999": ["Pittsburgh"]})
+        teams, league, four_factors = slate.archived_ratings(today, {"999": ["Pittsburgh"]})
     assert teams["999"]["sos_rank"] == 1
     assert teams["999"]["adj_oe"] == 110
     assert four_factors["999"]["efg_pct"] == .5
     assert league["adj_oe"] == 110
 
 
-def test_feed_fallback_without_box_history_uses_league_averages():
+def test_feed_fallback_without_history_or_market_is_unscored():
     now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
     sos = SOS(pd.DataFrame(columns=["date", "game"]), now.date())
     row = slate.build_slate([event("g", now + timedelta(hours=1))], [], now,
                             {}, {}, sos, {}, {}, {}, "OK")[0]
-    assert row["score_a"] == pytest.approx(69 * 105 / 100)
-    assert row["score_b"] == pytest.approx(69 * 105 / 100)
+    assert row["score_a"] is None
+    assert row["score_b"] is None
     assert row["sos_rank"] == 180
     assert row["power_share"] == .5
     assert len([item for item in row["fallbacks"] if "no ESPN box-score history" in item]) == 2
-    assert row["reason"].endswith("Market unavailable")
+    assert row["reason"].endswith("Missing model inputs")
 
 
 @pytest.mark.parametrize("missing", ["team", "factor", "invalid_factor", "feed"])
@@ -523,12 +600,13 @@ def test_missing_torvik_projection_uses_espn_and_market(missing):
                              "TimeoutError: timed out" if missing == "feed" else None)
     row = rows[0]
     assert row["composite_score"] is not None
-    u, v = (sos.project_team(tid) for tid in ("1", "2"))
+    u, v = (sos.project_team(tid, [teams[tid][k] for k in ("adj_oe", "adj_de", "adj_tempo")]
+                            if tid in teams else None) for tid in ("1", "2"))
     pace = 2 * u[2] * v[2] / (u[2] + v[2])
     raw = pace * (u[0] * v[1] + v[0] * u[1]) / (100 * sos.league)
-    assert row["total"] == pytest.approx(.1 * raw + .9 * 140 - 4
-                                          + .4 * row["power_share"]
-                                          + model.sos_adjustment(row["sos_rank"]))
+    adjustment = (.4 * row["power_share"] + model.sos_adjustment(row["sos_rank"])
+                  if row["projection_source"] == "Torvik+ESPN" else 0)
+    assert row["total"] == pytest.approx(.1 * raw + .9 * 140 + adjustment)
     assert any("ESPN box-score" in entry for entry in row["fallbacks"])
     assert "ESPN box-score" in slate.render_audit(rows)
     assert "fallback" in slate.compact_reason(row)
