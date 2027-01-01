@@ -28,11 +28,11 @@ No qualifying zero-overlap parlays.
 
 | Start ET | Matchup | Main | Proj | Proj − Main | Score | Decision | Reason |
 |---|---|---:|---:|---:|---:|---|---|
-| Jan 1 2:00 PM | Saint Peter's @ Quinnipiac | 130.5 | 130.0 | -0.5 | 35.8 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Saint Peter's @ Quinnipiac | 131.5 | 130.9 | -0.6 | 36.8 | PASS | score below play threshold |
 | Jan 1 2:00 PM | Niagara @ Sacred Heart | 154.5 | 154.6 | +0.1 | 41.4 | PASS | score below play threshold |
 | Jan 1 2:00 PM | Merrimack @ Manhattan | 133.5 | 133.8 | +0.3 | 41.6 | PASS | score below play threshold |
 | Jan 1 2:00 PM | UNC Asheville @ South Carolina Upstate | 143.5 | 142.5 | -1.0 | 33.4 | PASS | score below play threshold |
-| Jan 1 2:00 PM | Canisius @ Marist | 130.5 | 128.6 | -1.9 | 26.8 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Canisius @ Marist | 132.5 | 130.4 | -2.1 | 27.7 | PASS | score below play threshold |
 | Jan 1 3:00 PM | Iona @ Siena | 165.5 | 164.5 | -1.0 | 39.0 | PASS | score below play threshold |
 | Jan 1 4:00 PM | Presbyterian @ Radford | 139.5 | 141.0 | +1.5 | 52.5 | PASS | score below play threshold |
 | Jan 1 4:00 PM | Drake @ Murray State | 155.5 | 154.1 | -1.4 | 36.7 | PASS | score below play threshold |
