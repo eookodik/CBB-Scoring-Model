@@ -29,7 +29,7 @@ No qualifying zero-overlap parlays.
 | Start ET | Matchup | Main | Proj | Proj − Main | Score | Decision | Reason |
 |---|---|---:|---:|---:|---:|---|---|
 | Jan 1 2:00 PM | Saint Peter's @ Quinnipiac | 130.5 | 126.0 | -4.5 | 12.3 | PASS | score below play threshold |
-| Jan 1 2:00 PM | Niagara @ Sacred Heart | 156.5 | 152.4 | -4.1 | 17.8 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Niagara @ Sacred Heart | 156.5 | 152.4 | -4.1 | 16.9 | PASS | score below play threshold |
 | Jan 1 2:00 PM | Merrimack @ Manhattan | 133.5 | 129.8 | -3.7 | 17.9 | PASS | score below play threshold |
 | Jan 1 2:00 PM | UNC Asheville @ South Carolina Upstate | 143.5 | 138.5 | -5.0 | 10.9 | PASS | score below play threshold |
 | Jan 1 2:00 PM | Canisius @ Marist | 130.5 | 124.9 | -5.6 | 9.8 | PASS | score below play threshold |
@@ -38,7 +38,7 @@ No qualifying zero-overlap parlays.
 | Jan 1 4:00 PM | Drake @ Murray State | 155.5 | 149.8 | -5.7 | 16.6 | PASS | score below play threshold |
 | Jan 1 5:00 PM | Charleston Southern @ Longwood | 161.5 | 157.1 | -4.4 | 14.6 | PASS | score below play threshold |
 | Jan 1 5:00 PM | UIC @ Belmont | 134.5 | 130.1 | -4.4 | 15.3 | PASS | score below play threshold |
-| Jan 1 7:00 PM | Fairfield @ Rider | 137.5 | 133.4 | -4.1 | 13.9 | PASS | score below play threshold |
+| Jan 1 7:00 PM | Fairfield @ Rider | 137.5 | 133.4 | -4.1 | 14.3 | PASS | score below play threshold |
 | Jan 2 12:00 PM | Arizona @ Iowa State | 150.5 | 147.0 | -3.5 | — | PASS | no qualifying buy-down line |
 | Jan 2 12:00 PM | Texas Tech @ Cincinnati | 138.5 | 134.7 | -3.8 | — | PASS | no qualifying buy-down line |
 | Jan 2 1:00 PM | Georgia @ Ole Miss | 148.5 | 145.1 | -3.4 | — | PASS | no qualifying buy-down line |
