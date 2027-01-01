@@ -269,7 +269,12 @@ def test_started_final_upcoming_reporting_and_history():
     assert "Away @ Home" not in text
     assert "| started |" in slate.render_audit(rows)
     assert "No qualifying upcoming CBB Over plays." in text
-    assert "1 upcoming games could not be scored" in text
+    assert "could not be scored" not in text
+    assert "1 upcoming games have no sportsbook total yet" in text
+    priced = slate.render([dict(rows[1], main_total=140)], [], now.astimezone(slate.ET).date(),
+                          Path("/nonexistent"), now=now)
+    assert "no sportsbook total" not in priced
+    assert "| Away @ Home | 140.0 |" in priced and "| PASS | no qualifying buy-down line |" in priced
     assert all(len(line.split("|")) == 7 for line in text.splitlines() if "Away @ Home" in line)
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "history.csv"
@@ -342,7 +347,9 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     today_text, future_text = text.split("## Upcoming CBB Slate (Next 72 Hours)")
     assert today_text.index("5:00 PM") < today_text.index("7:00 PM")
     assert "Dec 30 7:00 PM" in future_text
+    text, pass_text = text.split("## PASS Games With a Market Total")
     assert text.count("Maine @ Brown") == 3
+    assert pass_text.count("Maine @ Brown") == 1
     assert "Black Bears" not in text and "verbose projection" not in text
     assert "Full rosters" not in text
     assert "| Main | Buy-Down / Odds | Proj | Eff/Pace | Win % | Edge | Score | Decision | Reason |" in text
@@ -355,7 +362,7 @@ def test_compact_play_rows_are_sorted_and_audit_includes_every_game():
     assert "verbose projection" in audit and "| PASS |" in audit
     empty = slate.render([passed, upcoming], [], today, Path("/nonexistent"), now=now)
     assert "No qualifying CBB Over plays on today's slate." in empty
-    assert empty.count("Maine @ Brown") == 1
+    assert empty.count("Maine @ Brown") == 2
     early["team_a_short"] = "Maine<br>Black\nBears"
     sanitized = slate.render([early], [], today, Path("/nonexistent"), now=now)
     assert "Maine Black Bears @ Brown" in sanitized
