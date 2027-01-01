@@ -2,7 +2,7 @@
   {
     "game": "401924865",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Saint Peter's Peacocks",
     "team_b": "Quinnipiac Bobcats",
     "team_a_short": "Saint Peter's",
@@ -34,9 +34,9 @@
     "main_total": 130.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "fanduel",
-    "alternate_updated": "2027-01-01T17:25:04Z",
+    "alternate_updated": "2027-01-01T17:32:44Z",
     "score_components": {
       "edge": 0.054804579041636714,
       "win_probability": 0.0,
@@ -55,7 +55,7 @@
   {
     "game": "401924849",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Niagara Purple Eagles",
     "team_b": "Sacred Heart Pioneers",
     "team_a_short": "Niagara",
@@ -65,50 +65,50 @@
       "2529"
     ],
     "status": "active",
-    "score_a": 78.97317311429752,
-    "score_b": 73.3941347976793,
+    "score_a": 78.50669604138155,
+    "score_b": 72.9606118705953,
     "pace": 69.45787506956789,
     "sos_rank": 305.0,
     "offense": 103.29820000000001,
     "power_share": 0.0,
     "fallbacks": [],
-    "steam": 0.0,
+    "steam": -1.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 46.076963526158025,
-    "edge": -13.106709943229733,
-    "point_edge": -1.132692088023191,
-    "prob_edge": -13.106709943229733,
-    "price": -145.0,
-    "line": 153.5,
-    "composite_score": 16.90488994143652,
-    "total": 152.3673079119768,
-    "main_total": 156.5,
-    "spread": 6.5,
+    "win_pct": 46.422334746285905,
+    "edge": -14.207586513556619,
+    "point_edge": -1.0326920880231683,
+    "prob_edge": -14.207586513556619,
+    "price": -154.0,
+    "line": 152.5,
+    "composite_score": 16.524387181267617,
+    "total": 151.46730791197683,
+    "main_total": 155.5,
+    "spread": 5.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:09Z",
+    "alternate_updated": "2027-01-01T17:32:43Z",
     "score_components": {
-      "edge": 0.0867307911976809,
-      "win_probability": 0.03077038646165785,
+      "edge": 0.09673079119768317,
+      "win_probability": 0.04063813560816872,
       "quality": 0.268772511682315,
-      "market": 0.4253826530612244
+      "market": 0.3602362204724408
     },
-    "reason": "No reported starter impacts; 69.5 tempo; 152.4 projection",
+    "reason": "No reported starter impacts; 69.5 tempo; 151.5 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "315": {},
       "2529": {}
     },
-    "away_proj": 78.97317311429752,
-    "home_proj": 73.3941347976793
+    "away_proj": 78.50669604138155,
+    "home_proj": 72.9606118705953
   },
   {
     "game": "401924783",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Merrimack Warriors",
     "team_b": "Manhattan Jaspers",
     "team_a_short": "Merrimack",
@@ -140,9 +140,9 @@
     "main_total": 133.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "fanduel",
-    "alternate_updated": "2027-01-01T17:25:31Z",
+    "alternate_updated": "2027-01-01T17:33:15Z",
     "score_components": {
       "edge": 0.13314874064923005,
       "win_probability": 0.0766340852081813,
@@ -161,7 +161,7 @@
   {
     "game": "401924034",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UNC Asheville Bulldogs",
     "team_b": "South Carolina Upstate Spartans",
     "team_a_short": "UNC Asheville",
@@ -193,9 +193,9 @@
     "main_total": 143.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:17Z",
+    "alternate_updated": "2027-01-01T17:32:57Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
@@ -214,7 +214,7 @@
   {
     "game": "401924032",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Gardner-Webb Runnin' Bulldogs",
     "team_b": "Winthrop Eagles",
     "team_a_short": "Gardner-Webb",
@@ -255,7 +255,7 @@
   {
     "game": "401920284",
     "start": "2027-01-01T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Canisius Golden Griffins",
     "team_b": "Marist Red Foxes",
     "team_a_short": "Canisius",
@@ -287,9 +287,9 @@
     "main_total": 130.5,
     "spread": 12.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:50Z",
+    "alternate_updated": "2027-01-01T17:33:03Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
@@ -308,7 +308,7 @@
   {
     "game": "401921197",
     "start": "2027-01-01T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Iona Gaels",
     "team_b": "Siena Saints",
     "team_a_short": "Iona",
@@ -340,9 +340,9 @@
     "main_total": 164.5,
     "spread": 7.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:11Z",
+    "alternate_updated": "2027-01-01T17:32:36Z",
     "score_components": {
       "edge": 0.008373390039497507,
       "win_probability": 0.0,
@@ -361,7 +361,7 @@
   {
     "game": "401929294",
     "start": "2027-01-01T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Westminster (UT) Griffins",
     "team_b": "Utah State Aggies",
     "team_a_short": "Westminster (UT)",
@@ -407,7 +407,7 @@
   {
     "game": "401924033",
     "start": "2027-01-01T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Presbyterian Blue Hose",
     "team_b": "Radford Highlanders",
     "team_a_short": "Presbyterian",
@@ -439,9 +439,9 @@
     "main_total": 139.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:06Z",
+    "alternate_updated": "2027-01-01T17:33:12Z",
     "score_components": {
       "edge": 0.24827174243855551,
       "win_probability": 0.19068816243127865,
@@ -460,7 +460,7 @@
   {
     "game": "401922526",
     "start": "2027-01-01T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Drake Bulldogs",
     "team_b": "Murray State Racers",
     "team_a_short": "Drake",
@@ -470,8 +470,8 @@
       "93"
     ],
     "status": "active",
-    "score_a": 64.11137638521552,
-    "score_b": 85.70951645127651,
+    "score_a": 64.21835641845958,
+    "score_b": 85.85253641803246,
     "pace": 69.03560468654177,
     "sos_rank": 212.5,
     "offense": 112.3323,
@@ -481,39 +481,39 @@
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
-    "win_pct": 40.789396574064966,
-    "edge": -18.394276895322786,
-    "point_edge": -2.679107163507979,
-    "prob_edge": -18.394276895322786,
+    "win_pct": 41.635518472977765,
+    "edge": -17.548154996409988,
+    "point_edge": -2.429107163507979,
+    "prob_edge": -17.548154996409988,
     "price": -145.0,
     "line": 152.5,
-    "composite_score": 16.579182309316426,
-    "total": 149.82089283649202,
+    "composite_score": 16.729182309316425,
+    "total": 150.07089283649202,
     "main_total": 155.5,
-    "spread": 16.5,
+    "spread": 15.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:24:34Z",
+    "alternate_updated": "2027-01-01T17:32:30Z",
     "score_components": {
       "edge": 0.0,
       "win_probability": 0.0,
       "quality": 0.43793770053592235,
-      "market": 0.3753826530612244
+      "market": 0.38538265306122443
     },
-    "reason": "No reported starter impacts; 69.0 tempo; 149.8 projection",
+    "reason": "No reported starter impacts; 69.0 tempo; 150.1 projection",
     "injury_status": "OK",
     "injury_impacts": {
       "2181": {},
       "93": {}
     },
-    "away_proj": 64.11137638521552,
-    "home_proj": 85.70951645127651
+    "away_proj": 64.21835641845958,
+    "home_proj": 85.85253641803246
   },
   {
     "game": "401924031",
     "start": "2027-01-01T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Charleston Southern Buccaneers",
     "team_b": "Longwood Lancers",
     "team_a_short": "Charleston Southern",
@@ -545,9 +545,9 @@
     "main_total": 161.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:50Z",
+    "alternate_updated": "2027-01-01T17:32:36Z",
     "score_components": {
       "edge": 0.05766732753510553,
       "win_probability": 0.0021419035383958983,
@@ -566,7 +566,7 @@
   {
     "game": "401922527",
     "start": "2027-01-01T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UIC Flames",
     "team_b": "Belmont Bruins",
     "team_a_short": "UIC",
@@ -598,9 +598,9 @@
     "main_total": 134.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "draftkings",
-    "alternate_updated": "2027-01-01T17:25:39Z",
+    "alternate_updated": "2027-01-01T17:32:40Z",
     "score_components": {
       "edge": 0.062378929208017554,
       "win_probability": 0.006777389818281928,
@@ -619,7 +619,7 @@
   {
     "game": "401924768",
     "start": "2027-01-02T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Fairfield Stags",
     "team_b": "Rider Broncs",
     "team_a_short": "Fairfield",
@@ -651,9 +651,9 @@
     "main_total": 137.5,
     "spread": 9.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "alternate_provider": "fanduel",
-    "alternate_updated": "2027-01-01T17:25:17Z",
+    "alternate_updated": "2027-01-01T17:33:08Z",
     "score_components": {
       "edge": 0.08709126525758677,
       "win_probability": 0.031125950880366866,
@@ -672,7 +672,7 @@
   {
     "game": "401922769",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Arizona Wildcats",
     "team_b": "Iowa State Cyclones",
     "team_a_short": "Arizona",
@@ -704,7 +704,7 @@
     "main_total": 150.5,
     "spread": 2.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -717,7 +717,7 @@
   {
     "game": "401922774",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Texas Tech Red Raiders",
     "team_b": "Cincinnati Bearcats",
     "team_a_short": "Texas Tech",
@@ -749,7 +749,7 @@
     "main_total": 138.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -762,7 +762,7 @@
   {
     "game": "401922772",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Kansas State Wildcats",
     "team_b": "Baylor Bears",
     "team_a_short": "Kansas State",
@@ -772,8 +772,8 @@
       "239"
     ],
     "status": "active",
-    "score_a": 66.22941075412285,
-    "score_b": 86.32660244204196,
+    "score_a": 63.93285581471123,
+    "score_b": 83.3331621715719,
     "pace": 70.82658773365003,
     "sos_rank": 88.75,
     "offense": 113.76925,
@@ -790,20 +790,24 @@
     "price": null,
     "line": null,
     "composite_score": null,
-    "total": 152.55601319616483,
-    "reason": "No reported starter impacts; Market unavailable",
+    "total": 147.26601798628315,
+    "main_total": 151.5,
+    "spread": 15.5,
+    "market_provider": "fanduel",
+    "market_updated": "2027-01-01T17:32:34Z",
+    "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
       "2306": {},
       "239": {}
     },
-    "away_proj": 66.22941075412285,
-    "home_proj": 86.32660244204196
+    "away_proj": 63.93285581471123,
+    "home_proj": 83.3331621715719
   },
   {
     "game": "401921898",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Rutgers Scarlet Knights",
     "team_b": "Purdue Boilermakers",
     "team_a_short": "Rutgers",
@@ -844,7 +848,7 @@
   {
     "game": "401921893",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Ohio State Buckeyes",
     "team_b": "Iowa Hawkeyes",
     "team_a_short": "Ohio State",
@@ -885,7 +889,7 @@
   {
     "game": "401920585",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Seton Hall Pirates",
     "team_b": "Xavier Musketeers",
     "team_a_short": "Seton Hall",
@@ -926,7 +930,7 @@
   {
     "game": "401918105",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Georgia Tech Yellow Jackets",
     "team_b": "Syracuse Orange",
     "team_a_short": "Georgia Tech",
@@ -967,7 +971,7 @@
   {
     "game": "401913273",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "New Hampshire Wildcats",
     "team_b": "UMass Lowell River Hawks",
     "team_a_short": "New Hampshire",
@@ -1008,7 +1012,7 @@
   {
     "game": "401905219",
     "start": "2027-01-02T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Towson Tigers",
     "team_b": "Campbell Fighting Camels",
     "team_a_short": "Towson",
@@ -1049,7 +1053,7 @@
   {
     "game": "401927217",
     "start": "2027-01-02T17:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Duquesne Dukes",
     "team_b": "VCU Rams",
     "team_a_short": "Duquesne",
@@ -1090,7 +1094,7 @@
   {
     "game": "401902308",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Georgia Bulldogs",
     "team_b": "Ole Miss Rebels",
     "team_a_short": "Georgia",
@@ -1120,9 +1124,9 @@
     "composite_score": null,
     "total": 145.12095176922924,
     "main_total": 148.5,
-    "spread": 9.5,
+    "spread": 8.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1135,7 +1139,7 @@
   {
     "game": "401920781",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Colgate Raiders",
     "team_b": "Lafayette Leopards",
     "team_a_short": "Colgate",
@@ -1176,7 +1180,7 @@
   {
     "game": "401919835",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Mercyhurst Lakers",
     "team_b": "New Haven Chargers",
     "team_a_short": "Mercyhurst",
@@ -1217,7 +1221,7 @@
   {
     "game": "401918104",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Clemson Tigers",
     "team_b": "NC State Wolfpack",
     "team_a_short": "Clemson",
@@ -1258,7 +1262,7 @@
   {
     "game": "401913274",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "NJIT Highlanders",
     "team_b": "UMBC Retrievers",
     "team_a_short": "NJIT",
@@ -1299,7 +1303,7 @@
   {
     "game": "401911967",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Louisiana Ragin' Cajuns",
     "team_b": "Georgia State Panthers",
     "team_a_short": "Louisiana",
@@ -1340,7 +1344,7 @@
   {
     "game": "401911965",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UL Monroe Warhawks",
     "team_b": "Coastal Carolina Chanticleers",
     "team_a_short": "UL Monroe",
@@ -1381,7 +1385,7 @@
   {
     "game": "401911964",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "South Alabama Jaguars",
     "team_b": "App State Mountaineers",
     "team_a_short": "South Alabama",
@@ -1422,7 +1426,7 @@
   {
     "game": "401911843",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "VMI Keydets",
     "team_b": "Western Carolina Catamounts",
     "team_a_short": "VMI",
@@ -1463,7 +1467,7 @@
   {
     "game": "401911839",
     "start": "2027-01-02T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Chattanooga Mocs",
     "team_b": "The Citadel Bulldogs",
     "team_a_short": "Chattanooga",
@@ -1504,7 +1508,7 @@
   {
     "game": "401922776",
     "start": "2027-01-02T18:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "West Virginia Mountaineers",
     "team_b": "Kansas Jayhawks",
     "team_a_short": "West Virginia",
@@ -1536,7 +1540,7 @@
     "main_total": 148.5,
     "spread": 7.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1549,7 +1553,7 @@
   {
     "game": "401921782",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "USC Trojans",
     "team_b": "Indiana Hoosiers",
     "team_a_short": "USC",
@@ -1581,7 +1585,7 @@
     "main_total": 154.5,
     "spread": 6.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -1594,7 +1598,7 @@
   {
     "game": "401918103",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Miami Hurricanes",
     "team_b": "Pittsburgh Panthers",
     "team_a_short": "Miami",
@@ -1635,7 +1639,7 @@
   {
     "game": "401927638",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UTSA Roadrunners",
     "team_b": "Temple Owls",
     "team_a_short": "UTSA",
@@ -1676,7 +1680,7 @@
   {
     "game": "401927637",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "East Carolina Pirates",
     "team_b": "UAB Blazers",
     "team_a_short": "East Carolina",
@@ -1717,7 +1721,7 @@
   {
     "game": "401925904",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Carolina Central Eagles",
     "team_b": "Norfolk State Spartans",
     "team_a_short": "North Carolina Central",
@@ -1758,7 +1762,7 @@
   {
     "game": "401923405",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Boston University Terriers",
     "team_b": "Lehigh Mountain Hawks",
     "team_a_short": "Boston University",
@@ -1799,7 +1803,7 @@
   {
     "game": "401922528",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Evansville Purple Aces",
     "team_b": "Northern Iowa Panthers",
     "team_a_short": "Evansville",
@@ -1840,7 +1844,7 @@
   {
     "game": "401922246",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UT Arlington Mavericks",
     "team_b": "Stetson Hatters",
     "team_a_short": "UT Arlington",
@@ -1881,7 +1885,7 @@
   {
     "game": "401922238",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Eastern Kentucky Colonels",
     "team_b": "Queens University Royals",
     "team_a_short": "Eastern Kentucky",
@@ -1922,7 +1926,7 @@
   {
     "game": "401921897",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Oregon Ducks",
     "team_b": "Penn State Nittany Lions",
     "team_a_short": "Oregon",
@@ -1963,7 +1967,7 @@
   {
     "game": "401921895",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Washington Huskies",
     "team_b": "Michigan Wolverines",
     "team_a_short": "Washington",
@@ -2004,7 +2008,7 @@
   {
     "game": "401921292",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Holy Cross Crusaders",
     "team_b": "American University Eagles",
     "team_a_short": "Holy Cross",
@@ -2045,7 +2049,7 @@
   {
     "game": "401921249",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Bucknell Bison",
     "team_b": "Navy Midshipmen",
     "team_a_short": "Bucknell",
@@ -2086,7 +2090,7 @@
   {
     "game": "401920584",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Providence Friars",
     "team_b": "DePaul Blue Demons",
     "team_a_short": "Providence",
@@ -2127,7 +2131,7 @@
   {
     "game": "401919856",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Wagner Seahawks",
     "team_b": "Stonehill Skyhawks",
     "team_a_short": "Wagner",
@@ -2168,7 +2172,7 @@
   {
     "game": "401919793",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Le Moyne Dolphins",
     "team_b": "Long Island University Sharks",
     "team_a_short": "Le Moyne",
@@ -2209,7 +2213,7 @@
   {
     "game": "401919596",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Central Connecticut Blue Devils",
     "team_b": "Chicago State Cougars",
     "team_a_short": "Central Connecticut",
@@ -2250,7 +2254,7 @@
   {
     "game": "401917961",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Austin Peay Governors",
     "team_b": "West Florida Argonauts",
     "team_a_short": "Austin Peay",
@@ -2291,7 +2295,7 @@
   {
     "game": "401917912",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "West Georgia Wolves",
     "team_b": "Bellarmine Knights",
     "team_a_short": "West Georgia",
@@ -2332,7 +2336,7 @@
   {
     "game": "401913272",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Vermont Catamounts",
     "team_b": "Binghamton Bearcats",
     "team_a_short": "Vermont",
@@ -2373,7 +2377,7 @@
   {
     "game": "401911970",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Louisiana Tech Bulldogs",
     "team_b": "Old Dominion Monarchs",
     "team_a_short": "Louisiana Tech",
@@ -2414,7 +2418,7 @@
   {
     "game": "401911968",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Troy Trojans",
     "team_b": "James Madison Dukes",
     "team_a_short": "Troy",
@@ -2455,7 +2459,7 @@
   {
     "game": "401911842",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Wofford Terriers",
     "team_b": "UNC Greensboro Spartans",
     "team_a_short": "Wofford",
@@ -2496,7 +2500,7 @@
   {
     "game": "401911073",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Ohio Bobcats",
     "team_b": "Bowling Green Falcons",
     "team_a_short": "Ohio",
@@ -2537,7 +2541,7 @@
   {
     "game": "401911072",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Western Michigan Broncos",
     "team_b": "Akron Zips",
     "team_a_short": "Western Michigan",
@@ -2578,7 +2582,7 @@
   {
     "game": "401911071",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Eastern Michigan Eagles",
     "team_b": "Miami (OH) RedHawks",
     "team_a_short": "Eastern Michigan",
@@ -2619,7 +2623,7 @@
   {
     "game": "401911070",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Buffalo Bulls",
     "team_b": "Kent State Golden Flashes",
     "team_a_short": "Buffalo",
@@ -2660,7 +2664,7 @@
   {
     "game": "401911069",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Ball State Cardinals",
     "team_b": "Massachusetts Minutemen",
     "team_a_short": "Ball State",
@@ -2701,7 +2705,7 @@
   {
     "game": "401905610",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Middle Tennessee Blue Raiders",
     "team_b": "Kennesaw State Owls",
     "team_a_short": "Middle Tennessee",
@@ -2742,7 +2746,7 @@
   {
     "game": "401905221",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Elon Phoenix",
     "team_b": "William & Mary Tribe",
     "team_a_short": "Elon",
@@ -2783,7 +2787,7 @@
   {
     "game": "401905218",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Drexel Dragons",
     "team_b": "Hampton Pirates",
     "team_a_short": "Drexel",
@@ -2824,7 +2828,7 @@
   {
     "game": "401905217",
     "start": "2027-01-02T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Stony Brook Seawolves",
     "team_b": "Hofstra Pride",
     "team_a_short": "Stony Brook",
@@ -2865,7 +2869,7 @@
   {
     "game": "401918100",
     "start": "2027-01-02T19:15Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "California Golden Bears",
     "team_b": "Duke Blue Devils",
     "team_a_short": "California",
@@ -2906,7 +2910,7 @@
   {
     "game": "401927216",
     "start": "2027-01-02T19:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Dayton Flyers",
     "team_b": "Davidson Wildcats",
     "team_a_short": "Dayton",
@@ -2947,7 +2951,7 @@
   {
     "game": "401925668",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Mississippi Valley State Delta Devils",
     "team_b": "Alabama State Hornets",
     "team_a_short": "Mississippi Valley State",
@@ -2988,7 +2992,7 @@
   {
     "game": "401922530",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Southern Illinois Salukis",
     "team_b": "Valparaiso Beacons",
     "team_a_short": "Southern Illinois",
@@ -3029,7 +3033,7 @@
   {
     "game": "401921018",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Spurgeon Knights",
     "team_b": "Kansas City Roos",
     "team_a_short": "Spurgeon",
@@ -3075,7 +3079,7 @@
   {
     "game": "401920855",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "St. Olaf Oles",
     "team_b": "St. Thomas Tommies",
     "team_a_short": "St. Olaf",
@@ -3121,7 +3125,7 @@
   {
     "game": "401911966",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Southern Miss Golden Eagles",
     "team_b": "Georgia Southern Eagles",
     "team_a_short": "Southern Miss",
@@ -3162,7 +3166,7 @@
   {
     "game": "401911074",
     "start": "2027-01-02T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Toledo Rockets",
     "team_b": "Central Michigan Chippewas",
     "team_a_short": "Toledo",
@@ -3203,7 +3207,7 @@
   {
     "game": "401902304",
     "start": "2027-01-02T20:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "South Carolina Gamecocks",
     "team_b": "LSU Tigers",
     "team_a_short": "South Carolina",
@@ -3235,7 +3239,7 @@
     "main_total": 150.5,
     "spread": 12.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -3248,7 +3252,7 @@
   {
     "game": "401925719",
     "start": "2027-01-02T20:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Bethune-Cookman Wildcats",
     "team_b": "Florida A&M Rattlers",
     "team_a_short": "Bethune-Cookman",
@@ -3289,7 +3293,7 @@
   {
     "game": "401920971",
     "start": "2027-01-02T20:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Asbury Eagles",
     "team_b": "Morehead State Eagles",
     "team_a_short": "Asbury",
@@ -3335,7 +3339,7 @@
   {
     "game": "401918106",
     "start": "2027-01-02T20:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Virginia Tech Hokies",
     "team_b": "Wake Forest Demon Deacons",
     "team_a_short": "Virginia Tech",
@@ -3376,7 +3380,7 @@
   {
     "game": "401905608",
     "start": "2027-01-02T20:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Florida International Panthers",
     "team_b": "Sam Houston Bearkats",
     "team_a_short": "Florida International",
@@ -3417,7 +3421,7 @@
   {
     "game": "401921896",
     "start": "2027-01-02T20:45Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Michigan State Spartans",
     "team_b": "Nebraska Cornhuskers",
     "team_a_short": "Michigan State",
@@ -3449,7 +3453,7 @@
     "main_total": 149.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -3462,7 +3466,7 @@
   {
     "game": "401902306",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Kentucky Wildcats",
     "team_b": "Oklahoma Sooners",
     "team_a_short": "Kentucky",
@@ -3494,7 +3498,7 @@
     "main_total": 142.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -3507,7 +3511,7 @@
   {
     "game": "401927222",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "St. Bonaventure Bonnies",
     "team_b": "Saint Louis Billikens",
     "team_a_short": "St. Bonaventure",
@@ -3548,7 +3552,7 @@
   {
     "game": "401927221",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Saint Joseph's Hawks",
     "team_b": "George Washington Revolutionaries",
     "team_a_short": "Saint Joseph's",
@@ -3589,7 +3593,7 @@
   {
     "game": "401927218",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Fordham Rams",
     "team_b": "La Salle Explorers",
     "team_a_short": "Fordham",
@@ -3630,7 +3634,7 @@
   {
     "game": "401925845",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Maryland Eastern Shore Hawks",
     "team_b": "Morgan State Bears",
     "team_a_short": "Maryland Eastern Shore",
@@ -3671,7 +3675,7 @@
   {
     "game": "401922775",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Utah Utes",
     "team_b": "UCF Knights",
     "team_a_short": "Utah",
@@ -3703,7 +3707,7 @@
     "main_total": 148.5,
     "spread": 12.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -3716,7 +3720,7 @@
   {
     "game": "401921042",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Jackson State Tigers",
     "team_b": "Alcorn State Braves",
     "team_a_short": "Jackson State",
@@ -3757,7 +3761,7 @@
   {
     "game": "401918107",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Carolina Tar Heels",
     "team_b": "Boston College Eagles",
     "team_a_short": "North Carolina",
@@ -3798,7 +3802,7 @@
   {
     "game": "401917397",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Cal State Northridge Matadors",
     "team_b": "Utah Valley Wolverines",
     "team_a_short": "Cal State Northridge",
@@ -3839,7 +3843,7 @@
   {
     "game": "401917395",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UC Santa Barbara Gauchos",
     "team_b": "UC Riverside Highlanders",
     "team_a_short": "UC Santa Barbara",
@@ -3880,7 +3884,7 @@
   {
     "game": "401913434",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Portland State Vikings",
     "team_b": "Montana Grizzlies",
     "team_a_short": "Portland State",
@@ -3921,7 +3925,7 @@
   {
     "game": "401913271",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Maine Black Bears",
     "team_b": "Bryant Bulldogs",
     "team_a_short": "Maine",
@@ -3962,7 +3966,7 @@
   {
     "game": "401911969",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Arkansas State Red Wolves",
     "team_b": "Marshall Thundering Herd",
     "team_a_short": "Arkansas State",
@@ -4003,7 +4007,7 @@
   {
     "game": "401911841",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Tennessee Tech Golden Eagles",
     "team_b": "Furman Paladins",
     "team_a_short": "Tennessee Tech",
@@ -4044,7 +4048,7 @@
   {
     "game": "401905611",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Missouri State Bears",
     "team_b": "New Mexico State Aggies",
     "team_a_short": "Missouri State",
@@ -4085,7 +4089,7 @@
   {
     "game": "401905220",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Carolina A&T Aggies",
     "team_b": "Charleston Cougars",
     "team_a_short": "North Carolina A&T",
@@ -4126,7 +4130,7 @@
   {
     "game": "401902303",
     "start": "2027-01-02T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Missouri Tigers",
     "team_b": "Arkansas Razorbacks",
     "team_a_short": "Missouri",
@@ -4136,8 +4140,8 @@
       "8"
     ],
     "status": "active",
-    "score_a": 75.8651444666324,
-    "score_b": 84.59130971578773,
+    "score_a": 71.30432895068714,
+    "score_b": 79.50589980088822,
     "pace": 68.96878994361127,
     "sos_rank": 94.25,
     "offense": 117.61245,
@@ -4154,20 +4158,24 @@
     "price": null,
     "line": null,
     "composite_score": null,
-    "total": 160.45645418242015,
-    "reason": "No reported starter impacts; Market unavailable",
+    "total": 150.81022875157535,
+    "main_total": 153.5,
+    "spread": 7.5,
+    "market_provider": "fanduel",
+    "market_updated": "2027-01-01T17:32:34Z",
+    "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
       "142": {},
       "8": {}
     },
-    "away_proj": 75.8651444666324,
-    "home_proj": 84.59130971578773
+    "away_proj": 71.30432895068714,
+    "home_proj": 79.50589980088822
   },
   {
     "game": "401927219",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "George Mason Patriots",
     "team_b": "Rhode Island Rams",
     "team_a_short": "George Mason",
@@ -4208,7 +4216,7 @@
   {
     "game": "401925929",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "South Carolina State Bulldogs",
     "team_b": "Howard Bison",
     "team_a_short": "South Carolina State",
@@ -4249,7 +4257,7 @@
   {
     "game": "401925054",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "LSU New Orleans Privateers",
     "team_b": "Northwestern State Demons",
     "team_a_short": "LSU New Orleans",
@@ -4290,7 +4298,7 @@
   {
     "game": "401924959",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Incarnate Word Cardinals",
     "team_b": "Houston Christian Huskies",
     "team_a_short": "Incarnate Word",
@@ -4331,7 +4339,7 @@
   {
     "game": "401911699",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Southern Indiana Screaming Eagles",
     "team_b": "Southeast Missouri State Redhawks",
     "team_a_short": "Southern Indiana",
@@ -4372,7 +4380,7 @@
   {
     "game": "401911689",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "SIU Edwardsville Cougars",
     "team_b": "Western Illinois Leathernecks",
     "team_a_short": "SIU Edwardsville",
@@ -4413,7 +4421,7 @@
   {
     "game": "401911564",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UT Martin Skyhawks",
     "team_b": "Lindenwood Lions",
     "team_a_short": "UT Martin",
@@ -4454,7 +4462,7 @@
   {
     "game": "401911548",
     "start": "2027-01-02T21:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Tennessee State Tigers",
     "team_b": "Eastern Illinois Panthers",
     "team_a_short": "Tennessee State",
@@ -4495,7 +4503,7 @@
   {
     "game": "401929408",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Ozark Christian Ambassadors",
     "team_b": "South Dakota Coyotes",
     "team_a_short": "Ozark Christian",
@@ -4541,7 +4549,7 @@
   {
     "game": "401928364",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Southern Jaguars",
     "team_b": "Texas Southern Tigers",
     "team_a_short": "Southern",
@@ -4582,7 +4590,7 @@
   {
     "game": "401925645",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Arkansas-Pine Bluff Golden Lions",
     "team_b": "Alabama A&M Bulldogs",
     "team_a_short": "Arkansas-Pine Bluff",
@@ -4623,7 +4631,7 @@
   {
     "game": "401925636",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Delaware State Hornets",
     "team_b": "Coppin State Eagles",
     "team_a_short": "Delaware State",
@@ -4664,7 +4672,7 @@
   {
     "game": "401922529",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Indiana State Sycamores",
     "team_b": "Illinois State Redbirds",
     "team_a_short": "Indiana State",
@@ -4705,7 +4713,7 @@
   {
     "game": "401922229",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Florida Ospreys",
     "team_b": "Tarleton State Texans",
     "team_a_short": "North Florida",
@@ -4746,7 +4754,7 @@
   {
     "game": "401921272",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Army Black Knights",
     "team_b": "Loyola Maryland Greyhounds",
     "team_a_short": "Army",
@@ -4787,7 +4795,7 @@
   {
     "game": "401920715",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Alabama Lions",
     "team_b": "Lipscomb Bisons",
     "team_a_short": "North Alabama",
@@ -4828,7 +4836,7 @@
   {
     "game": "401913432",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Southern Utah Thunderbirds",
     "team_b": "Idaho Vandals",
     "team_a_short": "Southern Utah",
@@ -4869,7 +4877,7 @@
   {
     "game": "401913431",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Utah Tech Trailblazers",
     "team_b": "Eastern Washington Eagles",
     "team_a_short": "Utah Tech",
@@ -4910,7 +4918,7 @@
   {
     "game": "401911840",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "East Tennessee State Buccaneers",
     "team_b": "Samford Bulldogs",
     "team_a_short": "East Tennessee State",
@@ -4951,7 +4959,7 @@
   {
     "game": "401911422",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Hawai'i Rainbow Warriors",
     "team_b": "San Jos\u00e9 State Spartans",
     "team_a_short": "Hawai'i",
@@ -4992,7 +5000,7 @@
   {
     "game": "401905609",
     "start": "2027-01-02T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Western Kentucky Hilltoppers",
     "team_b": "Jacksonville State Gamecocks",
     "team_a_short": "Western Kentucky",
@@ -5033,7 +5041,7 @@
   {
     "game": "401929436",
     "start": "2027-01-02T22:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Dakota Wesleyan Tigers",
     "team_b": "South Dakota State Jackrabbits",
     "team_a_short": "Dakota Wesleyan",
@@ -5079,7 +5087,7 @@
   {
     "game": "401926122",
     "start": "2027-01-02T22:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Grambling Tigers",
     "team_b": "Prairie View A&M Panthers",
     "team_a_short": "Grambling",
@@ -5120,7 +5128,7 @@
   {
     "game": "401925103",
     "start": "2027-01-02T22:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Texas A&M-Corpus Christi Islanders",
     "team_b": "UT Rio Grande Valley Vaqueros",
     "team_a_short": "Texas A&M-Corpus Christi",
@@ -5161,7 +5169,7 @@
   {
     "game": "401920824",
     "start": "2027-01-02T22:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "SE Louisiana Lions",
     "team_b": "Stephen F. Austin Lumberjacks",
     "team_a_short": "SE Louisiana",
@@ -5202,7 +5210,7 @@
   {
     "game": "401902310",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Florida Gators",
     "team_b": "Texas Longhorns",
     "team_a_short": "Florida",
@@ -5234,7 +5242,7 @@
     "main_total": 155.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -5247,7 +5255,7 @@
   {
     "game": "401918102",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "SMU Mustangs",
     "team_b": "Virginia Cavaliers",
     "team_a_short": "SMU",
@@ -5288,7 +5296,7 @@
   {
     "game": "401921894",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UCLA Bruins",
     "team_b": "Maryland Terrapins",
     "team_a_short": "UCLA",
@@ -5329,7 +5337,7 @@
   {
     "game": "401927220",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Loyola Chicago Ramblers",
     "team_b": "Richmond Spiders",
     "team_a_short": "Loyola Chicago",
@@ -5370,7 +5378,7 @@
   {
     "game": "401920988",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Nicholls Colonels",
     "team_b": "East Texas A&M Lions",
     "team_a_short": "Nicholls",
@@ -5411,7 +5419,7 @@
   {
     "game": "401918101",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Stanford Cardinal",
     "team_b": "Louisville Cardinals",
     "team_a_short": "Stanford",
@@ -5452,7 +5460,7 @@
   {
     "game": "401913433",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Northern Arizona Lumberjacks",
     "team_b": "Idaho State Bengals",
     "team_a_short": "Northern Arizona",
@@ -5493,7 +5501,7 @@
   {
     "game": "401905607",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Delaware Blue Hens",
     "team_b": "Liberty Flames",
     "team_a_short": "Delaware",
@@ -5534,7 +5542,7 @@
   {
     "game": "401902305",
     "start": "2027-01-02T23:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Alabama Crimson Tide",
     "team_b": "Mississippi State Bulldogs",
     "team_a_short": "Alabama",
@@ -5566,7 +5574,7 @@
     "main_total": 164.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -5579,7 +5587,7 @@
   {
     "game": "401929178",
     "start": "2027-01-02T23:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "CSU Pueblo Thunderwolves",
     "team_b": "Colorado State Rams",
     "team_a_short": "CSU Pueblo",
@@ -5625,7 +5633,7 @@
   {
     "game": "401917976",
     "start": "2027-01-03T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Jacksonville Dolphins",
     "team_b": "Abilene Christian Wildcats",
     "team_a_short": "Jacksonville",
@@ -5666,7 +5674,7 @@
   {
     "game": "401917599",
     "start": "2027-01-03T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Denver Pioneers",
     "team_b": "San Francisco Dons",
     "team_a_short": "Denver",
@@ -5707,7 +5715,7 @@
   {
     "game": "401917597",
     "start": "2027-01-03T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Santa Clara Broncos",
     "team_b": "Pacific Tigers",
     "team_a_short": "Santa Clara",
@@ -5748,7 +5756,7 @@
   {
     "game": "401917394",
     "start": "2027-01-03T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UC Irvine Anteaters",
     "team_b": "Cal State Fullerton Titans",
     "team_a_short": "UC Irvine",
@@ -5789,7 +5797,7 @@
   {
     "game": "401905216",
     "start": "2027-01-03T00:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Northeastern Huskies",
     "team_b": "UNC Wilmington Seahawks",
     "team_a_short": "Northeastern",
@@ -5830,7 +5838,7 @@
   {
     "game": "401921836",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Illinois Fighting Illini",
     "team_b": "Wisconsin Badgers",
     "team_a_short": "Illinois",
@@ -5871,7 +5879,7 @@
   {
     "game": "401922773",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "TCU Horned Frogs",
     "team_b": "Houston Cougars",
     "team_a_short": "TCU",
@@ -5903,7 +5911,7 @@
     "main_total": 143.5,
     "spread": 13.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -5916,7 +5924,7 @@
   {
     "game": "401902309",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Vanderbilt Commodores",
     "team_b": "Tennessee Volunteers",
     "team_a_short": "Vanderbilt",
@@ -5948,7 +5956,7 @@
     "main_total": 145.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -5961,7 +5969,7 @@
   {
     "game": "401929403",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Oklahoma Panhandle PANHANDLE ST",
     "team_b": "Oral Roberts Golden Eagles",
     "team_a_short": "Oklahoma Panhandle",
@@ -6007,7 +6015,7 @@
   {
     "game": "401925020",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Lamar Cardinals",
     "team_b": "McNeese Cowboys",
     "team_a_short": "Lamar",
@@ -6048,7 +6056,7 @@
   {
     "game": "401924917",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "North Dakota Fighting Hawks",
     "team_b": "UNLV Rebels",
     "team_a_short": "North Dakota",
@@ -6089,7 +6097,7 @@
   {
     "game": "401922771",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Colorado Buffaloes",
     "team_b": "Oklahoma State Cowboys",
     "team_a_short": "Colorado",
@@ -6099,8 +6107,8 @@
       "197"
     ],
     "status": "active",
-    "score_a": 74.47333799043221,
-    "score_b": 88.07454100956365,
+    "score_a": 70.0189643428572,
+    "score_b": 82.80665689047574,
     "pace": 69.29377304420908,
     "sos_rank": 63.5,
     "offense": 116.6778,
@@ -6117,20 +6125,24 @@
     "price": null,
     "line": null,
     "composite_score": null,
-    "total": 162.54787899999587,
-    "reason": "No reported starter impacts; Market unavailable",
+    "total": 152.82562123333295,
+    "main_total": 155.5,
+    "spread": 12.5,
+    "market_provider": "fanduel",
+    "market_updated": "2027-01-01T17:32:34Z",
+    "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
       "38": {},
       "197": {}
     },
-    "away_proj": 74.47333799043221,
-    "home_proj": 88.07454100956365
+    "away_proj": 70.0189643428572,
+    "home_proj": 82.80665689047574
   },
   {
     "game": "401922217",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Florida Gulf Coast Eagles",
     "team_b": "Little Rock Trojans",
     "team_a_short": "Florida Gulf Coast",
@@ -6171,7 +6183,7 @@
   {
     "game": "401917598",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Pepperdine Waves",
     "team_b": "Portland Pilots",
     "team_a_short": "Pepperdine",
@@ -6212,7 +6224,7 @@
   {
     "game": "401917393",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Cal Poly Mustangs",
     "team_b": "California Baptist Lancers",
     "team_a_short": "Cal Poly",
@@ -6253,7 +6265,7 @@
   {
     "game": "401913435",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Northern Colorado Bears",
     "team_b": "Montana State Bobcats",
     "team_a_short": "Northern Colorado",
@@ -6294,7 +6306,7 @@
   {
     "game": "401911537",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "New Mexico Lobos",
     "team_b": "UTEP Miners",
     "team_a_short": "New Mexico",
@@ -6335,7 +6347,7 @@
   {
     "game": "401911403",
     "start": "2027-01-03T01:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Grand Canyon Lopes",
     "team_b": "UC Davis Aggies",
     "team_a_short": "Grand Canyon",
@@ -6376,7 +6388,7 @@
   {
     "game": "401911438",
     "start": "2027-01-03T01:15Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Nevada Wolf Pack",
     "team_b": "Wyoming Cowboys",
     "team_a_short": "Nevada",
@@ -6417,7 +6429,7 @@
   {
     "game": "401902307",
     "start": "2027-01-03T01:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Auburn Tigers",
     "team_b": "Texas A&M Aggies",
     "team_a_short": "Auburn",
@@ -6449,7 +6461,7 @@
     "main_total": 165.5,
     "spread": 3.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -6462,7 +6474,7 @@
   {
     "game": "401917396",
     "start": "2027-01-03T02:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UC San Diego Tritons",
     "team_b": "Long Beach State Beach",
     "team_a_short": "UC San Diego",
@@ -6503,7 +6515,7 @@
   {
     "game": "401922770",
     "start": "2027-01-03T03:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "BYU Cougars",
     "team_b": "Arizona State Sun Devils",
     "team_a_short": "BYU",
@@ -6535,7 +6547,7 @@
     "main_total": 151.5,
     "spread": 1.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
@@ -6548,7 +6560,7 @@
   {
     "game": "401917596",
     "start": "2027-01-03T03:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Loyola Marymount Lions",
     "team_b": "Seattle U Redhawks",
     "team_a_short": "Loyola Marymount",
@@ -6558,14 +6570,14 @@
       "2547"
     ],
     "status": "active",
-    "score_a": 60.38662646571282,
-    "score_b": 77.19244166509074,
+    "score_a": 60.78165722553357,
+    "score_b": 77.69741090526999,
     "pace": 69.18461779980399,
     "sos_rank": 204.5,
     "offense": 107.32015,
     "power_share": 0.0,
     "fallbacks": [],
-    "steam": 0.0,
+    "steam": 1.0,
     "side": "OVER",
     "decision": "PASS",
     "tier": "PASS",
@@ -6576,24 +6588,24 @@
     "price": null,
     "line": null,
     "composite_score": null,
-    "total": 137.57906813080356,
-    "main_total": 142.5,
+    "total": 138.47906813080357,
+    "main_total": 143.5,
     "spread": 12.5,
     "market_provider": "fanduel",
-    "market_updated": "2027-01-01T17:24:55Z",
+    "market_updated": "2027-01-01T17:32:34Z",
     "reason": "No reported starter impacts; No valid offered alt line",
     "injury_status": "OK",
     "injury_impacts": {
       "2351": {},
       "2547": {}
     },
-    "away_proj": 60.38662646571282,
-    "home_proj": 77.19244166509074
+    "away_proj": 60.78165722553357,
+    "home_proj": 77.69741090526999
   },
   {
     "game": "401917595",
     "start": "2027-01-03T03:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "San Diego Toreros",
     "team_b": "Saint Mary's Gaels",
     "team_a_short": "San Diego",
@@ -6634,7 +6646,7 @@
   {
     "game": "401917392",
     "start": "2027-01-03T03:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Cal State Bakersfield Roadrunners",
     "team_b": "Sacramento State Hornets",
     "team_a_short": "Cal State Bakersfield",
@@ -6675,7 +6687,7 @@
   {
     "game": "401920588",
     "start": "2027-01-03T17:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Villanova Wildcats",
     "team_b": "Georgetown Hoyas",
     "team_a_short": "Villanova",
@@ -6716,7 +6728,7 @@
   {
     "game": "401927641",
     "start": "2027-01-03T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Memphis Tigers",
     "team_b": "South Florida Bulls",
     "team_a_short": "Memphis",
@@ -6757,7 +6769,7 @@
   {
     "game": "401924814",
     "start": "2027-01-03T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Quinnipiac Bobcats",
     "team_b": "Merrimack Warriors",
     "team_a_short": "Quinnipiac",
@@ -6798,7 +6810,7 @@
   {
     "game": "401921198",
     "start": "2027-01-03T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Fairfield Stags",
     "team_b": "Iona Gaels",
     "team_a_short": "Fairfield",
@@ -6839,7 +6851,7 @@
   {
     "game": "401919220",
     "start": "2027-01-03T18:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Green Bay Phoenix",
     "team_b": "Detroit Mercy Titans",
     "team_a_short": "Green Bay",
@@ -6880,7 +6892,7 @@
   {
     "game": "401920586",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "UConn Huskies",
     "team_b": "Creighton Bluejays",
     "team_a_short": "UConn",
@@ -6921,7 +6933,7 @@
   {
     "game": "401927640",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Florida Atlantic Owls",
     "team_b": "Tulsa Golden Hurricane",
     "team_a_short": "Florida Atlantic",
@@ -6962,7 +6974,7 @@
   {
     "game": "401924871",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Rider Broncs",
     "team_b": "Saint Peter's Peacocks",
     "team_a_short": "Rider",
@@ -7003,7 +7015,7 @@
   {
     "game": "401924799",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Niagara Purple Eagles",
     "team_b": "Marist Red Foxes",
     "team_a_short": "Niagara",
@@ -7044,7 +7056,7 @@
   {
     "game": "401924038",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Winthrop Eagles",
     "team_b": "UNC Asheville Bulldogs",
     "team_a_short": "Winthrop",
@@ -7085,7 +7097,7 @@
   {
     "game": "401924036",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "South Carolina Upstate Spartans",
     "team_b": "High Point Panthers",
     "team_a_short": "South Carolina Upstate",
@@ -7126,7 +7138,7 @@
   {
     "game": "401920930",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Manhattan Jaspers",
     "team_b": "Mount St. Mary's Mountaineers",
     "team_a_short": "Manhattan",
@@ -7167,7 +7179,7 @@
   {
     "game": "401920285",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Canisius Golden Griffins",
     "team_b": "Sacred Heart Pioneers",
     "team_a_short": "Canisius",
@@ -7208,7 +7220,7 @@
   {
     "game": "401919224",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Cleveland State Vikings",
     "team_b": "Northern Kentucky Norse",
     "team_a_short": "Cleveland State",
@@ -7249,7 +7261,7 @@
   {
     "game": "401919223",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Purdue Fort Wayne Mastodons",
     "team_b": "Wright State Raiders",
     "team_a_short": "Purdue Fort Wayne",
@@ -7290,7 +7302,7 @@
   {
     "game": "401919222",
     "start": "2027-01-03T19:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Northern Illinois Huskies",
     "team_b": "Robert Morris Colonials",
     "team_a_short": "Northern Illinois",
@@ -7331,7 +7343,7 @@
   {
     "game": "401927639",
     "start": "2027-01-03T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Wichita State Shockers",
     "team_b": "Charlotte 49ers",
     "team_a_short": "Wichita State",
@@ -7372,7 +7384,7 @@
   {
     "game": "401924037",
     "start": "2027-01-03T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Presbyterian Blue Hose",
     "team_b": "Longwood Lancers",
     "team_a_short": "Presbyterian",
@@ -7413,7 +7425,7 @@
   {
     "game": "401919225",
     "start": "2027-01-03T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Youngstown State Penguins",
     "team_b": "IU Indianapolis Jaguars",
     "team_a_short": "Youngstown State",
@@ -7454,7 +7466,7 @@
   {
     "game": "401919221",
     "start": "2027-01-03T20:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Milwaukee Panthers",
     "team_b": "Oakland Golden Grizzlies",
     "team_a_short": "Milwaukee",
@@ -7495,7 +7507,7 @@
   {
     "game": "401927754",
     "start": "2027-01-03T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Washington State Cougars",
     "team_b": "Fresno State Bulldogs",
     "team_a_short": "Washington State",
@@ -7536,7 +7548,7 @@
   {
     "game": "401924035",
     "start": "2027-01-03T21:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Charleston Southern Buccaneers",
     "team_b": "Radford Highlanders",
     "team_a_short": "Charleston Southern",
@@ -7577,7 +7589,7 @@
   {
     "game": "401920587",
     "start": "2027-01-03T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "St. John's Red Storm",
     "team_b": "Butler Bulldogs",
     "team_a_short": "St. John's",
@@ -7618,7 +7630,7 @@
   {
     "game": "401927642",
     "start": "2027-01-03T22:00Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Rice Owls",
     "team_b": "Tulane Green Wave",
     "team_a_short": "Rice",
@@ -7659,7 +7671,7 @@
   {
     "game": "401921899",
     "start": "2027-01-04T00:30Z",
-    "issued": "2027-01-01T17:25:46.272988+00:00",
+    "issued": "2027-01-01T17:33:17.525478+00:00",
     "team_a": "Minnesota Golden Gophers",
     "team_b": "Northwestern Wildcats",
     "team_a_short": "Minnesota",
