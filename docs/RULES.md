@@ -26,9 +26,10 @@ drift and the adjustments have not been independently validated here.
 
 Torvik names are matched to ESPN school names using normalized aliases and
 conservative fuzzy matching; ambiguous names are not guessed. If a Torvik
-rating, SOS rank or four-factor row is unavailable or invalid, the matchup projection
+rating or four-factor row is unavailable or invalid, the matchup projection
 uses the archived ESPN box-score efficiency and pace model instead, with league
-averages for teams without history. Missing SOS ranks use 180. Missing Torvik
+averages for teams without history. Missing SOS ranks use 180 without replacing
+otherwise valid Torvik efficiencies. Missing Torvik
 conferences use the ESPN school conference, or a neutral 0.5 power share per
 team when unknown. Feed errors and each fallback are recorded in the full audit
 and daily JSON. The same market anchor applies to fallback projections.
