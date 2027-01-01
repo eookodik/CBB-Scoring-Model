@@ -1,10 +1,10 @@
 {
-  "eligible": 2337,
-  "usable": 2337,
+  "eligible": 2378,
+  "usable": 2378,
   "missing": 0,
-  "overtime_games": 121,
-  "first_half_mae": 8.68062647052489,
-  "fixed_half_mae": 8.717660152685243,
-  "regulation_mae": 13.934214405707676,
-  "final_mae": 14.366398370317395
+  "overtime_games": 124,
+  "first_half_mae": 8.691500258231132,
+  "fixed_half_mae": 8.729958434517256,
+  "regulation_mae": 13.949600888190096,
+  "final_mae": 14.362138283182912
 }
