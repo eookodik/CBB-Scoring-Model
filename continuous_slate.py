@@ -305,10 +305,16 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
     lines += ["", "Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.",
               "[Full audit](full_audit.md)", "",
               "## Today's Over Totals", ""]
-    unscored = sum(1 for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
-                   and timestamp(r["start"]) > now and r.get("composite_score") is None)
+    upcoming_rows = [r for r in rows if r.get("status") not in ("final", "cancelled", "postponed")
+                     and timestamp(r["start"]) > now]
+    unscored = sum(1 for r in upcoming_rows if r.get("total") is None)
     if unscored:
         lines += [f"{unscored} upcoming games could not be scored; see the full audit for missing inputs.", ""]
+    no_market = sum(1 for r in upcoming_rows
+                    if r.get("total") is not None and r.get("main_total") is None)
+    if no_market:
+        lines += [f"{no_market} upcoming games have no sportsbook total yet; "
+                  "see the full audit for projections.", ""]
     header = ["| Rank | Start ET | Matchup | Main | Buy-Down / Odds | Proj | Eff/Pace | Win % | Edge | Score | Decision | Reason |",
               "|---:|---|---|---:|---|---:|---|---:|---|---:|---|---|"]
     school_names = school_names or {}
@@ -363,6 +369,20 @@ def render(rows, history, today, legacy_path=Path("data/cbb_settled_log.csv"), s
             pick = f"Over {fmt(r['line'])} ({float(r['price']):+.0f}, {r['alternate_provider']})"
             lines.append("| " + " | ".join(clean(x) for x in (start, matchup(r), pick)) + " |")
         lines.append("")
+    passes = [r for r in upcoming_rows
+              if r.get("main_total") is not None and r.get("decision") != "PLAY"]
+    if passes:
+        lines += ["", "## PASS Games With a Market Total", "",
+                  "| Start ET | Matchup | Main | Proj | Proj − Main | Score | Decision | Reason |",
+                  "|---|---|---:|---:|---:|---:|---|---|"]
+        for r in sorted(passes, key=lambda x: timestamp(x["start"])):
+            start = timestamp(r["start"]).astimezone(ET).strftime("%b %d %I:%M %p").replace(" 0", " ")
+            gap = f"{float(r['total']) - float(r['main_total']):+.1f}" if r.get("total") is not None else "—"
+            reason = ("no qualifying buy-down line" if r.get("line") is None
+                      else "score below play threshold")
+            cells = (start, matchup(r), fmt(r["main_total"]), fmt(r.get("total")), gap,
+                     fmt(r.get("composite_score")), "PASS", reason)
+            lines.append("| " + " | ".join(clean(x) for x in cells) + " |")
     return "\n".join(lines) + "\n"
 
 
