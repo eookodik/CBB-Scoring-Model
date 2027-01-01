@@ -411,7 +411,7 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
         try:
             a, b, pace = continuous_model.project(row["team_ids"], teams, league, sos, factors)
             offense = sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2
-        except (KeyError, ValueError, TypeError, OverflowError) as error:
+        except (KeyError, ValueError, TypeError, OverflowError, ZeroDivisionError, AttributeError) as error:
             fallbacks.append(f"ESPN box-score efficiency/pace projection: {error}")
             projections = [sos.project_team(tid) for tid in row["team_ids"]]
             for tid in row["team_ids"]:

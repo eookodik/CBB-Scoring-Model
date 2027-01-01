@@ -128,7 +128,9 @@ def test_sos_projection_and_composite_are_continuous():
     assert strong["composite_score"] > middle["composite_score"] > weak["composite_score"]
     assert weak["price"] == -170
     assert model.sos_adjustment(119.99) > model.sos_adjustment(120) > model.sos_adjustment(120.01)
-    assert model.evaluate(dict(row, sos_rank=None), odds, {})["reason"] == "Missing Torvik SOS"
+    neutral = model.evaluate(dict(row, sos_rank=None), odds, {})
+    assert neutral["composite_score"] is not None
+    assert neutral["total"] == pytest.approx(model.evaluate(dict(row, sos_rank=180), odds, {})["total"])
 
 
 def test_four_point_calibration_and_score_sensitivity():
@@ -143,7 +145,7 @@ def test_four_point_calibration_and_score_sensitivity():
     better = model.evaluate(dict(row, score_a=90, pace=75, offense=120, steam=2), odds, {})
     assert better["composite_score"] > baseline["composite_score"]
     assert 0 <= baseline["composite_score"] <= 100
-    assert model.evaluate(dict(row, power_share=None), odds, {})["reason"] == "Missing Torvik conference"
+    assert model.evaluate(dict(row, power_share=None), odds, {})["composite_score"] is not None
 
 
 def test_no_daily_priority_cap():
@@ -594,3 +596,26 @@ def test_parlays_do_not_reuse_teams_or_games_and_ranks_remain_chronological():
     straight = text.split("## Upcoming")[0]
     assert straight.index("| 3 | 5:00 PM | Away b") < straight.index("| 2 | 6:00 PM | Away c")
     assert straight.index("| 2 | 6:00 PM | Away c") < straight.index("| 1 | 7:00 PM | Away a")
+
+
+def test_unavailable_torvik_feed_still_scores_games():
+    now = datetime(2026, 12, 29, 21, tzinfo=timezone.utc)
+    sos, _, _, _ = fixtures()
+    quote = dict(main_total=140, spread=0,
+                 offered_alternate=dict(line=137, price=-110, provider="fanduel"))
+    rows = slate.build_slate([event("g", now + timedelta(hours=1))], [], now,
+                             {}, {}, sos, {}, {"g": quote}, {}, "OK", None, "OSError: blocked")
+    assert rows[0]["composite_score"] is not None
+    assert rows[0]["sos_rank"] == 180
+    assert any("Torvik feed unavailable" in f for f in rows[0]["fallbacks"])
+
+
+@pytest.mark.parametrize("left,right", [
+    ("Mississippi State", "Mississippi St."), ("Saint Mary's", "St. Mary's"),
+    ("UConn", "Connecticut"), ("Ole Miss", "Mississippi"), ("UNC", "North Carolina"),
+    ("UMass", "Massachusetts"), ("Pitt", "Pittsburgh"), ("Miami FL", "Miami (FL)"),
+    ("USC", "Southern California"), ("UCF", "Central Florida"), ("UNLV", "Nevada Las Vegas"),
+    ("SMU", "Southern Methodist"), ("TCU", "Texas Christian"), ("LSU", "Louisiana State"),
+    ("VCU", "Virginia Commonwealth"), ("BYU", "Brigham Young")])
+def test_team_name_normalization(left, right):
+    assert slate.team_name(left) == slate.team_name(right)
