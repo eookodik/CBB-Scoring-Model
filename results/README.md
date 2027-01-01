@@ -14,7 +14,9 @@ Historical PLAY includes graded legacy selections; legacy PASS results are unava
 
 ## Today's Over Totals
 
-2 upcoming games have no sportsbook total yet; see the full audit for projections.
+1 upcoming games could not be scored; see the full audit for missing inputs.
+
+1 upcoming games have no sportsbook total yet; see the full audit for projections.
 
 No qualifying CBB Over plays on today's slate.
 
@@ -26,14 +28,14 @@ No qualifying zero-overlap parlays.
 
 | Start ET | Matchup | Main | Proj | Proj − Main | Score | Decision | Reason |
 |---|---|---:|---:|---:|---:|---|---|
-| Jan 1 2:00 PM | Saint Peter's @ Quinnipiac | 130.5 | 126.0 | -4.5 | 12.3 | PASS | score below play threshold |
-| Jan 1 2:00 PM | Niagara @ Sacred Heart | 155.5 | 151.5 | -4.0 | 16.5 | PASS | score below play threshold |
-| Jan 1 2:00 PM | Merrimack @ Manhattan | 133.5 | 129.8 | -3.7 | 17.9 | PASS | score below play threshold |
-| Jan 1 2:00 PM | UNC Asheville @ South Carolina Upstate | 143.5 | 138.5 | -5.0 | 10.9 | PASS | score below play threshold |
-| Jan 1 2:00 PM | Canisius @ Marist | 130.5 | 124.9 | -5.6 | 9.8 | PASS | score below play threshold |
-| Jan 1 3:00 PM | Iona @ Siena | 164.5 | 159.6 | -4.9 | 16.1 | PASS | score below play threshold |
-| Jan 1 4:00 PM | Presbyterian @ Radford | 139.5 | 137.0 | -2.5 | 28.9 | PASS | score below play threshold |
-| Jan 1 4:00 PM | Drake @ Murray State | 155.5 | 150.1 | -5.4 | 16.7 | PASS | score below play threshold |
-| Jan 1 5:00 PM | Charleston Southern @ Longwood | 161.5 | 157.1 | -4.4 | 14.6 | PASS | score below play threshold |
-| Jan 1 5:00 PM | UIC @ Belmont | 134.5 | 130.1 | -4.4 | 15.3 | PASS | score below play threshold |
-| Jan 1 7:00 PM | Fairfield @ Rider | 137.5 | 133.4 | -4.1 | 14.3 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Saint Peter's @ Quinnipiac | 130.5 | 130.0 | -0.5 | 35.8 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Niagara @ Sacred Heart | 154.5 | 154.6 | +0.1 | 41.4 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Merrimack @ Manhattan | 133.5 | 133.8 | +0.3 | 41.6 | PASS | score below play threshold |
+| Jan 1 2:00 PM | UNC Asheville @ South Carolina Upstate | 143.5 | 142.5 | -1.0 | 33.4 | PASS | score below play threshold |
+| Jan 1 2:00 PM | Canisius @ Marist | 130.5 | 128.6 | -1.9 | 26.8 | PASS | score below play threshold |
+| Jan 1 3:00 PM | Iona @ Siena | 165.5 | 164.5 | -1.0 | 39.0 | PASS | score below play threshold |
+| Jan 1 4:00 PM | Presbyterian @ Radford | 139.5 | 141.0 | +1.5 | 52.5 | PASS | score below play threshold |
+| Jan 1 4:00 PM | Drake @ Murray State | 155.5 | 154.1 | -1.4 | 36.7 | PASS | score below play threshold |
+| Jan 1 5:00 PM | Charleston Southern @ Longwood | 162.5 | 162.0 | -0.5 | 38.7 | PASS | score below play threshold |
+| Jan 1 5:00 PM | UIC @ Belmont | 135.5 | 135.0 | -0.5 | 39.7 | PASS | score below play threshold |
+| Jan 1 7:00 PM | Fairfield @ Rider | 138.5 | 138.3 | -0.2 | 38.2 | PASS | score below play threshold |
