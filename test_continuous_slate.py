@@ -393,7 +393,8 @@ def test_missing_sos_uses_neutral_rank_and_is_scored():
     assert rows[0]["sos_rank"] == 150
     assert rows[0]["composite_score"] is not None
     assert "1: neutral Torvik SOS rank 180" in rows[0]["fallbacks"]
-    assert any("ESPN box-score" in entry for entry in rows[0]["fallbacks"])
+    assert not any("ESPN box-score" in entry for entry in rows[0]["fallbacks"])
+    assert rows[0]["offense"] == 110
     json.dumps(rows, allow_nan=False)
 
 
@@ -404,6 +405,12 @@ def test_missing_sos_uses_neutral_rank_and_is_scored():
     ("UMass", "Massachusetts"), ("Pitt", "Pittsburgh"),
     ("Miami FL", "Miami"), ("Saint Mary's", "St. Marys"),
     ("Pittsburg", "Pittsburgh"),
+    ("USC", "Southern California"), ("UCF", "Central Florida"),
+    ("UNLV", "Nevada Las Vegas"), ("UTEP", "Texas El Paso"),
+    ("UTEP", "UT El Paso"), ("UTSA", "UT San Antonio"), ("SMU", "Southern Methodist"),
+    ("TCU", "Texas Christian"), ("LSU", "Louisiana State"),
+    ("VCU", "Virginia Commonwealth"), ("BYU", "Brigham Young"),
+    ("Florida Atlantic", "Atlantic Florida"),
 ])
 def test_torvik_name_resolution(name, candidate):
     assert slate.resolve_team(name, {"1": [candidate], "2": ["Unrelated"]}) == "1"
@@ -413,6 +420,8 @@ def test_torvik_resolution_rejects_ambiguous_names_and_preserves_ids():
     assert slate.resolve_team("Miami", {"1": ["Miami"], "2": ["Miami"]}) is None
     assert slate.resolve_team("Miami FL", {"1": ["Miami"], "2": ["Miami (OH)"]}) == "1"
     assert slate.resolve_team("Miami OH", {"1": ["Miami"], "2": ["Miami (OH)"]}) == "2"
+    assert slate.resolve_team("Central Florida", {"1": ["UCF"], "2": ["Florida"]}) == "1"
+    assert slate.resolve_team("Atlantic Florida", {"1": ["Florida Atlantic"], "2": ["Atlantic Florida"]}) is None
     frame = pd.DataFrame([dict(team="Pitt", team_id=None),
                           dict(team="UConn", team_id="2"),
                           dict(team="Connecticut", team_id=None)])
@@ -422,6 +431,23 @@ def test_torvik_resolution_rejects_ambiguous_names_and_preserves_ids():
     duplicates = pd.DataFrame([dict(team="Pitt", team_id=None),
                                dict(team="Pittsburgh", team_id=None)])
     assert slate.index_ratings(duplicates, {"1": ["Pittsburgh"]}) == {}
+
+
+def test_torvik_numeric_ids_with_nulls_remain_espn_ids():
+    frame = pd.DataFrame([dict(team="Pitt", team_id=None),
+                          dict(team="Connecticut", team_id=2.0)])
+    result = slate.index_ratings(frame, {"1": ["Pittsburgh"], "2": ["Connecticut"]})
+    assert set(result) == {"1", "2"}
+    assert result["2"]["team"] == "Connecticut"
+
+
+def test_aliases_resolve_against_archived_schools():
+    with slate.SCHOOLS.open(newline="") as stream:
+        candidates = {row["id"]: [row["name"]] for row in csv.DictReader(stream)}
+    for name, tid in (("Central Florida", "2116"), ("Southern Methodist", "2567"),
+                      ("Virginia Commonwealth", "2670"), ("Texas El Paso", "2638"),
+                      ("Miami FL", "2390"), ("Miami OH", "193")):
+        assert slate.resolve_team(name, candidates) == tid
 
 
 def test_ratings_resolves_unmatched_sos_and_factor_rows():
@@ -496,6 +522,7 @@ def test_missing_torvik_projection_uses_espn_and_market(missing):
                                           + model.sos_adjustment(row["sos_rank"]))
     assert any("ESPN box-score" in entry for entry in row["fallbacks"])
     assert "ESPN box-score" in slate.render_audit(rows)
+    assert "fallback" in slate.compact_reason(row)
     assert row["decision"] == "PLAY"
     assert "Away @ Home" in slate.render(rows, [], now.astimezone(slate.ET).date(),
                                         Path("/nonexistent"), now=now)

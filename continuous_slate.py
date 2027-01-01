@@ -34,7 +34,11 @@ NAME_ALIASES = {
     "ole miss": "mississippi", "umass": "massachusetts", "pitt": "pittsburgh",
     "miami fl": "miami florida", "miami florida": "miami florida",
     "miami oh": "miami ohio", "miami ohio": "miami ohio", "miami": "miami florida",
-    "lsu": "louisiana state", "usc": "southern california",
+    "lsu": "louisiana state", "usc": "southern california", "ucf": "central florida",
+    "unlv": "nevada las vegas", "utep": "texas el paso", "ut el paso": "texas el paso",
+    "utsa": "texas san antonio", "ut san antonio": "texas san antonio",
+    "smu": "southern methodist", "tcu": "texas christian",
+    "vcu": "virginia commonwealth", "byu": "brigham young",
 }
 
 
@@ -56,7 +60,9 @@ def resolve_team(name, candidates):
         return None
     scores = {}
     for tid, names in candidates.items():
-        scores[tid] = max((SequenceMatcher(None, target, team_name(n)).ratio()
+        scores[tid] = max((max(SequenceMatcher(None, target, team_name(n)).ratio(),
+                               SequenceMatcher(None, " ".join(sorted(target.split())),
+                                               " ".join(sorted(team_name(n).split()))).ratio())
                            for n in names if team_name(n)), default=0)
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
     if not ranked or ranked[0][1] < .92:
@@ -69,7 +75,16 @@ def resolve_team(name, candidates):
 def index_ratings(frame, candidates):
     """Retain trusted IDs and resolve otherwise unmatched Torvik names."""
     frame = frame.copy()
-    used = set(frame.loc[frame.team_id.notna(), "team_id"].astype(str))
+    def team_id(value):
+        if pd.isna(value):
+            return None
+        text = str(value).strip()
+        if not re.fullmatch(r"\d+(?:\.0+)?", text):
+            return None
+        return str(int(text.split(".")[0]))
+
+    frame["team_id"] = frame["team_id"].map(team_id)
+    used = set(frame.loc[frame.team_id.notna(), "team_id"])
     proposals = {}
     for index, row in frame[frame.team_id.isna()].iterrows():
         tid = resolve_team(row["team"], candidates)
@@ -250,7 +265,8 @@ def compact_reason(row):
         injury = "no starter impacts"
     steam = row.get("steam")
     movement = "steam n/a" if steam is None else f"steam {float(steam):+.1f}"
-    return f"SOS {fmt(row.get('sos_rank'), 0)}; {movement}; {injury}"
+    fallback = "; fallback" if row.get("fallbacks") else ""
+    return f"SOS {fmt(row.get('sos_rank'), 0)}; {movement}; {injury}{fallback}"
 
 
 def confidence_key(row):
@@ -393,10 +409,6 @@ def build_slate(events, prior, now, teams, league, sos, factors, odds, injuries,
         if ratings_error:
             fallbacks.append("Torvik feed unavailable: " + ratings_error)
         try:
-            for tid in row["team_ids"]:
-                rank = float(teams[tid]["sos_rank"])
-                if not math.isfinite(rank) or rank < 1:
-                    raise ValueError(f"Missing Torvik SOS for {tid}")
             a, b, pace = continuous_model.project(row["team_ids"], teams, league, sos, factors)
             offense = sum(float(teams[tid]["adj_oe"]) for tid in row["team_ids"]) / 2
         except (KeyError, ValueError, TypeError, OverflowError) as error:
