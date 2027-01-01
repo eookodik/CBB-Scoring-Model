@@ -124,7 +124,7 @@ def evaluate(row, odds, injuries):
     market, spread = float(odds["main_total"]), abs(float(odds["spread"]))
     if not all(math.isfinite(x) for x in (market, spread)) or market <= 0:
         raise ValueError("Invalid market total or spread")
-    # Missing Torvik inputs degrade to neutral D1 values instead of dropping the game.
+    # Missing SOS/conference inputs receive neutral ranking values, not fake ratings.
     try:
         sos_rank = float(row.get("sos_rank"))
         if not math.isfinite(sos_rank) or sos_rank < 1:
@@ -138,16 +138,21 @@ def evaluate(row, odds, injuries):
     except (TypeError, ValueError):
         power_share = .5
     pace, offense = row.get("pace"), row.get("offense")
-    row = dict(row, pace=pace if pace is not None and math.isfinite(float(pace)) else 69.0,
-               offense=offense if offense is not None and math.isfinite(float(offense)) else 105.0)
-    anchored = (.10 * (a + b) + .90 * market - 4.0 + .4 * float(power_share)
-                + sos_adjustment(float(sos_rank)) - .25 * max(0, spread - 11.5))
+    pace = pace if pace is not None and math.isfinite(float(pace)) and float(pace) > 0 else None
+    offense = offense if offense is not None and math.isfinite(float(offense)) and float(offense) > 0 else None
+    row = dict(row, pace=pace, offense=offense)
+    anchored = .10 * (a + b) + .90 * market
+    if row.get("projection_source", "Torvik") in ("Torvik", "Torvik+ESPN"):
+        anchored += (.4 * float(power_share) + sos_adjustment(float(sos_rank))
+                     - .25 * max(0, spread - 11.5))
     if anchored <= 0:
         raise ValueError("Invalid anchored total")
     result.update(score_a=a*anchored/(a+b), score_b=b*anchored/(a+b),
                   total=anchored, main_total=market, spread=spread,
                   market_provider=odds.get("provider"), market_updated=odds.get("market_updated"))
     offer = odds.get("offered_alternate")
+    if not offer and odds.get("provider") == "draftkings":
+        offer = dict(line=market - 3, price=-165, provider="draftkings", price_assumed=True)
     if not offer:
         result["reason"] = "No valid offered alt line"
         return result
@@ -161,13 +166,17 @@ def evaluate(row, odds, injuries):
     win = .5 * (1 + math.erf((anchored - line) / (11.5 * math.sqrt(2))))
     result.update(line=line, win_pct=100 * win, point_edge=anchored-line)
     prob_edge = 100 * (win - implied_probability(price))
-    score, components = composite(result["point_edge"], result["win_pct"], float(row["pace"]),
-                                  float(row["offense"]), float(sos_rank), float(power_share), price, spread,
+    # No observed pace/efficiency means no quality credit, not static D1 ratings.
+    score, components = composite(result["point_edge"], result["win_pct"],
+                                  float(row["pace"]) if row["pace"] is not None else 62.,
+                                  float(row["offense"]) if row["offense"] is not None else 95.,
+                                  float(sos_rank), float(power_share), price, spread,
                                   row.get("steam"))
     tier = grade(score)
     result.update(price=price, edge=prob_edge, prob_edge=prob_edge, tier=tier,
                   decision="PLAY" if tier != "PASS" else "PASS",
                   alternate_provider=offer["provider"], alternate_updated=offer.get("updated"),
+                  alternate_price_assumed=offer.get("price_assumed", False),
                   composite_score=score, score_components=components)
-    result["reason"] = f"{row['pace']:.1f} tempo; {anchored:.1f} projection"
+    result["reason"] = f"{anchored:.1f} projection"
     return result
