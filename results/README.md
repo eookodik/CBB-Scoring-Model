@@ -4,15 +4,15 @@
 
 | Decision | Wins | Losses | Pushes |
 |---|---:|---:|---:|
-| PLAY | 94 | 61 | 0 |
-| PASS | 29 | 15 | 0 |
+| PLAY | 94 | 62 | 0 |
+| PASS | 38 | 22 | 0 |
 
 Historical PLAY includes graded legacy selections; legacy PASS results are unavailable.
 [Full audit](full_audit.md)
 
 ## Today's Over Totals
 
-186 upcoming games could not be scored; see the full audit for missing inputs.
+175 upcoming games could not be scored; see the full audit for missing inputs.
 
 No qualifying CBB Over plays on today's slate.
 
